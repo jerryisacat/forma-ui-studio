@@ -37,7 +37,7 @@ import { LabCard } from "./LabCard"
 const componentGroups = [
   { id: "actions", label: "操作" }, { id: "inputs", label: "输入" }, { id: "dropdowns", label: "下拉选单" },
   { id: "navigation", label: "导航" }, { id: "display", label: "展示" }, { id: "feedback", label: "反馈" },
-  { id: "overlays", label: "浮层" }, { id: "social", label: "To C 社交" },
+  { id: "overlays", label: "浮层" }, { id: "social", label: "社交模块" },
 ] as const
 
 const ownerOptions: readonly ComboboxOption[] = [
