@@ -51,4 +51,4 @@ npm run build
 - 查看动效参数与手势交互：[docs/motion-and-gestures.md](docs/motion-and-gestures.md)
 - 将部分或全部设计复用至新项目：[docs/reuse-guide.md](docs/reuse-guide.md)
 
-评审偏好（配色 `forma-palette`、深浅 `forma-theme`、减少动态 `forma-reduced`）仅保存在本地浏览器 `localStorage`。验收沉淀完成后可进一步固化为可复用技能。
+评审偏好（配色 `forma-palette`、背景样式 `forma-backdrop`、深浅 `forma-theme`、减少动态 `forma-reduced`）仅保存在本地浏览器 `localStorage`。验收沉淀完成后可进一步固化为可复用技能。

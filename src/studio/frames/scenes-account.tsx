@@ -1,5 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from "react"
-import { Bell, CreditCard, LockKeyhole, Mail, Palette, Plus, Sparkles, Upload } from "lucide-react"
+import { Bell, CreditCard, Grid2x2, LockKeyhole, Mail, Palette, Plus, Sparkles, Upload } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -8,7 +8,7 @@ import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { ListArrow } from "@/design-system/patterns/brand"
-import { colorThemes } from "@/design-system/tokens/themes"
+import { backdropStyles, colorThemes } from "@/design-system/tokens/themes"
 import { notifications } from "@/studio/mock/fixtures"
 import { PageHead, PersonAvatar, type ContentProps } from "./types"
 
@@ -46,7 +46,7 @@ export function Inbox({ unread, markRead, showOverlay, closeOverlay }: ContentPr
   </>
 }
 
-export function SettingsPage({ person, preferences, setPreference, showOverlay, closeOverlay, navigate, dark, setDark, palette, setPalette }: ContentProps) {
+export function SettingsPage({ person, preferences, setPreference, showOverlay, closeOverlay, navigate, dark, setDark, palette, setPalette, backdrop, setBackdrop }: ContentProps) {
   return <>
     <PageHead title="偏好设置" note="管理账户、外观与通知。" />
     <div className="app-list"><button className="list-item-button" onClick={() => navigate("profile")}><PersonAvatar person={person} /><span><strong>{person.name}</strong><small>{person.email}</small></span><ListArrow /></button></div>
@@ -54,6 +54,7 @@ export function SettingsPage({ person, preferences, setPreference, showOverlay, 
     <div className="app-list">
       {[{ label: "邮件通知", icon: Mail, on: preferences.email, set: (v: boolean) => setPreference("email", v) }, { label: "推送通知", icon: Bell, on: preferences.push, set: (v: boolean) => setPreference("push", v) }, { label: "深色外观", icon: Sparkles, on: dark, set: setDark }].map(({ label, icon: Icon, on, set }) => <label className="setting-row" key={label}><Icon size={17} /><span>{label}</span><Switch checked={on} onCheckedChange={set} /></label>)}
       <div className="setting-row setting-palette-row"><Palette size={17} /><span>主题配色</span><div className="setting-palette-pills" role="group" aria-label="选择主题配色">{colorThemes.map((item) => <button key={item.id} type="button" aria-pressed={palette === item.id} onClick={() => setPalette(item.id)}><span className="palette-dot" style={{ background: dark ? item.dotDark : item.dot }} />{item.shortName}</button>)}</div></div>
+      <div className="setting-row setting-palette-row"><Grid2x2 size={17} /><span>背景样式</span><div className="setting-palette-pills" role="group" aria-label="选择背景样式">{backdropStyles.map((item) => <button key={item.id} type="button" aria-pressed={backdrop === item.id} onClick={() => setBackdrop(item.id)} title={item.description}><span className={`backdrop-chip chip-${item.id}`} aria-hidden="true" />{item.shortName}</button>)}</div></div>
     </div>
     <h3 className="app-section-title">账户</h3>
     <div className="app-list">

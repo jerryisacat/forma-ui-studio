@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { IconButton, Mark } from "@/design-system/patterns/brand"
 import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
-import { colorThemes, type ThemeId } from "@/design-system/tokens/themes"
+import { colorThemes, type BackdropStyle, type ThemeId } from "@/design-system/tokens/themes"
 import { AppFrame, type FrameProps } from "./frames/DeviceFrame"
 import { initialProjects, notifications, previewStates, projectTasks, scenes, studioNav, type PreviewState, type Project, type Scene, type StudioPage } from "./mock/fixtures"
 
@@ -38,6 +38,10 @@ export function StudioApp() {
     const saved = localStorage.getItem("forma-palette")
     return saved === "mocha" || saved === "iris" || saved === "blue" ? saved : "blue"
   })
+  const [backdrop, setBackdrop] = useState<BackdropStyle>(() => {
+    const saved = localStorage.getItem("forma-backdrop")
+    return saved === "solid" || saved === "gradient" || saved === "dots" ? saved : "dots"
+  })
   const [reduceMotion, setReduceMotion] = useState(() => localStorage.getItem("forma-reduced") === "true")
   const [projects, setProjects] = useState(initialProjects)
   const [projectId, setProjectId] = useState(initialProjects[0].id)
@@ -61,6 +65,10 @@ export function StudioApp() {
     document.documentElement.dataset.palette = palette
     localStorage.setItem("forma-palette", palette)
   }, [palette])
+  useEffect(() => {
+    document.documentElement.dataset.backdrop = backdrop
+    localStorage.setItem("forma-backdrop", backdrop)
+  }, [backdrop])
   useEffect(() => {
     document.documentElement.dataset.motion = reduceMotion ? "reduced" : "full"
     localStorage.setItem("forma-reduced", String(reduceMotion))
@@ -114,6 +122,8 @@ export function StudioApp() {
     setDark,
     palette,
     setPalette,
+    backdrop,
+    setBackdrop,
     annual,
     setAnnual,
   }

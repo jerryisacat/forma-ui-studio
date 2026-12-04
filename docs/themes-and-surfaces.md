@@ -59,10 +59,13 @@
 
 ---
 
-## 2. 全页渐变波点背景与半透明磨砂层
+## 2. 页面背景样式与半透明磨砂层
 
-- **全页画布（`--page-backdrop`）**：由 3 个低饱和度径向环境光晕 + `12px × 12px` 细波点网格叠加而成，`background-attachment: fixed`，滚动时保持通透氛围。
-- **半透明容器（`--glass-surface` / `--glass-surface-soft`）**：卡片、导航栏、工具栏等采用约 75% 透明度的磨砂底色叠加 `backdrop-filter: blur(14px) saturate(140%)`，让底层波点与渐变柔和透出而不干扰阅读。
+支持 3 种背景模式，通过 HTML 根节点 `data-backdrop="dots" | "solid" | "gradient"` 实时切换（在「偏好设置 → 背景样式」可体验）：
+
+- **`dots`（波点渐变，默认）**：3 个低饱和度潘通径向环境光晕 + `12px × 12px` 细波点网格（`background-attachment: fixed`），搭配半透明磨砂容器（`--glass-surface` + `backdrop-filter: blur(14px) saturate(140%)`）。
+- **`solid`（纯白背景）**：浅色模式下为纯净 `#FFFFFF` 画布、深色模式下为纯净深色基底，去除波点与渐变，适合强调极简清晰度或高密度信息阅读的场景。
+- **`gradient`（渐变背景）**：仅保留 3 色柔和环境径向渐变（`--page-gradient`），去除波点纹理，保留半透明磨砂层次。
 - **不支持 `backdrop-filter` 的环境**：自动回退为高可读性不透明或微透底色（`--card`）。
 
 ## 3. 排版、间距与圆角基准

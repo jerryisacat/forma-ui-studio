@@ -1,4 +1,11 @@
 export type ThemeId = "blue" | "mocha" | "iris"
+export type BackdropStyle = "dots" | "solid" | "gradient"
+
+export const backdropStyles: readonly { id: BackdropStyle; name: string; shortName: string; description: string }[] = [
+  { id: "dots", name: "波点渐变", shortName: "波点", description: "柔和环境渐变叠加细波点纹理。" },
+  { id: "solid", name: "纯白背景", shortName: "纯白", description: "干净纯粹的单色画布，无纹理干扰。" },
+  { id: "gradient", name: "渐变背景", shortName: "渐变", description: "柔和多色环境渐变，去除波点纹理。" },
+] as const
 
 export type SwatchSpec = {
   name: string

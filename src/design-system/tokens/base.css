@@ -34,7 +34,7 @@ body {
   margin: 0;
   background-color: var(--background);
   background-image: var(--page-backdrop);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 12px 12px;
+  background-size: var(--page-backdrop-size);
   background-attachment: fixed;
   color: var(--foreground);
   font: 400 15px/1.5 "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;

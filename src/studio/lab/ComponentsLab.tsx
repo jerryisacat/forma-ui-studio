@@ -1,22 +1,27 @@
 import { useId, useState } from "react"
-import { Bell, Check, ChevronRight, CircleAlert, Download, Ellipsis, ExternalLink, FileText, Info, LoaderCircle, Plus } from "lucide-react"
+import { Bell, Check, ChevronDown, ChevronRight, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Info, LoaderCircle, PencilLine, Plus, Share2, Trash2 } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import {
+  DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem,
+  DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator,
+  DropdownMenuShortcut, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { IconButton, Meter, ProjectBadge, ProjectIcon } from "@/design-system/patterns/brand"
+import { GlassCombobox, type ComboboxOption } from "@/design-system/patterns/glass-combobox"
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { StatusBar } from "@/studio/frames/types"
@@ -24,9 +29,25 @@ import { initialProjects, previewStates } from "@/studio/mock/fixtures"
 import { LabCard } from "./LabCard"
 
 const componentGroups = [
-  { id: "actions", label: "操作" }, { id: "inputs", label: "输入" }, { id: "navigation", label: "导航" },
-  { id: "display", label: "展示" }, { id: "feedback", label: "反馈" }, { id: "overlays", label: "浮层" },
+  { id: "actions", label: "操作" }, { id: "inputs", label: "输入" }, { id: "dropdowns", label: "下拉选单" },
+  { id: "navigation", label: "导航" }, { id: "display", label: "展示" }, { id: "feedback", label: "反馈" },
+  { id: "overlays", label: "浮层" },
 ] as const
+
+const ownerOptions: readonly ComboboxOption[] = [
+  { value: "lin", label: "林乔", description: "设计负责人 · 品牌与视觉", group: "设计团队", dot: "#0F4C81" },
+  { value: "zhou", label: "周一鸣", description: "交互设计师 · 移动端体验", group: "设计团队", dot: "#6667AB" },
+  { value: "chen", label: "陈予安", description: "前端架构 · 设计系统", group: "工程团队", dot: "#A47864" },
+  { value: "su", label: "苏禾", description: "休假中（暂不可分配）", group: "工程团队", dot: "#94A3B8", disabled: true },
+]
+
+const tagOptions: readonly ComboboxOption[] = [
+  { value: "glass", label: "毛玻璃材质", group: "视觉规范", dot: "#0F4C81" },
+  { value: "pantone", label: "潘通配色", group: "视觉规范", dot: "#A47864" },
+  { value: "ios", label: "iOS 适配", group: "端侧体验", dot: "#6667AB" },
+  { value: "motion", label: "手势动效", group: "端侧体验", dot: "#2A6FB0" },
+  { value: "a11y", label: "无障碍焦点", group: "质量验收", dot: "#8B5E4B" },
+]
 
 export function ComponentsLab({ notify }: { notify: (message: string) => void }) {
   const id = useId()
@@ -38,6 +59,12 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
   const [status, setStatus] = useState<(typeof previewStates)[number]["id"]>("empty")
   const [slider, setSlider] = useState(48)
   const [tab, setTab] = useState("overview")
+  const [menuShowGrid, setMenuShowGrid] = useState(true)
+  const [menuCompact, setMenuCompact] = useState(false)
+  const [menuSort, setMenuSort] = useState("updated")
+  const [stageValue, setStageValue] = useState("design")
+  const [owner, setOwner] = useState("lin")
+  const [selectedTags, setSelectedTags] = useState<string[]>(["glass", "pantone"])
   const buttonMuted = buttonState === "disabled" || buttonState === "loading"
 
   return <TooltipProvider delayDuration={120}><Tabs defaultValue="actions" className="lab-stack components-lab">
@@ -83,6 +110,93 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           </div>
         </div></LabCard>
       </div>
+    </TabsContent>
+    <TabsContent value="dropdowns" className="lab-stack">
+      <div className="lab-two">
+        <LabCard title="操作型下拉菜单 Dropdown Menu" note="胶囊毛玻璃触发器 + 磨砂浮层，包含分组、快捷键、复选项、单选排序与危险操作。">
+          <div className="component-bench glass-bench compact">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline">项目操作<ChevronDown size={15} /></Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <DropdownMenuLabel>常用操作</DropdownMenuLabel>
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onSelect={() => notify("已进入编辑模式")}><PencilLine size={15} />重命名项目<DropdownMenuShortcut>⌘R</DropdownMenuShortcut></DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => notify("已复制项目链接")}><Copy size={15} />复制链接<DropdownMenuShortcut>⌘C</DropdownMenuShortcut></DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => notify("已打开分享设置")}><Share2 size={15} />邀请协作者</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>视图偏好</DropdownMenuLabel>
+                <DropdownMenuCheckboxItem checked={menuShowGrid} onCheckedChange={(v) => setMenuShowGrid(v === true)}>显示辅助网格</DropdownMenuCheckboxItem>
+                <DropdownMenuCheckboxItem checked={menuCompact} onCheckedChange={(v) => setMenuCompact(v === true)}>紧凑列表密度</DropdownMenuCheckboxItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuLabel>排序方式</DropdownMenuLabel>
+                <DropdownMenuRadioGroup value={menuSort} onValueChange={setMenuSort}>
+                  <DropdownMenuRadioItem value="updated">按最近更新</DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="progress">按完成进度</DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onSelect={() => notify("已触发归档确认")}><Trash2 size={15} />归档并移出<DropdownMenuShortcut>⌫</DropdownMenuShortcut></DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <span className="neutral-tag">排序：{menuSort === "updated" ? "最近更新" : "完成进度"}</span>
+            {menuShowGrid && <span className="neutral-tag">辅助网格</span>}
+            {menuCompact && <span className="neutral-tag">紧凑密度</span>}
+          </div>
+        </LabCard>
+        <LabCard title="表单分组选择器 Select" note="胶囊形态表单选择器，支持选项分组、禁用状态与键盘上下键切换。">
+          <div className="component-bench glass-bench column-bench">
+            <div className="field">
+              <Label htmlFor={id + "-stage"}>当前迭代阶段</Label>
+              <Select value={stageValue} onValueChange={setStageValue}>
+                <SelectTrigger id={id + "-stage"} className="glass-select-trigger w-full"><SelectValue placeholder="选择阶段" /></SelectTrigger>
+                <SelectContent position="popper">
+                  <SelectGroup>
+                    <SelectLabel>探索与设计</SelectLabel>
+                    <SelectItem value="research">需求调研</SelectItem>
+                    <SelectItem value="design">视觉与交互评审</SelectItem>
+                  </SelectGroup>
+                  <SelectSeparator />
+                  <SelectGroup>
+                    <SelectLabel>研发与交付</SelectLabel>
+                    <SelectItem value="dev">组件开发联调</SelectItem>
+                    <SelectItem value="qa">体验验收</SelectItem>
+                    <SelectItem value="archived" disabled>已归档（不可选）</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        </LabCard>
+      </div>
+      <LabCard title="可搜索与多选下拉选单 Combobox" note="支持关键词过滤、分组、色点标识、多选胶囊回显与一键清空（源码位于 src/design-system/patterns/glass-combobox.tsx）。">
+        <div className="component-bench glass-bench lab-two combobox-bench">
+          <div className="field">
+            <Label>单选 · 指定负责人</Label>
+            <GlassCombobox
+              options={ownerOptions}
+              value={owner}
+              onChange={(next) => { setOwner(next); if (next) notify(`已切换负责人`) }}
+              placeholder="选择负责人…"
+              searchPlaceholder="搜索姓名或角色…"
+              ariaLabel="选择负责人"
+            />
+          </div>
+          <div className="field">
+            <Label>多选 · 评审标签筛选</Label>
+            <GlassCombobox
+              multiple
+              options={tagOptions}
+              value={selectedTags}
+              onChange={setSelectedTags}
+              placeholder="选择多个标签…"
+              searchPlaceholder="筛选标签…"
+              ariaLabel="选择评审标签"
+            />
+          </div>
+        </div>
+      </LabCard>
     </TabsContent>
     <TabsContent value="navigation" className="lab-stack">
       <LabCard title="页签、面包屑与分页"><div className="component-bench column-bench"><nav className="lab-breadcrumb" aria-label="面包屑"><button onClick={() => setTab("overview")}>工作空间</button><ChevronRight size={14} /><button onClick={() => setTab("projects")}>项目</button><ChevronRight size={14} /><strong aria-current="page">当前页面</strong></nav>

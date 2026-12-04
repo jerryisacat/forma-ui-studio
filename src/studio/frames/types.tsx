@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { BatteryFull, Signal, Wifi } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import type { ThemeId } from "@/design-system/tokens/themes"
+import type { BackdropStyle, ThemeId } from "@/design-system/tokens/themes"
 import type { Platform, PreviewState, Project, Scene } from "@/studio/mock/fixtures"
 
 export type Person = { name: string; email: string; bio: string; image?: string }
@@ -30,6 +30,8 @@ export type FrameProps = {
   setDark: (value: boolean) => void
   palette: ThemeId
   setPalette: (value: ThemeId) => void
+  backdrop: BackdropStyle
+  setBackdrop: (value: BackdropStyle) => void
   annual: boolean
   setAnnual: (value: boolean) => void
 }

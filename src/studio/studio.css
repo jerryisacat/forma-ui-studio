@@ -53,6 +53,8 @@
 .device-switch button:hover { color: var(--foreground); }
 .device-switch button[aria-pressed=true] { color: var(--foreground); background: var(--card); box-shadow: 0 1px 3px #12261919; }
 .preview-stage { display: grid; grid-template-columns: minmax(0,1fr) 284px; justify-content: center; align-items: start; gap: 22px; background-color: var(--glass-surface-soft); background-image: radial-gradient(color-mix(in srgb, var(--dot) 72%, transparent) 1px, transparent 1px); background-size: 11px 11px; padding: 16px 20px 19px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; }
+:root[data-backdrop=solid] .preview-stage, :root[data-backdrop=gradient] .preview-stage,
+:root[data-backdrop=solid] .motion-stage, :root[data-backdrop=gradient] .motion-stage { background-image: none; }
 .preview-stage.view-desktop { grid-template-columns: minmax(0, 1000px); }
 .preview-stage.view-ios { grid-template-columns: minmax(0, 312px); }
 .frame-unit { min-width: 0; }
@@ -130,6 +132,7 @@
 .control-group button[aria-pressed=true], .control-group button:hover { background: var(--accent); color: var(--success); }
 .component-bench { background: var(--glass-surface-soft); border: 1px dashed var(--border); border-radius: 9px; padding: 13px; }
 .glass-bench { position: relative; overflow: hidden; isolation: isolate; padding: 18px 16px; border-style: solid; background-color: var(--glass-surface-soft); background-image: var(--page-backdrop); background-size: 100% 100%, 100% 100%, 100% 100%, 11px 11px; }
+.combobox-bench { overflow: visible; padding-bottom: 24px; }
 .button-bench { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .bench-item { display: grid; justify-items: center; gap: 6px; color: var(--muted-foreground); }
 .column-bench { display: grid; gap: 10px; }
