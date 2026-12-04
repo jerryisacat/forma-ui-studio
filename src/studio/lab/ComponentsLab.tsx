@@ -1,5 +1,5 @@
-import { useId, useState } from "react"
-import { Bell, Check, ChevronDown, ChevronRight, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Info, LoaderCircle, PencilLine, Plus, Share2, Trash2 } from "lucide-react"
+import { useEffect, useId, useRef, useState } from "react"
+import { Bell, Check, ChevronDown, ChevronRight, CircleAlert, Copy, Download, Ellipsis, ExternalLink, FileText, Flame, Heart, Info, LoaderCircle, PencilLine, Plus, Share2, Trash2 } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -23,16 +23,21 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { IconButton, Meter, ProjectBadge, ProjectIcon } from "@/design-system/patterns/brand"
 import { GlassCombobox, type ComboboxOption } from "@/design-system/patterns/glass-combobox"
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
+import {
+  ChatBubble, FeedPostCard, FollowButton, GlassComposer, ReactionBar, SegmentedPills, StoryAvatar, TopicChip,
+} from "@/design-system/patterns/social-kit"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { StatusBar } from "@/studio/frames/DeviceChrome"
 import { initialProjects } from "@/studio/scenarios/b2b-workspace/fixtures"
+import { EditorialMedia } from "@/studio/scenarios/b2c-social/SocialArt"
+import { quickReplies, trendingTopics } from "@/studio/scenarios/b2c-social/fixtures"
 import { previewStates } from "@/studio/studio-nav"
 import { LabCard } from "./LabCard"
 
 const componentGroups = [
   { id: "actions", label: "操作" }, { id: "inputs", label: "输入" }, { id: "dropdowns", label: "下拉选单" },
   { id: "navigation", label: "导航" }, { id: "display", label: "展示" }, { id: "feedback", label: "反馈" },
-  { id: "overlays", label: "浮层" },
+  { id: "overlays", label: "浮层" }, { id: "social", label: "社交模块" },
 ] as const
 
 const ownerOptions: readonly ComboboxOption[] = [
@@ -66,7 +71,33 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
   const [stageValue, setStageValue] = useState("design")
   const [owner, setOwner] = useState("lin")
   const [selectedTags, setSelectedTags] = useState<string[]>(["glass", "pantone"])
+  const [followState, setFollowState] = useState<"none" | "following" | "mutual">("none")
+  const [feedSegment, setFeedSegment] = useState<"recommend" | "following" | "curated">("recommend")
+  const [activeTopic, setActiveTopic] = useState("#今日光影切片")
+  const [liked, setLiked] = useState(true)
+  const [bookmarked, setBookmarked] = useState(false)
+  const [cardFollow, setCardFollow] = useState<"none" | "following">("none")
+  const [demoMessages, setDemoMessages] = useState([
+    { id: "m1", from: "peer" as const, text: "周末要不要去滨江美术馆拍光影？", time: "20:14" },
+    { id: "m2", from: "me" as const, text: "好呀，我带 35mm 胶片机过去！", time: "20:16" },
+  ])
+  const chatLogRef = useRef<HTMLDivElement>(null)
   const buttonMuted = buttonState === "disabled" || buttonState === "loading"
+
+  useEffect(() => {
+    const el = chatLogRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [demoMessages.length])
+
+  const cycleFollow = () => {
+    const next = followState === "none" ? "following" : followState === "following" ? "mutual" : "none"
+    setFollowState(next)
+    notify(next === "none" ? "已取消关注" : next === "following" ? "已切换为「已关注」" : "已切换为「已互关」")
+  }
+
+  const sendDemoChat = (text: string) => {
+    setDemoMessages((prev) => [...prev, { id: String(Date.now()), from: "me" as const, text, time: "刚刚" }])
+  }
 
   return <TooltipProvider delayDuration={120}><Tabs defaultValue="actions" className="lab-stack components-lab">
     <TabsList className="lab-tabs" aria-label="组件类别">{componentGroups.map(({ id: key, label }) => <TabsTrigger key={key} value={key}>{label}</TabsTrigger>)}</TabsList>
@@ -107,7 +138,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           <div className="lab-control-group">
             <span className="lab-control-caption">开关与滑块</span>
             <label className="lab-setting"><Switch defaultChecked />允许通知</label>
-            <div className="field"><Label>透明度 · {slider}%</Label><Slider aria-label="透明度" value={[slider]} onValueChange={([value]) => setSlider(value)} /></div>
+            <div className="field"><Label className="tabular-nums">透明度 · {slider}%</Label><Slider aria-label="透明度" value={[slider]} onValueChange={([value]) => setSlider(value)} /></div>
           </div>
         </div></LabCard>
       </div>
@@ -209,7 +240,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     </TabsContent>
     <TabsContent value="display" className="lab-stack">
       <div className="lab-two"><LabCard title="标签、状态与头像"><div className="component-bench column-bench"><div className="compact"><ProjectBadge status="进行中" /><ProjectBadge status="已完成" /><ProjectBadge status="规划中" /><Badge variant="outline">默认标签</Badge></div><div className="compact">{["林", "周", "陈"].map((name) => <Avatar key={name} className="user-avatar"><AvatarFallback>{name}</AvatarFallback></Avatar>)}</div></div></LabCard>
-      <LabCard title="进度条"><div className="component-bench column-bench"><Meter value={slider} label="项目进度" /><Slider aria-label="调整进度" value={[slider]} onValueChange={([value]) => setSlider(value)} /><p>{slider}% 已完成</p></div></LabCard></div>
+      <LabCard title="进度条"><div className="component-bench column-bench"><Meter value={slider} label="项目进度" /><Slider aria-label="调整进度" value={[slider]} onValueChange={([value]) => setSlider(value)} /><p className="tabular-nums">{slider}% 已完成</p></div></LabCard></div>
       <LabCard title="项目数据与列表"><div className="app-list">{initialProjects.slice(0, 3).map((item) => <button key={item.id} className="list-item-button" onClick={() => notify(`已选择${item.title}`)}><ProjectIcon icon={item.icon} color={item.color} /><span><strong>{item.title}</strong><small>{item.date}</small></span><ProjectBadge status={item.status} /><ChevronRight size={15} /></button>)}</div></LabCard>
     </TabsContent>
     <TabsContent value="feedback" className="lab-stack">
@@ -231,12 +262,172 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
             <StatusBar />
             <div className="overlay-phone-body">
               <div><strong>品牌官网改版</strong><p>点击下方按钮在手机视口内唤起底部面板。</p></div>
-              <div className="overlay-phone-cards" aria-hidden="true"><span /><span /></div>
+              <div className="overlay-phone-cards" aria-hidden="true"><span /><span /><span /></div>
               <Button variant="outline" size="sm" onClick={() => setSheetOpen(true)}><ExternalLink size={15} />打开底部面板</Button>
             </div>
+            <div className="home-indicator" aria-hidden />
             <PreviewDialog open={sheetOpen} onClose={() => setSheetOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="ios" container={sheetStage}><div className="dialog-actions"><Button variant="outline" size="sm" onClick={() => setSheetOpen(false)}>取消</Button><Button variant="destructive" size="sm" onClick={() => { setSheetOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
           </div>
         </div></LabCard>
+      </div>
+    </TabsContent>
+    <TabsContent value="social" className="lab-stack" data-profile="b2c">
+      <div className="lab-two">
+        <LabCard title="关注胶囊、分段切换与话题标签" note="源码位于 src/design-system/patterns/social-kit.tsx，适配 data-profile=b2c 空气感密度与 3 套潘通主题。">
+          <div className="component-bench glass-bench lab-control-stack">
+            <div className="lab-control-group">
+              <span className="lab-control-caption">关注状态（点击循环切换）</span>
+              <div className="compact">
+                <FollowButton state={followState} onToggle={cycleFollow} />
+                <FollowButton state="following" size="sm" onToggle={() => notify("小号已关注胶囊")} />
+                <FollowButton state="mutual" size="sm" onToggle={() => notify("小号已互关胶囊")} />
+              </div>
+            </div>
+            <div className="lab-control-group">
+              <span className="lab-control-caption">胶囊分段切换 SegmentedPills</span>
+              <div>
+                <SegmentedPills
+                  ariaLabel="内容流分段"
+                  value={feedSegment}
+                  onChange={(next) => { setFeedSegment(next); notify(`已切换至「${next === "recommend" ? "推荐" : next === "following" ? "关注" : "精选"}」`) }}
+                  items={[{ id: "recommend", label: "推荐" }, { id: "following", label: "关注" }, { id: "curated", label: "精选" }]}
+                />
+              </div>
+            </div>
+            <div className="lab-control-group">
+              <span className="lab-control-caption">话题与位置胶囊 TopicChip</span>
+              <div className="compact">
+                {["#今日光影切片", "#周末咖啡图鉴", "#我的桌面美学"].map((tag) => (
+                  <TopicChip key={tag} label={tag} active={activeTopic === tag} onClick={() => setActiveTopic(tag)} />
+                ))}
+                <TopicChip variant="location" label="安福路 · 晴 22°C" />
+              </div>
+            </div>
+          </div>
+        </LabCard>
+        <LabCard title="高频互动反馈栏 ReactionBar" note="支持点赞红心与计数弹跳、评论入口、品牌色收藏与分享，具备完整 aria-pressed 语义。">
+          <div className="component-bench glass-bench lab-control-stack">
+            <div className="lab-control-group">
+              <span className="lab-control-caption">轻量化卡片底栏（无分割线）</span>
+              <ReactionBar
+                likes={184 + (liked ? 1 : 0)}
+                liked={liked}
+                comments={12}
+                bookmarks={62 + (bookmarked ? 1 : 0)}
+                bookmarked={bookmarked}
+                onLike={() => setLiked((v) => !v)}
+                onComment={() => notify("打开评论区")}
+                onBookmark={() => { setBookmarked((v) => !v); notify(bookmarked ? "已取消收藏" : "已加入收藏夹") }}
+                onShare={() => notify("已复制动态分享链接")}
+              />
+            </div>
+            <div className="lab-control-group">
+              <span className="lab-control-caption">详情页底栏（带顶部分割线）</span>
+              <ReactionBar
+                bordered
+                likes={1280 + (liked ? 1 : 0)}
+                liked={liked}
+                comments={48}
+                bookmarks={316 + (bookmarked ? 1 : 0)}
+                bookmarked={bookmarked}
+                onLike={() => setLiked((v) => !v)}
+                onComment={() => notify("聚焦评论输入框")}
+                onBookmark={() => setBookmarked((v) => !v)}
+                onShare={() => notify("生成氛围分享卡")}
+              />
+            </div>
+          </div>
+        </LabCard>
+      </div>
+      <div className="lab-two">
+        <LabCard title="瞬间光环头像 StoryAvatar" note="支持 xs / sm / md / lg 四档尺寸、5 套低饱和色相、此刻瞬间主题光环与实时在线绿点。">
+          <div className="component-bench glass-bench lab-control-stack">
+            <div className="lab-control-group">
+              <span className="lab-control-caption">尺寸梯度与瞬间光环</span>
+              <div className="social-avatar-row">
+                <div className="bench-item"><StoryAvatar label="苏禾" tone="blue" size="xs" /><code>xs</code></div>
+                <div className="bench-item"><StoryAvatar label="陆离" tone="iris" size="sm" online /><code>sm · 在线</code></div>
+                <div className="bench-item"><StoryAvatar label="白桃" tone="mocha" size="md" ring /><code>md · 光环</code></div>
+                <div className="bench-item"><StoryAvatar label="程屿" tone="amber" size="lg" ring /><code>lg · 封面</code></div>
+                <div className="bench-item"><StoryAvatar label="林知" tone="sage" size="md" online /><code>sage</code></div>
+              </div>
+            </div>
+          </div>
+        </LabCard>
+        <LabCard title="气泡消息与悬浮毛玻璃输入条 ChatBubble & GlassComposer" note="左侧浅底磨砂气泡 vs 右侧主题色胶囊气泡，搭配快捷短语与底部悬浮输入条实时发送。">
+          <div className="component-bench glass-bench social-chat-bench">
+            <div className="social-chat-log" ref={chatLogRef}>
+              {demoMessages.map((msg) => <ChatBubble key={msg.id} from={msg.from} text={msg.text} time={msg.time} />)}
+            </div>
+            <div className="chat-quick-row">
+              {quickReplies.map((reply) => <button key={reply} type="button" onClick={() => sendDemoChat(reply)}>{reply}</button>)}
+            </div>
+            <GlassComposer placeholder="试着发送一条气泡消息或评论…" onSend={sendDemoChat} />
+          </div>
+        </LabCard>
+      </div>
+      <div className="lab-two">
+        <LabCard title="图文动态卡片 FeedPostCard" note="组合 StoryAvatar、FollowButton、TopicChip、双图画廊与 ReactionBar 的标准消费级动态卡。">
+          <div className="component-bench glass-bench">
+            <FeedPostCard
+              author="陆离"
+              meta="18 分钟前 · 梧桐街区"
+              avatarTone="iris"
+              followState={cardFollow}
+              onToggleFollow={() => setCardFollow((v) => v === "none" ? "following" : "none")}
+              content="早晨八点的阳光斜着穿过百叶窗，把白墙切出了一整排温柔的冷暖色带。用胶片留住这一格安静。"
+              tags={["#今日光影切片", "#胶片日记"]}
+              media={<div className="social-media-grid count-2">
+                <EditorialMedia variant="sunrise" caption="晨雾云蓝光带" compact />
+                <EditorialMedia variant="gallery" caption="极简建筑立面" compact />
+              </div>}
+              footer={<ReactionBar
+                likes={184 + (liked ? 1 : 0)}
+                liked={liked}
+                comments={3}
+                bookmarks={62 + (bookmarked ? 1 : 0)}
+                bookmarked={bookmarked}
+                onLike={() => setLiked((v) => !v)}
+                onComment={() => notify("查看动态评论")}
+                onBookmark={() => setBookmarked((v) => !v)}
+                onShare={() => notify("已分享示例动态")}
+              />}
+            />
+          </div>
+        </LabCard>
+        <LabCard title="双列探索卡片与趋势话题" note="适用于发现广场与兴趣瀑布流，与首页单列沉浸流形成密度对比。">
+          <div className="component-bench glass-bench social-explore-bench">
+            <div className="explore-grid">
+              <button type="button" className="explore-card" onClick={() => notify("打开手冲咖啡图文详情")}>
+                <EditorialMedia variant="coffee" compact hideCaption />
+                <div className="explore-card-body">
+                  <p>90°C 三段式手冲记录，水洗埃塞清亮花果调。</p>
+                  <div className="explore-card-foot">
+                    <span className="explore-author"><StoryAvatar label="白桃" tone="mocha" size="xs" />白桃</span>
+                    <span className="explore-likes is-liked"><Heart size={11} fill="currentColor" />129</span>
+                  </div>
+                </div>
+              </button>
+              <button type="button" className="explore-card" onClick={() => notify("打开蓝调海岸图文详情")}>
+                <EditorialMedia variant="coast" compact hideCaption />
+                <div className="explore-card-body">
+                  <p>趁着日落前四十分钟赶到海边，蓝调时刻的留白构图。</p>
+                  <div className="explore-card-foot">
+                    <span className="explore-author"><StoryAvatar label="苏禾" tone="blue" size="xs" />苏禾</span>
+                    <span className="explore-likes"><Heart size={11} />312</span>
+                  </div>
+                </div>
+              </button>
+            </div>
+            <div className="trend-list">
+              {trendingTopics.map((topic, index) => <button key={topic.tag} type="button" className="trend-row" onClick={() => notify(`筛选话题 ${topic.tag}`)}>
+                <span className="trend-rank">{index + 1}</span>
+                <div><strong>{topic.tag}</strong><small>{topic.category}</small></div>
+                <span className="trend-heat"><Flame size={12} />{topic.count}</span>
+              </button>)}
+            </div>
+          </div>
+        </LabCard>
       </div>
     </TabsContent>
     <PreviewDialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="desktop"><div className="dialog-actions"><Button variant="outline" onClick={() => setDialogOpen(false)}>取消</Button><Button variant="destructive" onClick={() => { setDialogOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
@@ -245,5 +436,5 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
 
 function PaginationSample() {
   const [page, setPage] = useState(1)
-  return <nav className="lab-pagination" aria-label="页码"><Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>上一页</Button>{[1, 2, 3].map((number) => <Button key={number} size="sm" variant={page === number ? "default" : "ghost"} aria-current={page === number ? "page" : undefined} onClick={() => setPage(number)}>{number}</Button>)}<Button variant="outline" size="sm" disabled={page === 3} onClick={() => setPage(page + 1)}>下一页</Button></nav>
+  return <nav className="lab-pagination" aria-label="页码"><Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>上一页</Button>{[1, 2, 3].map((number) => <Button key={number} size="sm" className="page-num-btn" variant={page === number ? "default" : "ghost"} aria-current={page === number ? "page" : undefined} onClick={() => setPage(number)}>{number}</Button>)}<Button variant="outline" size="sm" disabled={page === 3} onClick={() => setPage(page + 1)}>下一页</Button></nav>
 }

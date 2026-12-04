@@ -35,4 +35,4 @@
 | --- | --- | --- | --- |
 | 固化技能包（`forma-ui-studio` Skill）与 Worktree/PR 治理 | **已验收** | `.agents/skills/forma-ui-studio/SKILL.md`<br>`docs/governance.md`、`.github/pull_request_template.md` | 仓库固化为可发现技能；worktree 放 `.worktrees/` 按对话共享，每轮 `commit & push`，PR 由用户指令开启并默认 Squash and Merge |
 | To B 协作工作台场景套件（`b2b-workspace`） | **仅示例** | `docs/scenarios/b2b-workspace.md`<br>`src/studio/scenarios/b2b-workspace/` | 12 个虚构 To B 页面与 iOS 2+1 便当盒指标卡演示，用于跨端对照与评审 |
-| To C 场景套件（规划预留） | **规划中** | `docs/scenarios/README.md`<br>`src/studio/scenarios/registry.ts` | 架构与 `data-profile="b2c"` 已预留，待后续需求引入具体 C 端场景 |
+| To C 图文轻社区场景套件（`b2c-social` · Luma 轻圈） | **仅示例** | `docs/scenarios/b2c-social.md`<br>`src/studio/scenarios/b2c-social/` | 8 个虚构 To C 社交页面（信息流/详情评论/发现/发布/通知/私信/主页/偏好），演示 `data-profile="b2c"` 跨端适配 |

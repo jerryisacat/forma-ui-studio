@@ -2,7 +2,7 @@
 
 - **基础组件路径**：`src/components/ui/`（19 个 shadcn/ui New York + Radix UI 组件）
 - **特色组合组件路径**：`src/design-system/patterns/`
-- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`
+- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`
 
 ---
 
@@ -32,6 +32,7 @@
 | --- | --- | --- |
 | `GlassTabBar` & `useTabBarScroll` | `patterns/glass-tab-bar.tsx` + `.css` | iOS 高透毛玻璃底部导航；支持点按、按住横拖跟手吸附、内容上滚 94% 缩放、键盘聚焦 |
 | `GlassCombobox` | `patterns/glass-combobox.tsx` + `surfaces.css` | 可搜索下拉选单：胶囊毛玻璃触发器 + 磨砂下拉浮层，支持单选/多选胶囊回显、分组、色点、实时搜索过滤、禁用项与一键清空 |
+| `social-kit`（社交模块套件） | `patterns/social-kit.tsx` + `.css` | 面向 To C 内容社区的业务中立组件：`StoryAvatar`（四档尺寸/瞬间光环/在线点）、`FollowButton`（关注/已关注/已互关）、`SegmentedPills`（胶囊分段切换）、`TopicChip`（话题与位置胶囊）、`ReactionBar`（等宽三列网格槽位 + 图标光学边距补偿 + `tabular-nums` 等宽数字的点赞/评论/收藏/分享栏）、`ChatBubble`（气泡消息）、`GlassComposer`（悬浮毛玻璃输入条）、`FeedPostCard`（图文动态卡） |
 | `PreviewDialog` | `patterns/preview-dialog.tsx` | 跨端自适应弹层：`platform="desktop"` 为居中磨砂对话框，`platform="ios"` 为底部弹出 Sheet（带拖拽把手），支持 `container` 局部挂载；调用方应将 `open` 状态与内容状态分离以避免退出动画闪烁 |
 | `GlassSparkles` | `patterns/glass-sparkles.tsx` | 磨砂表面星光反射装饰；浅色模式自带柔和光晕（`--glass-star-glow`），减少动态效果时自动隐藏 |
 | `OrbitArtwork` | `patterns/orbit-artwork.tsx` | Hero / 引导页的 Canvas 轨道线稿，通过 `MutationObserver` 自动跟随 `data-palette` 实时重绘对应潘通色系 |
@@ -47,3 +48,9 @@
 | 首页指标卡 | 3 列横向卡片 | 2+1 便当盒布局（上 2 列 + 下通栏），保证字号 `>= 11px` 不挤压 |
 | 弹层形态 | 居中磨砂 Dialog，支持 Esc 关闭 | 底部上滑磨砂 Sheet，顶部带 `sheet-handle` |
 | 列表交互 | 支持行前 Checkbox 批量选择与进度条展示 | 省略行前 Checkbox，优先保证主标题单行清晰与充足触控高度 |
+
+## 5. 图标光学间距与数字对齐防复发约定
+
+1. **窄轮廓 Lucide 图标光学边距补偿**：`Bookmark`、`Smartphone`、`FileText`、`MapPin`、`Flame` 等窄竖形图标在 `24×24` viewBox 内左右留白偏大；当与文字或数字同行排布时（不含纯图标按钮），须通过 `margin-inline: -1px ~ -2px` 做光学补偿（已在 `surfaces.css`、`social-kit.css` 等处全局固化），避免同一排图标与文字/数字视觉间隔不均。
+2. **多状态操作项与互动栏等宽槽位**：`ReactionBar`（点赞 / 评论 / 收藏 + 分享）采用等宽三列网格槽位（桌面 `72px` / iOS `58–60px`）而非随字数漂移的 `flex`；`FollowButton` 与分页数字按钮固定合理 `min-width` 并居中，确保切换状态或上下多行对照时纵向对齐、不跳动。
+3. **动态计数统一 `tabular-nums`**：所有计数器、指标卡数字、点赞/收藏数、百分比滑块与页码必须启用 `font-variant-numeric: tabular-nums`，杜绝数字变更时的横向微抖。

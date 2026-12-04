@@ -4,8 +4,8 @@ export function StatusBar() {
   return <div className="phone-status" aria-hidden="true"><strong>9:41</strong><span className="camera-island" /><span className="status-icons"><Signal size={12} fill="currentColor" /><Wifi size={13} /><BatteryFull size={16} /></span></div>
 }
 
-export function BrowserChrome({ path }: { path: string }) {
-  return <div className="browser-chrome"><span className="chrome-dots"><i /><i /><i /></span><span className="address"><LockKeyhole size={10} /> forma.local{path}</span><span className="chrome-spacer" /></div>
+export function BrowserChrome({ path, domain = "forma.local" }: { path: string; domain?: string }) {
+  return <div className="browser-chrome"><span className="chrome-dots"><i /><i /><i /></span><span className="address"><LockKeyhole size={10} /> {domain}{path}</span><span className="chrome-spacer" /></div>
 }
 
 export function DeviceCaption({ ios }: { ios: boolean }) {
