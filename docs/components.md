@@ -1,0 +1,48 @@
+# 组件规范与跨端差异
+
+- **基础组件路径**：`src/components/ui/`（19 个 shadcn/ui New York + Radix UI 组件）
+- **特色组合组件路径**：`src/design-system/patterns/`
+- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`
+
+---
+
+## 1. 胶囊毛玻璃按钮（`Button`）— 已验收
+
+- **源码**：`src/components/ui/button.tsx` + `src/design-system/tokens/surfaces.css`
+- **形状**：全胶囊弧度（`rounded-full` / `--glass-btn-radius: 9999px`），与 iOS 底部毛玻璃导航曲率一致。
+- **材质**：均匀高透磨砂填充（`--glass-btn-*-bg`）+ `backdrop-filter: blur(14px) saturate(185%)` + 细高光内边与柔和投影。**不要在按钮表面叠加斜向白色渐变层**（用户已明确否定渐变洗白感）。
+- **变体**：`default`（primary）、`secondary`、`outline`、`ghost`（静息透明，悬停浮现磨砂胶囊）、`destructive`、`link`。
+- **状态与交互**：
+  - `active`：`scale: .965` + `brightness(1.08)`（`120ms`）
+  - `focus-visible`：`2px solid var(--ring)`，外偏移 `3px`
+  - `disabled`：`opacity: .62`，移除投影以保持清晰可读
+  - `loading`：配合旋转 `LoaderCircle` 图标并禁用重复触发（`prefers-reduced-motion` 下停止旋转）
+
+## 2. 表单与输入组件
+
+- **Checkbox（`src/components/ui/checkbox.tsx`）**：
+  - 完整支持 `checked`（`CheckIcon`）与 `indeterminate`（`MinusIcon` + `bg-primary` 填充，使用 `group/checkbox` 兼容受控与非受控用法）。
+  - 未选中态与禁用态保持足够边框对比度（`border-foreground/30`），在半透明或浅灰底上均清晰可见。
+- **Slider（`src/components/ui/slider.tsx`）**：未填充轨道采用 `bg-foreground/15`（暗色 `bg-foreground/20`），避免在柔和背景上隐形。
+- **Input / Textarea / Select / Switch / RadioGroup**：统一使用语义变量，表单校验错误通过 `aria-invalid` 与 `role="alert"` 呈现。
+
+## 3. 特色组合组件（`src/design-system/patterns/`）
+
+| 组件 | 文件 | 用途与关键特性 |
+| --- | --- | --- |
+| `GlassTabBar` & `useTabBarScroll` | `patterns/glass-tab-bar.tsx` + `.css` | iOS 高透毛玻璃底部导航；支持点按、按住横拖跟手吸附、内容上滚 94% 缩放、键盘聚焦 |
+| `PreviewDialog` | `patterns/preview-dialog.tsx` | 跨端自适应弹层：`platform="desktop"` 为居中磨砂对话框，`platform="ios"` 为底部弹出 Sheet（带拖拽把手），支持 `container` 局部挂载；调用方应将 `open` 状态与内容状态分离以避免退出动画闪烁 |
+| `GlassSparkles` | `patterns/glass-sparkles.tsx` | 磨砂表面星光反射装饰；浅色模式自带柔和光晕（`--glass-star-glow`），减少动态效果时自动隐藏 |
+| `OrbitArtwork` | `patterns/orbit-artwork.tsx` | Hero / 引导页的 Canvas 轨道线稿，通过 `MutationObserver` 自动跟随 `data-palette` 实时重绘对应潘通色系 |
+| `StateSample` | `patterns/state-sample.tsx` | 统一的 `loading`（骨架屏）、`empty`、`error`、`offline`、`forbidden` 页面级反馈模块 |
+| `Mark` / `IconButton` / `Meter` / `ProjectBadge` / `ProjectIcon` / `ListArrow` / `SuccessIcon` | `patterns/brand.tsx` | 品牌与列表常用小件 |
+
+## 4. 桌面 H5 与 iOS 端侧差异约定
+
+| 维度 | 桌面 H5 | iOS 风格 |
+| --- | --- | --- |
+| 主导航 | 顶部双行：第一行品牌/空间/搜索/消息/头像，第二行模块页签 | 底部悬浮高透毛玻璃 `GlassTabBar`（内容可从下方滚过） |
+| 顶栏返回键 | 无全局返回键（靠页签与面包屑） | **一级 Tab 页（首页/项目/消息/我的）不显示返回箭头**；仅二级/沉浸页显示返回上级 |
+| 首页指标卡 | 3 列横向卡片 | 2+1 便当盒布局（上 2 列 + 下通栏），保证字号 `>= 11px` 不挤压 |
+| 弹层形态 | 居中磨砂 Dialog，支持 Esc 关闭 | 底部上滑磨砂 Sheet，顶部带 `sheet-handle` |
+| 列表交互 | 支持行前 Checkbox 批量选择与进度条展示 | 省略行前 Checkbox，优先保证主标题单行清晰与充足触控高度 |

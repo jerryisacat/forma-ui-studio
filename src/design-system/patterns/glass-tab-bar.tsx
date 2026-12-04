@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState, type CSSProperties, type PointerEvent, type UIEvent } from "react"
 import type { LucideIcon } from "lucide-react"
-import { GlassSparkles } from "./ui"
+import { GlassSparkles } from "./glass-sparkles"
 
-type TabItem<T> = { id: T; title: string; icon: LucideIcon }
+export type TabItem<T> = { id: T; title: string; icon: LucideIcon }
 type Gesture = {
   pointerId: number
   startX: number
@@ -76,7 +76,7 @@ export function GlassTabBar<T extends string>({ items, activeId, onSelect, unrea
       dragging: false,
     }
     event.currentTarget.setPointerCapture(event.pointerId)
-    setPress({ position: index, dragging: false })
+    setPress({ position: selected >= 0 ? selected : index, dragging: false })
   }
 
   function getPosition(current: Gesture, clientX: number) {

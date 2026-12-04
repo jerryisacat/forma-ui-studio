@@ -1,8 +1,10 @@
 import "@fontsource-variable/inter"
 import "@fontsource-variable/manrope"
-import "./index.css"
+import "./design-system/index.css"
+import "./studio/frames/frames.css"
+import "./studio/studio.css"
 import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
-import { App } from "./studio"
+import { StudioApp } from "./studio/StudioApp"
 
-createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>)
+createRoot(document.getElementById("root")!).render(<StrictMode><StudioApp /></StrictMode>)

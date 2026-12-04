@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--ring);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { min-width: 320px; scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background-color: var(--background);
+  background-image: var(--page-backdrop);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 12px 12px;
+  background-attachment: fixed;
+  color: var(--foreground);
+  font: 400 15px/1.5 "Inter Variable", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button, a, select, input, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; }
+
+[data-slot=input], [data-slot=textarea] { background: var(--card); }
+[data-slot=select-trigger] { background: var(--card); color: var(--foreground); }
+[data-slot=select-content], [data-slot=dropdown-menu-content] { z-index: 100; }
+[data-slot=select-item] { min-height: 32px; }
+
+.icon-button { position: relative; flex: 0 0 auto; color: var(--muted-foreground); }
+.icon-button:hover { color: var(--foreground); }
+.skip-link { position: fixed; top: 8px; left: 10px; z-index: 200; padding: 8px 14px; background: var(--card); color: var(--foreground); border-radius: 8px; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+#review-main:focus { outline: none; }
+
+@layer base {
+  * { @apply border-border; }
+}

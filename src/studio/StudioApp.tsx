@@ -2,11 +2,13 @@ import { lazy, Suspense, useEffect, useState } from "react"
 import { ArrowUpRight, CheckCircle2, CircleDot, Layers3, Monitor, Moon, PanelTop, Smartphone, Sun, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { initialProjects, notifications, previewStates, scenes, studioNav, type PreviewState, type Project, type Scene, type StudioPage } from "./catalog"
-import { AppFrame, type FrameProps } from "./frames"
-import { GlassSparkles, IconButton, Mark } from "./ui"
+import { IconButton, Mark } from "@/design-system/patterns/brand"
+import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
+import { colorThemes, type ThemeId } from "@/design-system/tokens/themes"
+import { AppFrame, type FrameProps } from "./frames/DeviceFrame"
+import { initialProjects, notifications, previewStates, projectTasks, scenes, studioNav, type PreviewState, type Project, type Scene, type StudioPage } from "./mock/fixtures"
 
-const DesignLab = lazy(() => import("./lab"))
+const DesignLab = lazy(() => import("./lab/DesignLab"))
 
 type DeviceView = "both" | "desktop" | "ios"
 
@@ -26,12 +28,16 @@ function readLocation(): { page: StudioPage; scene: Scene } {
   }
 }
 
-export function App() {
+export function StudioApp() {
   const [location, setLocation] = useState(readLocation)
   const { page, scene } = location
   const [previewState, setPreviewState] = useState<PreviewState>("default")
-  const [view, setView] = useState<DeviceView>("both")
+  const [view, setView] = useState<DeviceView>(() => window.matchMedia("(max-width: 660px)").matches ? "ios" : "both")
   const [dark, setDark] = useState(() => localStorage.getItem("forma-theme") === "dark")
+  const [palette, setPalette] = useState<ThemeId>(() => {
+    const saved = localStorage.getItem("forma-palette")
+    return saved === "mocha" || saved === "iris" || saved === "blue" ? saved : "blue"
+  })
   const [reduceMotion, setReduceMotion] = useState(() => localStorage.getItem("forma-reduced") === "true")
   const [projects, setProjects] = useState(initialProjects)
   const [projectId, setProjectId] = useState(initialProjects[0].id)
@@ -51,6 +57,10 @@ export function App() {
     document.documentElement.classList.toggle("dark", dark)
     localStorage.setItem("forma-theme", dark ? "dark" : "light")
   }, [dark])
+  useEffect(() => {
+    document.documentElement.dataset.palette = palette
+    localStorage.setItem("forma-palette", palette)
+  }, [palette])
   useEffect(() => {
     document.documentElement.dataset.motion = reduceMotion ? "reduced" : "full"
     localStorage.setItem("forma-reduced", String(reduceMotion))
@@ -87,7 +97,10 @@ export function App() {
     setTask: (id, task, done) => setProjects((items) => items.map((project) => {
       if (project.id !== id) return project
       const completed = project.completedTasks ?? []
-      return { ...project, completedTasks: done ? Array.from(new Set([...completed, task])) : completed.filter((item) => item !== task) }
+      const nextCompleted = done ? Array.from(new Set([...completed, task])) : completed.filter((item) => item !== task)
+      const progress = Math.round((nextCompleted.length / projectTasks.length) * 100)
+      const status = progress === 0 ? "规划中" : progress === 100 ? "已完成" : "进行中"
+      return { ...project, completedTasks: nextCompleted, progress, status }
     })),
     clearState: () => setPreviewState("default"),
     unread,
@@ -99,6 +112,8 @@ export function App() {
     notify,
     dark,
     setDark,
+    palette,
+    setPalette,
     annual,
     setAnnual,
   }
@@ -118,7 +133,14 @@ export function App() {
     </aside>
     <div className="studio-content">
       <header className="studio-header"><div className="studio-crumb"><ActiveIcon size={16} /><span>Forma UI</span><i>/</i><strong>{activeNav.title}</strong></div>
-      <Button variant="outline" size="sm" className="theme-button" aria-label={dark ? "切换浅色主题" : "切换深色主题"} onClick={() => setDark(!dark)}>{dark ? <Sun size={16} /> : <Moon size={16} />}<span>{dark ? "浅色模式" : "深色模式"}</span></Button></header>
+      <div className="studio-header-actions">
+        <div className="palette-switch" role="group" aria-label="配色方案">
+          {colorThemes.map((item) => <button key={item.id} type="button" aria-pressed={palette === item.id} onClick={() => setPalette(item.id)} title={item.pantoneLabel}>
+            <span className="palette-dot" style={{ background: dark ? item.dotDark : item.dot }} /><span>{item.name}</span>
+          </button>)}
+        </div>
+        <Button variant="outline" size="sm" className="theme-button" aria-label={dark ? "切换浅色主题" : "切换深色主题"} onClick={() => setDark(!dark)}>{dark ? <Sun size={16} /> : <Moon size={16} />}<span>{dark ? "浅色模式" : "深色模式"}</span></Button>
+      </div></header>
       <main id="review-main" className="studio-main" tabIndex={-1}>
         <div className="studio-heading">
           <div><h1>{descriptions[page].title}</h1><p>{descriptions[page].text}</p></div>
@@ -144,7 +166,7 @@ export function App() {
           <div className="preview-footer"><div><strong>{selectedScene.title}</strong><span>{previewState === "default" ? selectedScene.description : previewStates.find((item) => item.id === previewState)?.text}</span></div><div className="tag-stack">{selectedScene.patterns.map((pattern) => <span className="neutral-tag" key={pattern}>{pattern}</span>)}</div></div>
         </>}
         {page !== "preview" && <Suspense fallback={<p role="status">正在加载评审页面…</p>}>
-          <DesignLab page={page} openScene={openScene} dark={dark} notify={notify} reduced={reduceMotion} setReduced={setReduceMotion} />
+          <DesignLab page={page} openScene={openScene} dark={dark} palette={palette} setPalette={setPalette} notify={notify} reduced={reduceMotion} setReduced={setReduceMotion} />
         </Suspense>}
       </main>
     </div>

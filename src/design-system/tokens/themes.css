@@ -1,0 +1,445 @@
+:root {
+  /* Palette 1 (Default): 静谧云蓝 — PANTONE 19-4052 Classic Blue + 16-4019 Slate Blue */
+  --brand-deep: #0f4c81;
+  --brand-accent: #9cc9fa;
+  --background: #f3f5f8;
+  --card: #fff;
+  --foreground: #162233;
+  --muted-foreground: #53647a;
+  --subtle: #697b91;
+  --border: #dae2ec;
+  --muted: #eaf0f7;
+  --accent: #e1ecf8;
+  --secondary: #e2ecf7;
+  --primary: #0f4c81;
+  --primary-foreground: #fff;
+  --ring: #2a6fb0;
+  --success: #1d5e96;
+  --warning: #9a621e;
+  --destructive: #b5343c;
+  --stage: #edf2f7;
+  --dot: #c9d5e4;
+  --shadow: 0 2px 4px #10243d08, 0 12px 28px #10243d10;
+  --phone-bezel: #1d2b3a;
+  --phone-ring: #3d5168;
+  --phone-island: #101924;
+  --avatar-bg: #dbe9f8;
+  --avatar-ink: #12406d;
+  --hero-bg: linear-gradient(108deg, #0d3862 0%, #114778 52%, #1b568a 100%);
+  --hero-fade: #0f416e;
+  --hero-grid: #9cc9fa17;
+  --hero-kicker: #d4e8fd;
+  --hero-copy: #cde0f4;
+  --hero-btn-bg: #9cc9fae0;
+  --hero-btn-hover: #b6d8fcf0;
+  --hero-btn-edge: #e8f4ffa6;
+  --hero-btn-ink: #0c2947;
+  --chart-1: #adc6e2;
+  --chart-2: #6c99c8;
+  --glass-nav: #f4f8fd5c;
+  --glass-panel-fill: #f6f9fde3;
+  --glass-gleam: #ffffff80;
+  --glass-edge: #ffffffcc;
+  --glass-lens: #b4d1f26e;
+  --glass-shadow: 0 5px 16px #10243d26;
+  --glass-lens-shadow: 0 1px 4px #10243d24;
+  --glass-star: #ffffff;
+  --glass-star-glow: 0 0 2.5px #0f4c81c7, 0 0 6px #7cb8f7b8;
+  --glass-btn-radius: 9999px;
+  --glass-btn-blur: 14px;
+  --glass-btn-sat: 185%;
+  --glass-btn-primary-bg: #0f4c81cf;
+  --glass-btn-primary-hover: #0c3f6ce3;
+  --glass-btn-primary-edge: #ffffff52;
+  --glass-btn-primary-shadow: inset 0 1px 0 #ffffff47, 0 5px 14px #0f4c8133, 0 1px 2px #0f4c8122;
+  --glass-btn-secondary-bg: #bdd6f28a;
+  --glass-btn-secondary-hover: #accbebad;
+  --glass-btn-secondary-edge: #ffffffd9;
+  --glass-btn-secondary-shadow: inset 0 1px 0 #ffffffc7, 0 4px 12px #10243d1c, 0 1px 2px #10243d12;
+  --glass-btn-outline-bg: #f6f9fd8f;
+  --glass-btn-outline-hover: #f2f7fdc4;
+  --glass-btn-outline-edge: #ffffffe6;
+  --glass-btn-outline-ring: #0f4c8129;
+  --glass-btn-outline-shadow: inset 0 1px 0 #ffffffeb, 0 4px 12px #10243d17, 0 0 0 1px var(--glass-btn-outline-ring);
+  --glass-btn-ghost-hover: #e5effaa8;
+  --glass-btn-ghost-edge: #ffffffbd;
+  --glass-btn-destructive-bg: #b5343cc9;
+  --glass-btn-destructive-hover: #9c2830de;
+  --glass-btn-destructive-edge: #ffe0e059;
+  --glass-btn-destructive-shadow: inset 0 1px 0 #ffffff47, 0 5px 14px #9c283030, 0 1px 2px #9c28301f;
+  --glass-surface: #ffffffbf;
+  --glass-surface-soft: #eef3f980;
+  --page-backdrop:
+    radial-gradient(ellipse 52% 56% at 14% 12%, color-mix(in srgb, #899bb8 30%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 54% 84%, color-mix(in srgb, #0f4c81 13%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 88% 18%, color-mix(in srgb, #ffbe98 20%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--dot) 84%, transparent) 1px, transparent 1px);
+  color-scheme: light;
+}
+
+:root.dark {
+  --brand-deep: #0e2d4d;
+  --brand-accent: #8bc4ff;
+  --background: #111720;
+  --card: #17202c;
+  --foreground: #edf3fa;
+  --muted-foreground: #9baec4;
+  --subtle: #879bb3;
+  --border: #2d3c4e;
+  --muted: #1c2735;
+  --accent: #243549;
+  --secondary: #26384d;
+  --primary: #7ebaf8;
+  --primary-foreground: #0b223b;
+  --ring: #7ebaf8;
+  --success: #7ebaf8;
+  --warning: #f3c37d;
+  --destructive: #f28b92;
+  --stage: #141c27;
+  --dot: #2b3a4d;
+  --shadow: 0 10px 24px #0004;
+  --phone-bezel: #0b1017;
+  --phone-ring: #29384a;
+  --phone-island: #070b10;
+  --avatar-bg: #23384f;
+  --avatar-ink: #b9dbfd;
+  --hero-bg: linear-gradient(108deg, #0d2846 0%, #133960 52%, #1b4875 100%);
+  --hero-fade: #0f2f52;
+  --hero-grid: #8bc4ff17;
+  --hero-kicker: #cfe6ff;
+  --hero-copy: #bfd5ec;
+  --hero-btn-bg: #8bc4ffdb;
+  --hero-btn-hover: #a7d3ffeb;
+  --hero-btn-edge: #e2f1ff88;
+  --hero-btn-ink: #0b223b;
+  --chart-1: #3b5878;
+  --chart-2: #5a87b8;
+  --glass-nav: #13203066;
+  --glass-panel-fill: #162130e3;
+  --glass-gleam: #e3f0ff33;
+  --glass-edge: #d9ecff54;
+  --glass-lens: #6ca6e64d;
+  --glass-shadow: 0 8px 20px #00000047;
+  --glass-lens-shadow: 0 1px 5px #0000003d;
+  --glass-star: #edf6ff;
+  --glass-star-glow: 0 0 3px #7ebaf8cc, 0 0 7px #7ebaf878;
+  --glass-btn-primary-bg: #7ebaf8d6;
+  --glass-btn-primary-hover: #96c8fae6;
+  --glass-btn-primary-edge: #ebf6ff8a;
+  --glass-btn-primary-shadow: inset 0 1px 0 #ffffff75, 0 5px 16px #5fa6f233, 0 1px 3px #0000003d;
+  --glass-btn-secondary-bg: #7697bd4a;
+  --glass-btn-secondary-hover: #89aad166;
+  --glass-btn-secondary-edge: #d9ecff54;
+  --glass-btn-secondary-shadow: inset 0 1px 0 #e3f0ff38, 0 4px 12px #00000038;
+  --glass-btn-outline-bg: #1723328f;
+  --glass-btn-outline-hover: #213247b8;
+  --glass-btn-outline-edge: #d9ecff4d;
+  --glass-btn-outline-ring: #d9ecff21;
+  --glass-btn-outline-shadow: inset 0 1px 0 #e3f0ff30, 0 4px 12px #00000036, 0 0 0 1px var(--glass-btn-outline-ring);
+  --glass-btn-ghost-hover: #7ebaf833;
+  --glass-btn-ghost-edge: #d9ecff40;
+  --glass-btn-destructive-bg: #d94a53c7;
+  --glass-btn-destructive-hover: #e85a63de;
+  --glass-btn-destructive-edge: #ffd6d861;
+  --glass-btn-destructive-shadow: inset 0 1px 0 #ffe8e84d, 0 5px 14px #c4363e38;
+  --glass-surface: #17202cc2;
+  --glass-surface-soft: #141c277d;
+  --page-backdrop:
+    radial-gradient(ellipse 52% 56% at 14% 12%, color-mix(in srgb, #5694db 18%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 54% 84%, color-mix(in srgb, #0f4c81 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 88% 18%, color-mix(in srgb, #ffbe98 10%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--dot) 82%, transparent) 1px, transparent 1px);
+  color-scheme: dark;
+}
+
+/* Palette 2: 云舞摩卡 — PANTONE 11-4201 Cloud Dancer + 17-1230 Mocha Mousse + 19-1012 French Roast */
+:root[data-palette=mocha] {
+  --brand-deep: #58423f;
+  --brand-accent: #ffbe98;
+  --background: #f0eee9;
+  --card: #fff;
+  --foreground: #2f2320;
+  --muted-foreground: #6f5d57;
+  --subtle: #85736c;
+  --border: #ddd5ce;
+  --muted: #ebe5df;
+  --accent: #efe3db;
+  --secondary: #eadcd2;
+  --primary: #58423f;
+  --primary-foreground: #fff;
+  --ring: #a47864;
+  --success: #8b5e4b;
+  --warning: #9e6424;
+  --destructive: #ae3a3e;
+  --stage: #ebe6e0;
+  --dot: #d2c5bc;
+  --shadow: 0 2px 4px #33211b08, 0 12px 28px #33211b10;
+  --phone-bezel: #362824;
+  --phone-ring: #5a4640;
+  --phone-island: #1f1614;
+  --avatar-bg: #efe0d6;
+  --avatar-ink: #58423f;
+  --hero-bg: linear-gradient(108deg, #3d2b26 0%, #523b36 52%, #684b44 100%);
+  --hero-fade: #44302b;
+  --hero-grid: #ffbe981a;
+  --hero-kicker: #fae2d4;
+  --hero-copy: #e9d7cd;
+  --hero-btn-bg: #ffbe98e0;
+  --hero-btn-hover: #ffd0b4f2;
+  --hero-btn-edge: #fff1e8a6;
+  --hero-btn-ink: #35211b;
+  --chart-1: #d4b8aa;
+  --chart-2: #b58c78;
+  --glass-nav: #fcf8f35e;
+  --glass-panel-fill: #fdf9f5e6;
+  --glass-gleam: #ffffff82;
+  --glass-edge: #ffffffcf;
+  --glass-lens: #dfb8a26b;
+  --glass-shadow: 0 5px 16px #33211b24;
+  --glass-lens-shadow: 0 1px 4px #33211b22;
+  --glass-star: #fffcf7;
+  --glass-star-glow: 0 0 2.5px #7c4f3ec7, 0 0 6px #ffbe98cc;
+  --glass-btn-primary-bg: #58423fd4;
+  --glass-btn-primary-hover: #473431e6;
+  --glass-btn-primary-edge: #fff2e854;
+  --glass-btn-primary-shadow: inset 0 1px 0 #fff5ed4a, 0 5px 14px #452f2a33, 0 1px 2px #452f2a22;
+  --glass-btn-secondary-bg: #dfbfb08a;
+  --glass-btn-secondary-hover: #d4ae9bad;
+  --glass-btn-secondary-edge: #ffffffd9;
+  --glass-btn-secondary-shadow: inset 0 1px 0 #ffffffc7, 0 4px 12px #3b26201c, 0 1px 2px #3b262012;
+  --glass-btn-outline-bg: #fffcf894;
+  --glass-btn-outline-hover: #fbf6f0c7;
+  --glass-btn-outline-edge: #ffffffe6;
+  --glass-btn-outline-ring: #6e4e432b;
+  --glass-btn-outline-shadow: inset 0 1px 0 #ffffffeb, 0 4px 12px #3b262017, 0 0 0 1px var(--glass-btn-outline-ring);
+  --glass-btn-ghost-hover: #efe3dba8;
+  --glass-btn-ghost-edge: #ffffffbd;
+  --glass-btn-destructive-bg: #ae3a3ec9;
+  --glass-btn-destructive-hover: #962c30de;
+  --glass-btn-destructive-edge: #ffe0e059;
+  --glass-btn-destructive-shadow: inset 0 1px 0 #ffffff47, 0 5px 14px #962c3030, 0 1px 2px #962c301f;
+  --glass-surface: #fffdfac2;
+  --glass-surface-soft: #ede7e080;
+  --page-backdrop:
+    radial-gradient(ellipse 52% 56% at 14% 12%, color-mix(in srgb, #ffbe98 28%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 54% 84%, color-mix(in srgb, #a47864 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 88% 18%, color-mix(in srgb, #d3beb6 28%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--dot) 84%, transparent) 1px, transparent 1px);
+}
+
+:root.dark[data-palette=mocha] {
+  --brand-deep: #3a2925;
+  --brand-accent: #ffbe98;
+  --background: #1b1614;
+  --card: #241d1a;
+  --foreground: #f4ede8;
+  --muted-foreground: #b8a69e;
+  --subtle: #9e8d85;
+  --border: #41342f;
+  --muted: #2c2320;
+  --accent: #3c2e28;
+  --secondary: #40322c;
+  --primary: #e5b296;
+  --primary-foreground: #2b1a15;
+  --ring: #ffbe98;
+  --success: #e5b296;
+  --warning: #f4c280;
+  --destructive: #f19295;
+  --stage: #1f1917;
+  --dot: #3d312c;
+  --phone-bezel: #120e0d;
+  --phone-ring: #3d302b;
+  --phone-island: #0a0807;
+  --avatar-bg: #45332c;
+  --avatar-ink: #f7d5c2;
+  --hero-bg: linear-gradient(108deg, #332420 0%, #48332d 52%, #5c4139 100%);
+  --hero-fade: #392823;
+  --hero-grid: #ffbe981a;
+  --hero-kicker: #fce3d4;
+  --hero-copy: #e6d4cb;
+  --hero-btn-bg: #ffbe98db;
+  --hero-btn-hover: #ffd1b5eb;
+  --hero-btn-edge: #fff0e588;
+  --hero-btn-ink: #2e1c16;
+  --chart-1: #694f44;
+  --chart-2: #a47864;
+  --glass-nav: #241b1868;
+  --glass-panel-fill: #241d1ae3;
+  --glass-gleam: #fff0e633;
+  --glass-edge: #f5dfd154;
+  --glass-lens: #c4927a4d;
+  --glass-star: #fff4eb;
+  --glass-star-glow: 0 0 3px #ffbe98cc, 0 0 7px #e5b29678;
+  --glass-btn-primary-bg: #e5b296d6;
+  --glass-btn-primary-hover: #f0c3aae6;
+  --glass-btn-primary-edge: #ffece08a;
+  --glass-btn-primary-shadow: inset 0 1px 0 #ffffff75, 0 5px 16px #d4987833, 0 1px 3px #0000003d;
+  --glass-btn-secondary-bg: #a478644f;
+  --glass-btn-secondary-hover: #b88a756b;
+  --glass-btn-secondary-edge: #f5dfd154;
+  --glass-btn-secondary-shadow: inset 0 1px 0 #fff0e638, 0 4px 12px #00000038;
+  --glass-btn-outline-bg: #2a211e91;
+  --glass-btn-outline-hover: #3b2f2ab8;
+  --glass-btn-outline-edge: #f5dfd14d;
+  --glass-btn-outline-ring: #f5dfd121;
+  --glass-btn-outline-shadow: inset 0 1px 0 #fff0e630, 0 4px 12px #00000036, 0 0 0 1px var(--glass-btn-outline-ring);
+  --glass-btn-ghost-hover: #e5b29633;
+  --glass-btn-ghost-edge: #f5dfd140;
+  --glass-btn-destructive-bg: #d94d52c7;
+  --glass-btn-destructive-hover: #e85e63de;
+  --glass-btn-destructive-edge: #ffd6d861;
+  --glass-btn-destructive-shadow: inset 0 1px 0 #ffe8e84d, 0 5px 14px #c4363e38;
+  --glass-surface: #241d1ac4;
+  --glass-surface-soft: #1f191780;
+  --page-backdrop:
+    radial-gradient(ellipse 52% 56% at 14% 12%, color-mix(in srgb, #ffbe98 13%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 54% 84%, color-mix(in srgb, #a47864 20%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 88% 18%, color-mix(in srgb, #805c52 16%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--dot) 82%, transparent) 1px, transparent 1px);
+}
+
+/* Palette 3: 暮光虹彩 — PANTONE 19-3936 Future Dusk + 17-3938 Very Peri + 13-3820 Lavender Fog */
+:root[data-palette=iris] {
+  --brand-deep: #474972;
+  --brand-accent: #d8cefa;
+  --background: #f5f4f8;
+  --card: #fff;
+  --foreground: #202138;
+  --muted-foreground: #5e607d;
+  --subtle: #757794;
+  --border: #dfdceb;
+  --muted: #eeecf5;
+  --accent: #e8e5f7;
+  --secondary: #e7e3f5;
+  --primary: #56579c;
+  --primary-foreground: #fff;
+  --ring: #6667ab;
+  --success: #5b5ca3;
+  --warning: #966122;
+  --destructive: #b63952;
+  --stage: #efedf6;
+  --dot: #d0cde0;
+  --shadow: 0 2px 4px #1f204208, 0 12px 28px #1f204210;
+  --phone-bezel: #26273f;
+  --phone-ring: #494b6e;
+  --phone-island: #161729;
+  --avatar-bg: #e5e2f7;
+  --avatar-ink: #3c3d75;
+  --hero-bg: linear-gradient(108deg, #2e3054 0%, #41436d 52%, #55568d 100%);
+  --hero-fade: #383a61;
+  --hero-grid: #d8cefa1a;
+  --hero-kicker: #e5dffc;
+  --hero-copy: #d7d5ec;
+  --hero-btn-bg: #d8cefae6;
+  --hero-btn-hover: #e6dffff5;
+  --hero-btn-edge: #f5f2ffa8;
+  --hero-btn-ink: #242547;
+  --chart-1: #bfbde0;
+  --chart-2: #8e8ec7;
+  --glass-nav: #f8f6fd5e;
+  --glass-panel-fill: #f9f8fee6;
+  --glass-gleam: #ffffff85;
+  --glass-edge: #ffffffcf;
+  --glass-lens: #c7c1eb6b;
+  --glass-shadow: 0 5px 16px #23244a24;
+  --glass-lens-shadow: 0 1px 4px #23244a22;
+  --glass-star: #ffffff;
+  --glass-star-glow: 0 0 2.5px #56579cc7, 0 0 6px #b5aef7cc;
+  --glass-btn-primary-bg: #56579cd4;
+  --glass-btn-primary-hover: #474887e6;
+  --glass-btn-primary-edge: #ffffff54;
+  --glass-btn-primary-shadow: inset 0 1px 0 #ffffff47, 0 5px 14px #45468533, 0 1px 2px #45468522;
+  --glass-btn-secondary-bg: #d2c4d694;
+  --glass-btn-secondary-hover: #c5b3cbb5;
+  --glass-btn-secondary-edge: #ffffffd9;
+  --glass-btn-secondary-shadow: inset 0 1px 0 #ffffffc7, 0 4px 12px #26274a1c, 0 1px 2px #26274a12;
+  --glass-btn-outline-bg: #faf9fe94;
+  --glass-btn-outline-hover: #f3f1fcc7;
+  --glass-btn-outline-edge: #ffffffe6;
+  --glass-btn-outline-ring: #47497229;
+  --glass-btn-outline-shadow: inset 0 1px 0 #ffffffeb, 0 4px 12px #26274a17, 0 0 0 1px var(--glass-btn-outline-ring);
+  --glass-btn-ghost-hover: #ebe8f7a8;
+  --glass-btn-ghost-edge: #ffffffbd;
+  --glass-btn-destructive-bg: #b63952c9;
+  --glass-btn-destructive-hover: #9e2c43de;
+  --glass-btn-destructive-edge: #ffe0e859;
+  --glass-btn-destructive-shadow: inset 0 1px 0 #ffffff47, 0 5px 14px #9e2c4330, 0 1px 2px #9e2c431f;
+  --glass-surface: #ffffffc2;
+  --glass-surface-soft: #efedf680;
+  --page-backdrop:
+    radial-gradient(ellipse 52% 56% at 14% 12%, color-mix(in srgb, #d2c4d6 42%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 54% 84%, color-mix(in srgb, #6667ab 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 88% 18%, color-mix(in srgb, #899bb8 22%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--dot) 84%, transparent) 1px, transparent 1px);
+}
+
+:root.dark[data-palette=iris] {
+  --brand-deep: #2d2e4f;
+  --brand-accent: #cfc9ff;
+  --background: #141521;
+  --card: #1c1e2e;
+  --foreground: #efeff8;
+  --muted-foreground: #a6a7c4;
+  --subtle: #8f90ad;
+  --border: #353752;
+  --muted: #222438;
+  --accent: #2e304d;
+  --secondary: #313352;
+  --primary: #aeacf2;
+  --primary-foreground: #1b1c38;
+  --ring: #cfc9ff;
+  --success: #b8b5f7;
+  --warning: #f2c27d;
+  --destructive: #f390a3;
+  --stage: #171826;
+  --dot: #31334d;
+  --phone-bezel: #0d0e17;
+  --phone-ring: #323452;
+  --phone-island: #08090f;
+  --avatar-bg: #323457;
+  --avatar-ink: #dbd7fc;
+  --hero-bg: linear-gradient(108deg, #242542 0%, #34365e 52%, #464878 100%);
+  --hero-fade: #2b2d4f;
+  --hero-grid: #cfc9ff1a;
+  --hero-kicker: #e4e0ff;
+  --hero-copy: #d2d1ea;
+  --hero-btn-bg: #cfc9ffdb;
+  --hero-btn-hover: #dedaffeb;
+  --hero-btn-edge: #f3f1ff8a;
+  --hero-btn-ink: #1d1e3b;
+  --chart-1: #4d4f7a;
+  --chart-2: #7b7cb8;
+  --glass-nav: #1a1b2e68;
+  --glass-panel-fill: #1c1e2ee3;
+  --glass-gleam: #ebe8ff33;
+  --glass-edge: #e0dcff54;
+  --glass-lens: #8b89d94d;
+  --glass-star: #f3f1ff;
+  --glass-star-glow: 0 0 3px #b8b5f7cc, 0 0 7px #aeacf278;
+  --glass-btn-primary-bg: #aeacf2d6;
+  --glass-btn-primary-hover: #c1bff7e6;
+  --glass-btn-primary-edge: #f0eeff8a;
+  --glass-btn-primary-shadow: inset 0 1px 0 #ffffff75, 0 5px 16px #908de633, 0 1px 3px #0000003d;
+  --glass-btn-secondary-bg: #8482c44a;
+  --glass-btn-secondary-hover: #9795d666;
+  --glass-btn-secondary-edge: #e0dcff54;
+  --glass-btn-secondary-shadow: inset 0 1px 0 #ebe8ff38, 0 4px 12px #00000038;
+  --glass-btn-outline-bg: #1f203291;
+  --glass-btn-outline-hover: #2c2e47b8;
+  --glass-btn-outline-edge: #e0dcff4d;
+  --glass-btn-outline-ring: #e0dcff21;
+  --glass-btn-outline-shadow: inset 0 1px 0 #ebe8ff30, 0 4px 12px #00000036, 0 0 0 1px var(--glass-btn-outline-ring);
+  --glass-btn-ghost-hover: #aeacf233;
+  --glass-btn-ghost-edge: #e0dcff40;
+  --glass-btn-destructive-bg: #d94c68c7;
+  --glass-btn-destructive-hover: #e85d79de;
+  --glass-btn-destructive-edge: #ffd6e061;
+  --glass-btn-destructive-shadow: inset 0 1px 0 #ffe8ee4d, 0 5px 14px #c4365238;
+  --glass-surface: #1c1e2ec4;
+  --glass-surface-soft: #17182680;
+  --page-backdrop:
+    radial-gradient(ellipse 52% 56% at 14% 12%, color-mix(in srgb, #8886d6 18%, transparent), transparent 72%),
+    radial-gradient(ellipse 48% 58% at 54% 84%, color-mix(in srgb, #474972 28%, transparent), transparent 70%),
+    radial-gradient(ellipse 46% 52% at 88% 18%, color-mix(in srgb, #d2c4d6 12%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--dot) 82%, transparent) 1px, transparent 1px);
+}

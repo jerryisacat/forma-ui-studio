@@ -1,8 +1,10 @@
-# Forma UI Studio
+# Forma UI Studio (`frontend-ui-sets`)
 
-Forma 是一个本地跨端评审 mock。React、Vite 和 TypeScript 承载桌面 H5 与 iOS 模拟界面。组件基于 shadcn/ui 的 New York 样式和 Radix UI，使用 Tailwind CSS 和共享主题变量。
+基于 React、Vite、TypeScript、Tailwind CSS 与 shadcn/ui（New York + Radix UI）沉淀的跨端设计系统资产库与本地浏览器评审台，同时支持桌面 H5 与 iOS 风格界面对照预览。
 
-## 运行
+> 本仓库为**公开仓库**，所有示例均采用虚构数据，不包含任何私密信息。
+
+## 快速启动
 
 ```sh
 npm ci
@@ -10,34 +12,43 @@ npm run dev -- --host 127.0.0.1
 npm run build
 ```
 
-## 评审内容
+## 评审台入口
 
-| 入口 | 内容 |
+| 左侧导航 | 说明 |
 | --- | --- |
-| 场景预览 | 双端并排或单端预览，适用页面可切换正常、加载、空、错误、离线和无权限状态 |
-| 页面地图 | 12 个可操作的示例页面，每个页面标明主要组件和交互 |
-| 基础规范 | 语义色、深浅主题、排版、间距、圆角、键盘焦点和减少动态效果 |
-| 组件库 | 操作、输入、导航、展示、反馈和浮层，含按钮状态、输入校验、布局与反馈变体 |
-| 交互动效 | 毛玻璃导航、按压、内容切换、对话框、底部面板、轻提示和进度变化，支持重播和慢速预览 |
+| 场景预览 | 双端并排或单端（桌面 H5 / iOS）预览 12 个示例页，可切换 6 种页面状态与 3 套潘通配色 + 深浅模式 |
+| 页面地图 | 按「进入与账户 / 核心业务 / 交易与结果」组织的 12 个示例页导航与模式标签 |
+| 基础规范 | 3 套潘通语义色板（点击复制 CSS 变量）、排版字阶、4px 间距与胶囊圆角规范 |
+| 组件库 | 操作、输入、导航、展示、反馈、浮层 6 类组件变体与交互状态演示 |
+| 交互动效 | 8 项核心过渡与手势（支持重播、3 倍慢速、减少动态效果切换） |
 
-评审意见可按「页面或组件 / 端 / 状态 / 修改内容」记录。
+## 仓库结构
 
-## 导航和动效评审稿
+```text
+├── AGENTS.md                 # AI Agent 阅读路由、安全红线与协作规则
+├── README.md                 # 项目总览与运行入口
+├── docs/                     # 结构化设计规范与复用手册
+│   ├── STATUS.md             # 验收状态台账（已验收 / 评审中 / 仅示例）
+│   ├── themes-and-surfaces.md# 3 套潘通主题、波点渐变背景与磨砂质感
+│   ├── components.md         # 组件规范、变体状态与跨端差异
+│   ├── motion-and-gestures.md# 动效参数表与手势规范
+│   └── reuse-guide.md        # 面向其他项目的按需复用配方
+└── src/
+    ├── components/ui/        # shadcn/ui 基础组件（兼容 shadcn CLI）
+    ├── design-system/        # ★ 可直接复用的设计令牌、样式与组合组件
+    │   ├── index.css         # 设计系统样式统一入口
+    │   ├── tokens/           # themes / motion / base / surfaces
+    │   └── patterns/         # GlassTabBar / PreviewDialog / OrbitArtwork 等
+    ├── lib/utils.ts          # 通用工具（cn）
+    └── studio/               # 本地评审台外壳、模拟设备帧与实验面板（仅展示）
+```
 
-- 桌面 H5 将工作区入口、搜索和个人入口放在顶部第一行。概览、项目、消息、设置和订阅集中在第二行，内容区在两行导航下方。
-- iOS 底部导航使用高透毛玻璃，滚动内容从下方经过。点按可切换标签，按住横拖时选中块跟随指针，松手吸附到最近的标签。键盘也可聚焦并激活各标签。
-- 内容向上滚时，底栏以底边为锚点缩至 94%。反向滚动、回到顶部或切换页面时恢复。滚动缩放时长为 220 ms，减少动态效果时即时切换。可在「交互动效」的「iOS 导航滚动缩放」中拖滚或重播。
-- 标签切换、对话框、底部面板和轻提示使用短暂的星光反射。导航吸附为 320 ms。减少动态效果时直接切换，同时隐藏星光。
+## 文档导航
 
-## 修改入口
+- 查看各项设计的验收进度：[docs/STATUS.md](docs/STATUS.md)
+- 查看 3 套潘通配色与材质规范：[docs/themes-and-surfaces.md](docs/themes-and-surfaces.md)
+- 查看组件清单与跨端差异：[docs/components.md](docs/components.md)
+- 查看动效参数与手势交互：[docs/motion-and-gestures.md](docs/motion-and-gestures.md)
+- 将部分或全部设计复用至新项目：[docs/reuse-guide.md](docs/reuse-guide.md)
 
-- `src/catalog.ts` 定义页面目录、模拟数据和动效规格。
-- `src/index.css` 定义共享语义变量、组件样式和过渡。
-- `src/components/ui/` 包含项目内可直接编辑的 shadcn/ui 基础组件。
-- `src/frames.tsx` 定义跨端产品场景。
-- `src/glass-tab-bar.tsx` 定义可复用的毛玻璃导航、点按、拖动与滚动缩放行为。
-- `src/lab.tsx` 定义页面地图、基础规范、组件和动效样例。
-
-预览使用虚构数据。新建、归档、消息已读和支付确认都是浏览器内的会话级操作。主题和减少动态效果偏好保存在本机浏览器。iOS 界面通过 Web 模拟。
-
-组件、主题变量和动效将在验收通过后固化成可复用的技能。
+评审偏好（配色 `forma-palette`、深浅 `forma-theme`、减少动态 `forma-reduced`）仅保存在本地浏览器 `localStorage`。验收沉淀完成后可进一步固化为可复用技能。
