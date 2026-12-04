@@ -1,22 +1,9 @@
 import {
-  Activity, Bell, BookOpen, CreditCard, DoorOpen, Folder, Folders, House, ListTree,
-  PanelTop, PencilLine, Search, Settings, Shapes, SlidersHorizontal, Sparkles, SquareChartGantt,
-  UserRound, type LucideIcon,
+  Bell, BookOpen, CreditCard, DoorOpen, Folder, Folders, House, PencilLine, Search, Settings,
+  Sparkles, SquareChartGantt, UserRound, type LucideIcon,
 } from "lucide-react"
-import type { ProjectIconName, ProjectTone, StatusLabel } from "@/design-system/patterns/brand"
 
-export const studioNav = [
-  { id: "preview", title: "场景预览", icon: PanelTop },
-  { id: "map", title: "页面地图", icon: ListTree },
-  { id: "tokens", title: "基础规范", icon: SlidersHorizontal },
-  { id: "components", title: "组件库", icon: Shapes },
-  { id: "motion", title: "交互动效", icon: Activity },
-] as const
-
-export type StudioPage = (typeof studioNav)[number]["id"]
 export type Scene = "welcome" | "login" | "overview" | "projects" | "detail" | "search" | "create" | "inbox" | "settings" | "profile" | "checkout" | "result"
-export type PreviewState = "default" | "loading" | "empty" | "error" | "offline" | "forbidden"
-export type Platform = "desktop" | "ios"
 
 export const appNav = [
   { id: "overview", title: "概览", icon: House },
@@ -62,46 +49,4 @@ export const sceneGroups: { title: string; description: string; ids: Scene[] }[]
   { title: "进入与账户", description: "从首次打开到管理个人偏好。", ids: ["welcome", "login", "profile", "settings"] },
   { title: "核心业务", description: "从发现内容到完成编辑和处理消息。", ids: ["overview", "projects", "detail", "search", "create", "inbox"] },
   { title: "交易与结果", description: "从核对订单到确认完成。", ids: ["checkout", "result"] },
-]
-
-export const previewStates: { id: PreviewState; name: string; text: string }[] = [
-  { id: "default", name: "正常", text: "展示当前页面的完整示例。" },
-  { id: "loading", name: "加载中", text: "用骨架保留内容结构和占位。" },
-  { id: "empty", name: "空状态", text: "解释没有内容的原因，并给出下一步。" },
-  { id: "error", name: "加载失败", text: "保留上下文并允许重试。" },
-  { id: "offline", name: "离线", text: "明确网络状态并提供恢复动作。" },
-  { id: "forbidden", name: "无权限", text: "说明当前访问受限，提供返回入口。" },
-]
-
-export const projectTasks = [
-  "统一页面信息架构",
-  "完成首页视觉验收",
-  "检查移动端关键流程",
-  "确认深浅色与动效规范",
-] as const
-
-export type Project = {
-  id: string
-  title: string
-  description: string
-  status: StatusLabel
-  progress: number
-  priority?: string
-  completedTasks?: string[]
-  icon: ProjectIconName
-  color: ProjectTone
-  date: string
-}
-
-export const initialProjects: Project[] = [
-  { id: "polaris", title: "品牌官网改版", description: "统一品牌视觉与内容表达，完成桌面和移动端的新版体验。", status: "进行中", progress: 75, completedTasks: projectTasks.slice(0, 3), icon: "layers", color: "green", date: "12 月 12 日" },
-  { id: "mobile", title: "移动端体验优化", description: "调整关键路径的导航、表单和手势反馈。", status: "进行中", progress: 50, completedTasks: projectTasks.slice(0, 2), icon: "sparkles", color: "lilac", date: "12 月 18 日" },
-  { id: "system", title: "设计系统 v2.0", description: "整理基础令牌、组件变体和交互动效。", status: "已完成", progress: 100, completedTasks: [...projectTasks], icon: "shape", color: "sand", date: "12 月 01 日" },
-  { id: "survey", title: "用户访谈计划", description: "记录研究问题、访谈节奏和招募标准。", status: "规划中", progress: 0, completedTasks: [], icon: "sparkles", color: "lilac", date: "12 月 22 日" },
-]
-
-export const notifications = [
-  { id: "n1", title: "林乔更新了项目进度", detail: "品牌官网改版 · 10 分钟前", message: "林乔将「品牌官网改版」的进度更新到了 75%。", initials: "LQ", color: "green" },
-  { id: "n2", title: "你收到一条新评论", detail: "移动端体验优化 · 1 小时前", message: "周一鸣在导航规范中提到了你，邀请你确认底部标签的顺序。", initials: "ZY", color: "lilac" },
-  { id: "n3", title: "设计系统 v2.0 已完成", detail: "项目动态 · 昨天", message: "所有任务已完成，可以开始使用这批组件。", initials: "DS", color: "sand" },
 ]

@@ -1,0 +1,7 @@
+/* Scenario density profile: To B workspace (balanced density, crisp hierarchy) */
+[data-profile=b2b] {
+  --profile-card-radius: 14px;
+  --profile-card-pad: 16px 18px;
+  --profile-section-gap: 16px;
+  --profile-row-min-h: 54px;
+}

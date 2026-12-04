@@ -5,8 +5,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { IconButton, Mark } from "@/design-system/patterns/brand"
 import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
 import { colorThemes, type BackdropStyle, type ThemeId } from "@/design-system/tokens/themes"
-import { AppFrame, type FrameProps } from "./frames/DeviceFrame"
-import { initialProjects, notifications, previewStates, projectTasks, scenes, studioNav, type PreviewState, type Project, type Scene, type StudioPage } from "./mock/fixtures"
+import { WorkspaceFrame, type WorkspaceFrameProps } from "./scenarios/b2b-workspace/WorkspaceFrame"
+import { initialProjects, notifications, projectTasks, type Project } from "./scenarios/b2b-workspace/fixtures"
+import { scenes, type Scene } from "./scenarios/b2b-workspace/manifest"
+import { scenarioKits } from "./scenarios/registry"
+import { previewStates, studioNav, type PreviewState, type StudioPage } from "./studio-nav"
 
 const DesignLab = lazy(() => import("./lab/DesignLab"))
 
@@ -45,7 +48,7 @@ export function StudioApp() {
   const [reduceMotion, setReduceMotion] = useState(() => localStorage.getItem("forma-reduced") === "true")
   const [projects, setProjects] = useState(initialProjects)
   const [projectId, setProjectId] = useState(initialProjects[0].id)
-  const [person, setPerson] = useState<FrameProps["person"]>({ name: "林乔", email: "lin@forma.example", bio: "把复杂的事情变清楚。" })
+  const [person, setPerson] = useState<WorkspaceFrameProps["person"]>({ name: "林乔", email: "lin@forma.example", bio: "把复杂的事情变清楚。" })
   const [preferences, setPreferences] = useState({ email: true, push: false })
   const [unread, setUnread] = useState(notifications.slice(0, 2).map((item) => item.id))
   const [annual, setAnnual] = useState(false)
@@ -88,7 +91,8 @@ export function StudioApp() {
   }
 
   const openScene = (nextScene: Scene) => go("preview", nextScene)
-  const frameProps: Omit<FrameProps, "platform"> = {
+  const activeKit = scenarioKits[0]
+  const frameProps: Omit<WorkspaceFrameProps, "platform"> = {
     scene,
     previewState,
     projects,
@@ -159,6 +163,8 @@ export function StudioApp() {
         {page === "preview" && <>
           <div className="preview-toolbar">
             <div className="preview-selects">
+              <div className="toolbar-field"><span className="scenario-kit-badge">{activeKit.category} · {activeKit.name}</span></div>
+              <span className="toolbar-rule" aria-hidden />
               <div className="toolbar-field"><span>页面</span>
                 <Select value={scene} onValueChange={(value) => openScene(value as Scene)}><SelectTrigger className="scene-selector" aria-label="选择页面"><PanelTop size={16} /><SelectValue /></SelectTrigger><SelectContent>{scenes.map((item) => <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent></Select>
               </div>
@@ -170,8 +176,8 @@ export function StudioApp() {
             <div className="device-switch" aria-label="预览设备">{([{ id: "both", label: "双端", icon: Layers3 }, { id: "desktop", label: "桌面", icon: Monitor }, { id: "ios", label: "iOS", icon: Smartphone }] as const).map(({ id, label, icon: Icon }) => <button key={id} onClick={() => setView(id)} aria-pressed={view === id}><Icon size={15} />{label}</button>)}</div>
           </div>
           <div className={`preview-stage view-${view}`}>
-            {view !== "ios" && <AppFrame platform="desktop" {...frameProps} />}
-            {view !== "desktop" && <AppFrame platform="ios" {...frameProps} />}
+            {view !== "ios" && <WorkspaceFrame platform="desktop" {...frameProps} />}
+            {view !== "desktop" && <WorkspaceFrame platform="ios" {...frameProps} />}
           </div>
           <div className="preview-footer"><div><strong>{selectedScene.title}</strong><span>{previewState === "default" ? selectedScene.description : previewStates.find((item) => item.id === previewState)?.text}</span></div><div className="tag-stack">{selectedScene.patterns.map((pattern) => <span className="neutral-tag" key={pattern}>{pattern}</span>)}</div></div>
         </>}

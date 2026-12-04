@@ -5,7 +5,7 @@ import { Switch } from "@/components/ui/switch"
 import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
 import { GlassTabBar, useTabBarScroll } from "@/design-system/patterns/glass-tab-bar"
 import { motions, type MotionSpec } from "@/design-system/tokens/motion"
-import { iosNav } from "@/studio/mock/fixtures"
+import { iosNav } from "@/studio/scenarios/b2b-workspace/manifest"
 import { LabCard } from "./LabCard"
 
 export function MotionLab({ reduced, setReduced }: { reduced: boolean; setReduced: (next: boolean) => void }) {

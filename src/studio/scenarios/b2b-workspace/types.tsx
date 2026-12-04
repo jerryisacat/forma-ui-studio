@@ -1,13 +1,14 @@
 import type { ReactNode } from "react"
-import { BatteryFull, Signal, Wifi } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import type { BackdropStyle, ThemeId } from "@/design-system/tokens/themes"
-import type { Platform, PreviewState, Project, Scene } from "@/studio/mock/fixtures"
+import type { Platform, PreviewState } from "@/studio/studio-nav"
+import type { Project } from "./fixtures"
+import type { Scene } from "./manifest"
 
 export type Person = { name: string; email: string; bio: string; image?: string }
 export type Overlay = { title: string; description: string; content?: ReactNode }
 
-export type FrameProps = {
+export type WorkspaceFrameProps = {
   platform: Platform
   scene: Scene
   previewState: PreviewState
@@ -36,7 +37,7 @@ export type FrameProps = {
   setAnnual: (value: boolean) => void
 }
 
-export type ContentProps = FrameProps & {
+export type WorkspaceContentProps = WorkspaceFrameProps & {
   showOverlay: (overlay: Overlay) => void
   closeOverlay: () => void
 }
@@ -47,8 +48,4 @@ export function PersonAvatar({ person }: { person: Person }) {
 
 export function PageHead({ title, note, action }: { title: string; note?: string; action?: ReactNode }) {
   return <div className="app-page-head"><div><h2>{title}</h2>{note && <p>{note}</p>}</div>{action}</div>
-}
-
-export function StatusBar() {
-  return <div className="phone-status" aria-hidden="true"><strong>9:41</strong><span className="camera-island" /><span className="status-icons"><Signal size={12} fill="currentColor" /><Wifi size={13} /><BatteryFull size={16} /></span></div>
 }

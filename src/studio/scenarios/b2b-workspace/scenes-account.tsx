@@ -9,10 +9,10 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { ListArrow } from "@/design-system/patterns/brand"
 import { backdropStyles, colorThemes } from "@/design-system/tokens/themes"
-import { notifications } from "@/studio/mock/fixtures"
-import { PageHead, PersonAvatar, type ContentProps } from "./types"
+import { notifications } from "./fixtures"
+import { PageHead, PersonAvatar, type WorkspaceContentProps } from "./types"
 
-export function ProjectForm({ createProject, navigate, projects }: ContentProps) {
+export function ProjectForm({ createProject, navigate, projects }: WorkspaceContentProps) {
   const id = useId()
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")
@@ -35,7 +35,7 @@ export function ProjectForm({ createProject, navigate, projects }: ContentProps)
   </>
 }
 
-export function Inbox({ unread, markRead, showOverlay, closeOverlay }: ContentProps) {
+export function Inbox({ unread, markRead, showOverlay, closeOverlay }: WorkspaceContentProps) {
   const [target, setTarget] = useState("all")
   const list = notifications.filter((item) => target === "all" || unread.includes(item.id))
   return <>
@@ -46,7 +46,7 @@ export function Inbox({ unread, markRead, showOverlay, closeOverlay }: ContentPr
   </>
 }
 
-export function SettingsPage({ person, preferences, setPreference, showOverlay, closeOverlay, navigate, dark, setDark, palette, setPalette, backdrop, setBackdrop }: ContentProps) {
+export function SettingsPage({ person, preferences, setPreference, showOverlay, closeOverlay, navigate, dark, setDark, palette, setPalette, backdrop, setBackdrop }: WorkspaceContentProps) {
   return <>
     <PageHead title="偏好设置" note="管理账户、外观与通知。" />
     <div className="app-list"><button className="list-item-button" onClick={() => navigate("profile")}><PersonAvatar person={person} /><span><strong>{person.name}</strong><small>{person.email}</small></span><ListArrow /></button></div>
@@ -64,7 +64,7 @@ export function SettingsPage({ person, preferences, setPreference, showOverlay, 
   </>
 }
 
-export function Profile({ person, savePerson, navigate }: ContentProps) {
+export function Profile({ person, savePerson, navigate }: WorkspaceContentProps) {
   const id = useId()
   const [draft, setDraft] = useState(person)
   const [error, setError] = useState("")

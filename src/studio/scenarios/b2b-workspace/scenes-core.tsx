@@ -10,12 +10,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { IconButton, ListArrow, Meter, ProjectBadge, ProjectIcon } from "@/design-system/patterns/brand"
 import { OrbitArtwork } from "@/design-system/patterns/orbit-artwork"
 import { StateSample } from "@/design-system/patterns/state-sample"
-import { projectTasks } from "@/studio/mock/fixtures"
-import { PageHead, type ContentProps } from "./types"
+import { projectTasks } from "./fixtures"
+import { PageHead, type WorkspaceContentProps } from "./types"
 
 const chartBars = [30, 48, 38, 58, 47, 66, 56, 63, 49, 75, 63, 84, 72, 95]
 
-export function Overview({ platform, projects, person, navigate, openProject }: ContentProps) {
+export function Overview({ platform, projects, person, navigate, openProject }: WorkspaceContentProps) {
   return <>
     <PageHead title={`你好，${person.name}`} note="这是今天的工作空间概览。" action={<Button size="sm" onClick={() => navigate("create")}><Plus size={15} />{platform === "desktop" ? "新建项目" : "新建"}</Button>} />
     <div className="dashboard-hero">
@@ -40,7 +40,7 @@ export function Overview({ platform, projects, person, navigate, openProject }: 
   </>
 }
 
-export function Projects({ projects, openProject, navigate, platform, showOverlay, closeOverlay, archiveProject }: ContentProps) {
+export function Projects({ projects, openProject, navigate, platform, showOverlay, closeOverlay, archiveProject }: WorkspaceContentProps) {
   const [tab, setTab] = useState("全部")
   const [checked, setChecked] = useState<string[]>([])
   const [sort, setSort] = useState("default")
@@ -66,7 +66,7 @@ export function Projects({ projects, openProject, navigate, platform, showOverla
   </>
 }
 
-export function Detail({ selectedProject: project, showOverlay, closeOverlay, archiveProject, navigate, setTask }: ContentProps) {
+export function Detail({ selectedProject: project, showOverlay, closeOverlay, archiveProject, navigate, setTask }: WorkspaceContentProps) {
   if (!project) return <StateSample state="empty" onAction={() => navigate("create")} />
   return <>
     <PageHead title={project.title} note={project.description} action={<IconButton label="项目操作" onClick={() => showOverlay({ title: "项目操作", description: project.title, content: <div className="dialog-actions"><Button variant="outline" onClick={closeOverlay}>取消</Button><Button variant="destructive" onClick={() => { archiveProject(project.id); navigate("projects") }}><Archive size={15} />归档项目</Button></div> })}><Ellipsis size={20} /></IconButton>} />
@@ -81,7 +81,7 @@ export function Detail({ selectedProject: project, showOverlay, closeOverlay, ar
   </>
 }
 
-export function SearchPage({ projects, openProject }: ContentProps) {
+export function SearchPage({ projects, openProject }: WorkspaceContentProps) {
   const [query, setQuery] = useState("")
   const result = projects.filter((item) => `${item.title} ${item.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
   return <>

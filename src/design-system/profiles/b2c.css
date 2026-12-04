@@ -1,0 +1,7 @@
+/* Scenario density profile: To C consumer/content (airy cards, larger radii, softer chrome) */
+[data-profile=b2c] {
+  --profile-card-radius: 20px;
+  --profile-card-pad: 18px 20px;
+  --profile-section-gap: 20px;
+  --profile-row-min-h: 58px;
+}

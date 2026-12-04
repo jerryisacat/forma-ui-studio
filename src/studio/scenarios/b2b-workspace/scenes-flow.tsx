@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { IconButton, Mark, SuccessIcon } from "@/design-system/patterns/brand"
 import { OrbitArtwork } from "@/design-system/patterns/orbit-artwork"
-import { PageHead, type ContentProps } from "./types"
+import { PageHead, type WorkspaceContentProps } from "./types"
 
 const onboarding = [
   { title: "把工作变得清晰。", text: "在同一个空间规划项目、跟进进度、记录反馈。" },
@@ -14,7 +14,7 @@ const onboarding = [
   { title: "从你的第一个项目开始。", text: "写下目标、分配任务，并在首页查看进展。" },
 ]
 
-export function Welcome({ navigate }: ContentProps) {
+export function Welcome({ navigate }: WorkspaceContentProps) {
   const [step, setStep] = useState(0)
   return <div className="welcome-screen"><div className="welcome-art"><OrbitArtwork /><Mark /></div><div className="welcome-copy" key={step}><h2>{onboarding[step].title}</h2><p>{onboarding[step].text}</p></div>
     <div className="step-controls" aria-label="引导步骤">{onboarding.map((_, index) => <button key={index} aria-label={`第 ${index + 1} 步`} aria-current={index === step ? "step" : undefined} onClick={() => setStep(index)} />)}</div>
@@ -22,7 +22,7 @@ export function Welcome({ navigate }: ContentProps) {
   </div>
 }
 
-export function Login({ navigate, showOverlay, closeOverlay, notify }: ContentProps) {
+export function Login({ navigate, showOverlay, closeOverlay, notify }: WorkspaceContentProps) {
   const id = useId()
   const [showPassword, setShowPassword] = useState(false)
   return <div className="auth-screen">
@@ -36,7 +36,7 @@ export function Login({ navigate, showOverlay, closeOverlay, notify }: ContentPr
   </div>
 }
 
-export function Checkout({ annual, setAnnual, navigate, showOverlay, closeOverlay }: ContentProps) {
+export function Checkout({ annual, setAnnual, navigate, showOverlay, closeOverlay }: WorkspaceContentProps) {
   const id = useId()
   const price = annual ? "490" : "49"
   return <>
@@ -50,6 +50,6 @@ export function Checkout({ annual, setAnnual, navigate, showOverlay, closeOverla
   </>
 }
 
-export function Result({ navigate, annual }: ContentProps) {
+export function Result({ navigate, annual }: WorkspaceContentProps) {
   return <div className="result-screen"><SuccessIcon /><h2>订阅确认成功</h2><p>¥{annual ? "490" : "49"} · Forma Pro 订阅演示</p><Button onClick={() => navigate("overview")}>返回工作台</Button></div>
 }

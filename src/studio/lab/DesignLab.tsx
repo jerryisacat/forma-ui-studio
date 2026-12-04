@@ -1,5 +1,6 @@
 import type { ThemeId } from "@/design-system/tokens/themes"
-import type { Scene, StudioPage } from "@/studio/mock/fixtures"
+import type { Scene } from "@/studio/scenarios/b2b-workspace/manifest"
+import type { StudioPage } from "@/studio/studio-nav"
 import { ComponentsLab } from "./ComponentsLab"
 import { MotionLab } from "./MotionLab"
 import { PageMap } from "./PageMap"

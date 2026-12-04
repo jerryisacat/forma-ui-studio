@@ -1,5 +1,5 @@
 import { ArrowUpRight, Map } from "lucide-react"
-import { sceneGroups, scenes, type Scene } from "@/studio/mock/fixtures"
+import { sceneGroups, scenes, type Scene } from "@/studio/scenarios/b2b-workspace/manifest"
 
 export function PageMap({ openScene }: { openScene: (scene: Scene) => void }) {
   return <div className="lab-stack">

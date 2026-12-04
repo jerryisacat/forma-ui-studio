@@ -24,8 +24,9 @@ import { IconButton, Meter, ProjectBadge, ProjectIcon } from "@/design-system/pa
 import { GlassCombobox, type ComboboxOption } from "@/design-system/patterns/glass-combobox"
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
 import { StateSample } from "@/design-system/patterns/state-sample"
-import { StatusBar } from "@/studio/frames/types"
-import { initialProjects, previewStates } from "@/studio/mock/fixtures"
+import { StatusBar } from "@/studio/frames/DeviceChrome"
+import { initialProjects } from "@/studio/scenarios/b2b-workspace/fixtures"
+import { previewStates } from "@/studio/studio-nav"
 import { LabCard } from "./LabCard"
 
 const componentGroups = [

@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, Bell, Check, ChevronDown, LockKeyhole, Search } from "lucide-react"
+import { ArrowLeft, Bell, Check, ChevronDown, Search } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { IconButton, Mark } from "@/design-system/patterns/brand"
 import { GlassTabBar, useTabBarScroll } from "@/design-system/patterns/glass-tab-bar"
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
 import { StateSample } from "@/design-system/patterns/state-sample"
-import { desktopNav, iosNav, navParents, scenes, type Scene } from "@/studio/mock/fixtures"
+import { BrowserChrome, DeviceCaption, StatusBar } from "@/studio/frames/DeviceChrome"
+import { desktopNav, iosNav, navParents, scenes, type Scene } from "./manifest"
 import { Inbox, Profile, ProjectForm, SettingsPage } from "./scenes-account"
 import { Detail, Overview, Projects, SearchPage } from "./scenes-core"
 import { Checkout, Login, Result, Welcome } from "./scenes-flow"
-import { PersonAvatar, StatusBar, type ContentProps, type FrameProps, type Overlay } from "./types"
+import { PersonAvatar, type Overlay, type WorkspaceContentProps, type WorkspaceFrameProps } from "./types"
 
-export type { FrameProps }
+export type { WorkspaceFrameProps }
 
-export function AppFrame(props: FrameProps) {
+export function WorkspaceFrame(props: WorkspaceFrameProps) {
   const { platform, scene, previewState, person, unread, navigate } = props
   const ios = platform === "ios"
   const signedOut = scene === "welcome" || scene === "login"
@@ -43,10 +44,10 @@ export function AppFrame(props: FrameProps) {
         : "overview"
   const info = scenes.find((item) => item.id === scene)!
 
-  return <section className={`frame-unit ${ios ? "ios-unit" : "h5-unit"}`} aria-label={ios ? "iOS App 预览" : "桌面 H5 预览"}>
-    <div className="device-caption"><span className="device-icon">{ios ? <span className="mini-phone" /> : <span className="mini-desktop" />}</span><strong>{ios ? "iOS App" : "桌面 H5"}</strong>{!ios && <span className="h5-scroll-hint">左右滑动查看</span>}<span>{ios ? "iPhone 模拟" : "Browser 模拟"}</span></div>
+  return <section className={`frame-unit ${ios ? "ios-unit" : "h5-unit"}`} data-profile="b2b" aria-label={ios ? "iOS App 预览" : "桌面 H5 预览"}>
+    <DeviceCaption ios={ios} />
     <div className={`device-frame ${ios ? "phone-frame" : "desktop-frame"}`}>
-      {!ios && <div className="browser-chrome"><span className="chrome-dots"><i /><i /><i /></span><span className="address"><LockKeyhole size={10} /> forma.local{info.path}</span><span className="chrome-spacer" /></div>}
+      {!ios && <BrowserChrome path={info.path} />}
       <div className={`app-viewport ${ios ? "app-ios" : "app-desktop"} ${signedOut ? "signed-out" : ""}`} ref={attach}>
         {ios && <StatusBar />}
         {!ios && !signedOut && <header className="product-header">
@@ -94,7 +95,7 @@ export function AppFrame(props: FrameProps) {
   </section>
 }
 
-function SceneContent(props: ContentProps) {
+function SceneContent(props: WorkspaceContentProps) {
   switch (props.scene) {
     case "overview": return <Overview {...props} />
     case "projects": return <Projects {...props} />

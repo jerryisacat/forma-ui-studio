@@ -1,0 +1,58 @@
+---
+name: forma-ui-studio
+description: >-
+  Apply the user's Forma UI design system, Pantone palettes, capsule frosted-glass surfaces,
+  cross-platform patterns, and repository governance workflow. Use this skill whenever building
+  or styling a React/Tailwind UI following the user's visual preferences, reusing assets from
+  frontend-ui-sets / forma-ui-studio, or maintaining and adding scenarios in this repository.
+---
+
+# Forma UI Studio Skill
+
+本技能固化了用户的跨端前端审美偏好、可复用设计系统源码资产与仓库协作规范，供 AI Agent 在**其他业务项目复用设计资产**或**在本仓库持续迭代**时直接遵循。
+
+## 一、核心审美与已验收基线（优先遵守）
+
+复用前请先核对 [docs/STATUS.md](../../../docs/STATUS.md) 确认最新验收状态。当前已验收的核心偏好包括：
+
+1. **三套潘通标准配色并存（均含深浅模式）**：
+   - `blue`（默认，静谧云蓝）：`PANTONE 19-4052 经典蓝` + `16-4019 石板蓝`
+   - `mocha`（云舞摩卡）：`PANTONE 11-4201 云舞白` + `17-1230 摩卡慕斯` + `19-1012 法式烘焙` + `13-1023 柔和桃`
+   - `iris`（暮光虹彩）：`PANTONE 19-3936 未来黄昏` + `17-3938 长春花蓝` + `13-3820 薰衣草雾`
+   - 通过根节点 `data-palette="blue|mocha|iris"` 与 `.dark` 切换。
+2. **三档页面背景样式**：
+   - 通过根节点 `data-backdrop="dots|solid|gradient"` 切换：`dots`（波点渐变，默认）、`solid`（纯白/纯净深底）、`gradient`（柔和环境渐变）。
+   - 搭配半透明磨砂表面（`--glass-surface` + `backdrop-filter`）。
+3. **胶囊毛玻璃按钮（无表面斜向渐变）**：
+   - 按钮与 iOS 底部导航统一采用全胶囊弧度（`--glass-btn-radius: 9999px`）与均匀高透磨砂填充。
+   - **禁止**在按钮表面叠加斜向白色渐变层。
+4. **舒展克制的排版留白**：
+   - 拒绝为塞入单屏而压缩卡片内边距或使用 `8–10px` 极小字号；桌面卡片建议 `16–20px` 内边距、列表行高 `>= 50px`；iOS 端指标卡优先 2+1 便当盒布局，一级 Tab 页不显示左上角返回箭头。
+
+## 二、按需查阅路径（渐进式读取，节约上下文）
+
+- 确认哪些偏好已定稿：[docs/STATUS.md](../../../docs/STATUS.md)
+- 查看配色、背景与材质规范：[docs/themes-and-surfaces.md](../../../docs/themes-and-surfaces.md)
+- 查看基础组件与特色组合件（`GlassTabBar` / `GlassCombobox` / `PreviewDialog`）：[docs/components.md](../../../docs/components.md)
+- 查看动效参数与手势降级：[docs/motion-and-gestures.md](../../../docs/motion-and-gestures.md)
+- 查看按场景摘取源码的配方：[docs/reuse-guide.md](../../../docs/reuse-guide.md)
+- 查看 To B / To C 多场景规范差异：[docs/scenarios/README.md](../../../docs/scenarios/README.md)
+- 查看本仓库分支、Worktree 与 PR 治理：[docs/governance.md](../../../docs/governance.md)
+
+## 三、跨项目复用步骤
+
+1. **界定目标产品形态**：先确认目标项目属于 To B 效率工具还是 To C 消费/内容产品，选取对应 `data-profile="b2b"` 或 `data-profile="b2c"` 及配色/背景组合。
+2. **只拷贝资产层，不拷贝评审台**：
+   - 可直接复用：`src/design-system/`、`src/components/ui/`、`src/lib/utils.ts`
+   - 严禁整包拷入业务项目：`src/studio/`（仅用于本地评审与演示）
+3. **按配方引入依赖与样式**：按 [docs/reuse-guide.md](../../../docs/reuse-guide.md) 安装依赖并在入口引入 `@/design-system/index.css`（或按需摘取单个样式模块）。
+4. **验证验收标准**：
+   - 运行类型检查与生产构建（`npm run build`）。
+   - 检查浅色/深色模式、目标潘通配色、桌面与移动端视口无水平裁切、浮层关闭无内容闪烁、`prefers-reduced-motion` 下动效平滑降级。
+
+## 四、在本仓库内开发时的必守纪律
+
+- 严格遵守 [AGENTS.md](../../../AGENTS.md) 与 [docs/governance.md](../../../docs/governance.md)：
+  - **公开仓库保密红线**：绝不写入或提交任何密钥、Token、私有地址或真实隐私数据。
+  - **全仓规则改动须先确认**：修改 `AGENTS.md`、`docs/STATUS.md`、`docs/governance.md`、PR 模板或本 `SKILL.md` 前须先向用户说明并获确认。
+  - **Worktree 工作流**：新开发对话从最新 `origin/main` 检出 `.worktrees/<branch-slug>`（同一对话共享同一个 worktree），每轮开发验证后执行 `commit & push` 到特性分支；由用户指令开启 PR，默认 **Squash and Merge** 合并。

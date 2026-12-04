@@ -1,37 +1,38 @@
-# frontend-ui-sets
+# forma-ui-studio (`frontend-ui-sets`)
 
-## 仓库定位
+> **AI Agent 必读提示**：开始任何任务前，请先阅读本仓库固化的技能文件 [`.agents/skills/forma-ui-studio/SKILL.md`](.agents/skills/forma-ui-studio/SKILL.md)，快速掌握已验收审美基线、复用流程与仓库纪律。
 
-本仓库沉淀用户的前端视觉偏好与可复用前端资产（React + Vite + TypeScript + Tailwind CSS + shadcn/ui New York + Radix UI），供 AI Agent 与开发者在新建或迭代项目时快速理解规范并直接复用源码。
+## 仓库定位与资产边界
 
-> **资产边界**：
-> - `src/design-system/` 与 `src/components/ui/` 是**可直接复用的设计系统资产**，不依赖评审台代码。
-> - `src/studio/` 是**本地浏览器评审台与示例页面**，仅用于展示、对照和验收，不应整包拷入业务项目。
+本仓库沉淀用户的前端视觉偏好、可复用设计系统资产与多场景（To B / To C 等）跨端评审台（React + Vite + TypeScript + Tailwind CSS + shadcn/ui New York + Radix UI）。
+
+- **`src/design-system/` 与 `src/components/ui/`**：可直接复用的设计系统资产，保持业务中立，不依赖评审台代码。
+- **`src/studio/`**：本地浏览器评审台与按产品形态拆分的场景套件（`src/studio/scenarios/`），仅用于展示、对照与验收，不应整包拷入业务项目。
 
 ## 安全与变更红线（必须严格遵守）
 
 1. **公开仓库保密红线**：本仓库是**公开仓库**，**永远不准**在代码、文档、示例数据或提交记录中写入或上传任何需要保密的内容（包括但不限于 API Key、Token、密码、证书、真实个人隐私信息、私有域名/内网地址、未公开商业数据或内部文档）。所有演示数据必须使用虚构占位信息。
-2. **全仓规则变更须额外确认**：修改本文件（`AGENTS.md`）或任何可能影响全仓约定、规范边界或验收状态的规则性文件（如 `docs/STATUS.md`、核心目录规范、工具链根配置等）前，**必须先向用户说明变更点并获得明确确认**，不得自行顺手修改。
-3. **Git 操作规则**：
-   - 只有用户明确要求提交时，才执行 `git commit`；只有用户明确要求推送时，才执行 `git push`；用户明确要求「commit push」时按顺序执行两步。
-   - 完成修改、构建、验证或一轮对话均**不会**自动提交或推送。平时可用 `git status` / `git diff` 检查工作区。
-   - 提交信息格式为 `(type)scope:description`（保留圆括号，范围紧跟右括号，半角冒号后直接写简洁具体的中文说明），例如：
-     - `(docs)agents:补充公开仓库保密与规则确认要求`
-     - `(feat)button:升级胶囊毛玻璃质感`
+2. **全仓规则变更须额外确认**：修改本文件（`AGENTS.md`）或任何可能影响全仓约定、规范边界、验收状态或协作流程的文件（如 `.agents/skills/forma-ui-studio/SKILL.md`、`docs/STATUS.md`、`docs/governance.md`、`.github/pull_request_template.md`、根目录工具链配置等）前，**必须先向用户说明变更点并获得明确确认**，不得自行顺手修改。
+3. **Worktree、Commit、Push 与 PR 规则**（完整细则见 `docs/governance.md`）：
+   - **先检出 Worktree 再开发**：所有开发任务必须先基于最新 `origin/main` 检出独立的 `git worktree` 与特性分支（默认存放在仓库内 `.worktrees/<short-slug>`，分支名 `<type>/<short-slug>`），**严禁直接在 `main` 上开发或直推 `main`**（用户明确特批除外）。
+   - **按对话共享 Worktree**：同一段对话内的多轮迭代共享同一个 worktree 与分支，**不要每轮对话都新开一个 worktree**，除非用户明确要求另起新分支。
+   - **每轮完成后执行 `commit & push`**：每轮开发完成并通过构建/验证与保密自检后，执行提交并 `git push` 到当前特性分支。提交信息格式为 `(type)scope:description`（保留圆括号，范围紧跟右括号，半角冒号后写简洁具体的中文说明），例如 `(feat)button:升级胶囊毛玻璃质感`。
+   - **用户指定开启 PR，默认 Squash and Merge**：开发轮次结束后，由用户明确指令再开启 PR；PR 标题沿用提交规范，正文必须写清 **① 增加了什么 / 变更摘要、② 主要修改了哪些文件、③ 做了哪些验证**（遵守 `.github/pull_request_template.md`），合并方式默认使用 **Squash and Merge**。
 
 ## 渐进式查阅路由（AI 优先按此路径阅读）
 
 | 你要做什么 | 先看哪个文档 | 再读哪部分代码 |
 | --- | --- | --- |
+| 快速上手本仓库偏好与复用步骤 | `.agents/skills/forma-ui-studio/SKILL.md` | — |
 | 确认哪些规范已定稿、哪些仍在评审 | `docs/STATUS.md` | — |
+| 查阅 Worktree、提交、PR 与多场景扩展规范 | `docs/governance.md`、`.github/pull_request_template.md` | — |
 | 在其他项目中按需复用代码 | `docs/reuse-guide.md` | `src/design-system/`、`src/components/ui/` |
-| 查阅 3 套潘通主题、波点背景与磨砂质感 | `docs/themes-and-surfaces.md` | `src/design-system/tokens/themes.css`、`surfaces.css`、`themes.ts` |
+| 查阅 3 套潘通主题、3 档背景与磨砂质感 | `docs/themes-and-surfaces.md` | `src/design-system/tokens/themes.css`、`surfaces.css`、`themes.ts` |
 | 查阅基础组件与特色组合组件 | `docs/components.md` | `src/components/ui/`、`src/design-system/patterns/` |
 | 查阅动效参数、手势交互与降级策略 | `docs/motion-and-gestures.md` | `src/design-system/tokens/motion.ts`、`motion.css`、`patterns/glass-tab-bar.tsx` |
-| 启动或修改本地评审台与示例场景 | `README.md` | `src/studio/` |
+| 查阅或新增 To B / To C 场景套件 | `docs/scenarios/README.md` | `src/studio/scenarios/`、`src/design-system/profiles/` |
 
 ## 代码复用与文档同步
 
-- 复用前先查阅 `docs/STATUS.md`：**已验收**项代表用户明确认可的规范，应直接遵循；**评审中**项仅作参考，需与目标项目需求对齐；**仅示例**项不要直接照搬业务逻辑。
-- 采用已有组件时优先复用源码，并按 `docs/reuse-guide.md` 一并带入所需的语义变量、样式与依赖。
-- 修改组件行为、主题变量、排版留白或动效参数时，必须同步更新 `docs/` 下对应文档与 `src/studio/` 演示。
+- 复用前先查阅 `docs/STATUS.md`：**已验收**项应直接遵循；**评审中**项仅作参考；**仅示例**项不要照搬业务逻辑。
+- 修改组件行为、主题变量、背景样式、排版留白、动效参数或场景套件时，必须同步更新 `docs/` 对应文档与 `src/studio/` 演示。
