@@ -1,6 +1,6 @@
 import { useState } from "react"
 import {
-  Bookmark, Check, Eye, Grid2x2, Heart, MapPin, MessageCircle, Moon, Palette, PencilLine, Settings, Shield, Sparkles, Trash2,
+  Bookmark, Check, Eye, Grid2x2, Heart, Mail, MapPin, Moon, Palette, PencilLine, Settings, Shield, Sparkles, Trash2,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -81,7 +81,7 @@ export function ProfileScene(props: SocialContentProps) {
               <Button size="sm" variant={following ? "outline" : "default"} onClick={() => toggleFollow(target.id)}>
                 {following ? <><Check size={13} />已关注</> : "+ 关注"}
               </Button>
-              <Button variant="outline" size="sm" onClick={() => startChatWith(target.id)}><MessageCircle size={13} />发私信</Button>
+              <Button variant="outline" size="sm" onClick={() => startChatWith(target.id)}><Mail size={13} />发私信</Button>
             </>}
           </div>
         </div>

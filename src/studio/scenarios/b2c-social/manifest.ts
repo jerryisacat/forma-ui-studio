@@ -1,5 +1,5 @@
 import {
-  Bell, Compass, Flame, MessageCircle, PenSquare, Settings, Sparkles, UserRound,
+  Bell, Compass, Flame, Mail, PenSquare, Settings, Sparkles, UserRound,
   type LucideIcon,
 } from "lucide-react"
 
@@ -9,7 +9,7 @@ export const socialDesktopNav = [
   { id: "feed", title: "首页", icon: Sparkles },
   { id: "explore", title: "发现", icon: Compass },
   { id: "activity", title: "通知", icon: Bell },
-  { id: "messages", title: "私信", icon: MessageCircle },
+  { id: "messages", title: "私信", icon: Mail },
   { id: "profile", title: "我的", icon: UserRound },
   { id: "settings", title: "设置", icon: Settings },
 ] as const
@@ -17,7 +17,7 @@ export const socialDesktopNav = [
 export const socialIosNav = [
   { id: "feed", title: "首页", icon: Sparkles },
   { id: "explore", title: "发现", icon: Compass },
-  { id: "messages", title: "私信", icon: MessageCircle },
+  { id: "messages", title: "私信", icon: Mail },
   { id: "profile", title: "我的", icon: UserRound },
 ] as const
 
@@ -82,7 +82,7 @@ export const socialScenes: SocialSceneInfo[] = [
     id: "messages",
     title: "私信与聊天",
     path: "/messages",
-    icon: MessageCircle,
+    icon: Mail,
     description: "桌面双栏会话与 iOS 气泡聊天，支持快捷短语与实时收发。",
     patterns: ["双栏会话", "气泡消息", "快捷回复"],
   },
