@@ -262,9 +262,10 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
             <StatusBar />
             <div className="overlay-phone-body">
               <div><strong>品牌官网改版</strong><p>点击下方按钮在手机视口内唤起底部面板。</p></div>
-              <div className="overlay-phone-cards" aria-hidden="true"><span /><span /></div>
+              <div className="overlay-phone-cards" aria-hidden="true"><span /><span /><span /></div>
               <Button variant="outline" size="sm" onClick={() => setSheetOpen(true)}><ExternalLink size={15} />打开底部面板</Button>
             </div>
+            <div className="home-indicator" aria-hidden />
             <PreviewDialog open={sheetOpen} onClose={() => setSheetOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="ios" container={sheetStage}><div className="dialog-actions"><Button variant="outline" size="sm" onClick={() => setSheetOpen(false)}>取消</Button><Button variant="destructive" size="sm" onClick={() => { setSheetOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
           </div>
         </div></LabCard>

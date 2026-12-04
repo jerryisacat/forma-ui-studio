@@ -166,14 +166,23 @@
 .social-chat-bench .chat-quick-row { padding: 0; }
 .social-explore-bench { display: grid; gap: 12px; }
 
-.overlay-preview-bench { display: grid; gap: 12px; justify-items: center; }
-.overlay-phone-stage { position: relative; overflow: hidden; isolation: isolate; width: min(100%, 306px); height: 312px; border: 4px solid var(--phone-bezel); border-radius: 28px; background: var(--background); box-shadow: 0 0 0 1px var(--phone-ring), var(--shadow); display: flex; flex-direction: column; }
-.overlay-phone-body { flex: 1; padding: 12px; display: grid; align-content: start; gap: 10px; }
-.overlay-phone-body strong { font-size: 15px; }
-.overlay-phone-body p { font-size: 12px; color: var(--muted-foreground); }
-.overlay-phone-cards { display: grid; gap: 7px; }
-.overlay-phone-cards span { display: block; height: 34px; border-radius: 9px; border: 1px solid var(--border); background: var(--card); }
-.overlay-phone-stage .preview-dialog.sheet-dialog { width: 100%; padding: 12px 14px 18px; }
+.overlay-preview-bench { display: grid; gap: 12px; justify-items: center; padding-block: 18px; }
+.overlay-phone-stage {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: min(100%, 236px); aspect-ratio: 9 / 19.2;
+  border: 6px solid var(--phone-bezel); border-radius: 33px;
+  background-color: var(--background); background-image: var(--page-backdrop); background-size: var(--page-backdrop-size);
+  box-shadow: 0 0 0 1px var(--phone-ring), var(--shadow);
+  display: flex; flex-direction: column;
+}
+.overlay-phone-body { flex: 1; padding: 14px 13px 26px; display: flex; flex-direction: column; gap: 12px; }
+.overlay-phone-body strong { display: block; font-size: 16px; font-weight: 760; letter-spacing: -.02em; }
+.overlay-phone-body p { font-size: 11.5px; line-height: 1.5; color: var(--muted-foreground); margin-top: 4px; }
+.overlay-phone-cards { display: grid; gap: 8px; }
+.overlay-phone-cards span { display: block; height: 42px; border-radius: 12px; border: 1px solid var(--border); background: var(--glass-surface); }
+.overlay-phone-cards span:first-child { height: 68px; }
+.overlay-phone-body [data-slot=button] { margin-top: auto; width: 100%; }
+.overlay-phone-stage .preview-dialog.sheet-dialog { width: 100%; padding: 12px 14px 24px; }
 
 /* Motion Lab */
 .motion-grid { display: grid; grid-template-columns: minmax(235px, .75fr) minmax(0,1.25fr); gap: 14px; align-items: start; }
