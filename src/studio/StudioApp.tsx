@@ -7,8 +7,15 @@ import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
 import { colorThemes, type BackdropStyle, type ThemeId } from "@/design-system/tokens/themes"
 import { WorkspaceFrame, type WorkspaceFrameProps } from "./scenarios/b2b-workspace/WorkspaceFrame"
 import { initialProjects, notifications, projectTasks, type Project } from "./scenarios/b2b-workspace/fixtures"
-import { scenes, type Scene } from "./scenarios/b2b-workspace/manifest"
-import { scenarioKits } from "./scenarios/registry"
+import { scenes as b2bScenes, type Scene as B2BScene } from "./scenarios/b2b-workspace/manifest"
+import { SocialFrame, type SocialFrameProps } from "./scenarios/b2c-social/SocialFrame"
+import {
+  currentUserId, initialActivities, initialPosts, initialThreads, initialUsers,
+  type SocialPost,
+} from "./scenarios/b2c-social/fixtures"
+import { socialScenes, type SocialScene } from "./scenarios/b2c-social/manifest"
+import type { SocialPreferences } from "./scenarios/b2c-social/types"
+import { getScenarioKit, scenarioKits, type ScenarioKitId } from "./scenarios/registry"
 import { previewStates, studioNav, type PreviewState, type StudioPage } from "./studio-nav"
 
 const DesignLab = lazy(() => import("./lab/DesignLab"))
@@ -16,24 +23,42 @@ const DesignLab = lazy(() => import("./lab/DesignLab"))
 type DeviceView = "both" | "desktop" | "ios"
 
 const descriptions: Record<StudioPage, { title: string; text: string }> = {
-  preview: { title: "跨端场景预览", text: "在同一个工作流里并排对照桌面 H5 与 iOS，检查布局、组件和交互反馈。" },
-  map: { title: "页面地图", text: "从进入 App 到完成任务，把高频页面和对应的组件放在同一张地图里。" },
+  preview: { title: "跨端场景预览", text: "在同一个工作流里并排对照桌面 H5 与 iOS，切换不同产品形态检查布局、组件和交互反馈。" },
+  map: { title: "页面地图", text: "按产品场景查看高频页面与对应的交互模式，一键直达双端预览。" },
   tokens: { title: "基础规范", text: "对照深浅主题，检查色彩、排版、间距和圆角。" },
   components: { title: "组件库", text: "逐项检查组件的变体、边界状态和交互。" },
   motion: { title: "交互动效", text: "播放典型过渡，逐一校准时长、缓动和减少动态效果下的行为。" },
 }
 
-function readLocation(): { page: StudioPage; scene: Scene } {
-  const [route, sample] = window.location.hash.slice(1).split("/")
-  return {
-    page: studioNav.find((item) => item.id === route)?.id ?? "preview",
-    scene: scenes.find((item) => item.id === sample)?.id ?? "overview",
+function readLocation(): { page: StudioPage; kit: ScenarioKitId; scene: string } {
+  const parts = window.location.hash.slice(1).split("/").filter(Boolean)
+  const route = parts[0]
+  const page: StudioPage = studioNav.find((item) => item.id === route)?.id ?? "preview"
+  const savedKit: ScenarioKitId = localStorage.getItem("forma-kit") === "b2c-social" ? "b2c-social" : "b2b-workspace"
+
+  if (page === "preview") {
+    const second = parts[1]
+    const third = parts[2]
+    if (second === "b2c-social" || second === "b2b-workspace") {
+      const kitSpec = getScenarioKit(second)
+      const validScene = kitSpec.scenes.find((s) => s.id === third)?.id ?? kitSpec.defaultScene
+      return { page, kit: second, scene: validScene }
+    }
+    if (second && b2bScenes.some((s) => s.id === second)) {
+      return { page, kit: "b2b-workspace", scene: second }
+    }
+    if (second && socialScenes.some((s) => s.id === second)) {
+      return { page, kit: "b2c-social", scene: second }
+    }
   }
+
+  const fallbackKit = getScenarioKit(savedKit)
+  return { page, kit: fallbackKit.id, scene: fallbackKit.defaultScene }
 }
 
 export function StudioApp() {
   const [location, setLocation] = useState(readLocation)
-  const { page, scene } = location
+  const { page, kit, scene } = location
   const [previewState, setPreviewState] = useState<PreviewState>("default")
   const [view, setView] = useState<DeviceView>(() => window.matchMedia("(max-width: 660px)").matches ? "ios" : "both")
   const [dark, setDark] = useState(() => localStorage.getItem("forma-theme") === "dark")
@@ -46,12 +71,32 @@ export function StudioApp() {
     return saved === "solid" || saved === "gradient" || saved === "dots" ? saved : "dots"
   })
   const [reduceMotion, setReduceMotion] = useState(() => localStorage.getItem("forma-reduced") === "true")
+
+  // To B Workspace demo state
   const [projects, setProjects] = useState(initialProjects)
   const [projectId, setProjectId] = useState(initialProjects[0].id)
   const [person, setPerson] = useState<WorkspaceFrameProps["person"]>({ name: "林乔", email: "lin@forma.example", bio: "把复杂的事情变清楚。" })
   const [preferences, setPreferences] = useState({ email: true, push: false })
   const [unread, setUnread] = useState(notifications.slice(0, 2).map((item) => item.id))
   const [annual, setAnnual] = useState(false)
+
+  // To C Luma 轻圈 demo state
+  const [socialUsers, setSocialUsers] = useState(initialUsers)
+  const [socialPosts, setSocialPosts] = useState(initialPosts)
+  const [selectedPostId, setSelectedPostId] = useState(initialPosts[0].id)
+  const [likedIds, setLikedIds] = useState<string[]>(["coast-weekend"])
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(["pour-over-notes", "desk-refresh"])
+  const [followingIds, setFollowingIds] = useState<string[]>(["luli", "baitao"])
+  const [activities, setActivities] = useState(initialActivities)
+  const [threads, setThreads] = useState(initialThreads)
+  const [activeThreadId, setActiveThreadId] = useState(initialThreads[0].id)
+  const [profileView, setProfileView] = useState<"me" | "other">("me")
+  const [socialPrefs, setSocialPrefs] = useState<SocialPreferences>({
+    dmPolicy: "following",
+    personalized: true,
+    showOnline: true,
+  })
+
   const [toast, setToast] = useState<{ text: string; key: number } | null>(null)
   const notify = (text: string) => setToast({ text, key: performance.now() })
 
@@ -60,6 +105,9 @@ export function StudioApp() {
     window.addEventListener("hashchange", onHash)
     return () => window.removeEventListener("hashchange", onHash)
   }, [])
+  useEffect(() => {
+    localStorage.setItem("forma-kit", kit)
+  }, [kit])
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
     localStorage.setItem("forma-theme", dark ? "dark" : "light")
@@ -82,27 +130,45 @@ export function StudioApp() {
     return () => window.clearTimeout(handle)
   }, [toast])
 
-  function go(nextPage: StudioPage, nextScene = scene) {
-    const hash = nextPage === "preview" ? `preview/${nextScene}` : nextPage
+  function go(nextPage: StudioPage, nextScene = scene, nextKit: ScenarioKitId = kit) {
+    const kitSpec = getScenarioKit(nextKit)
+    const validScene = kitSpec.scenes.some((item) => item.id === nextScene) ? nextScene : kitSpec.defaultScene
+    const hash = nextPage === "preview"
+      ? (nextKit === "b2b-workspace" ? `preview/${validScene}` : `preview/${nextKit}/${validScene}`)
+      : nextPage
     if (window.location.hash !== "#" + hash) window.history.pushState(null, "", "#" + hash)
-    setLocation({ page: nextPage, scene: nextScene })
+    setLocation({ page: nextPage, kit: nextKit, scene: validScene })
     setPreviewState("default")
     if (nextPage !== page) window.scrollTo(0, 0)
   }
 
-  const openScene = (nextScene: Scene) => go("preview", nextScene)
-  const activeKit = scenarioKits[0]
-  const frameProps: Omit<WorkspaceFrameProps, "platform"> = {
-    scene,
+  const switchKit = (nextKit: ScenarioKitId) => {
+    const nextSpec = getScenarioKit(nextKit)
+    if (page === "preview") {
+      go("preview", nextSpec.defaultScene, nextKit)
+    } else {
+      setLocation((prev) => ({ ...prev, kit: nextKit, scene: nextSpec.defaultScene }))
+    }
+  }
+
+  const openScene = (nextScene: string, targetKit: ScenarioKitId = kit) => go("preview", nextScene, targetKit)
+  const activeKit = getScenarioKit(kit)
+  const activeScenes = activeKit.scenes
+  const selectedScene = activeScenes.find((item) => item.id === scene) ?? activeScenes[0]
+  const activeNav = studioNav.find((item) => item.id === page)!
+  const ActiveIcon = activeNav.icon
+
+  const b2bFrameProps: Omit<WorkspaceFrameProps, "platform"> = {
+    scene: (b2bScenes.some((s) => s.id === scene) ? scene : "overview") as B2BScene,
     previewState,
     projects,
     selectedProject: projects.find((item) => item.id === projectId) ?? projects[0],
-    navigate: openScene,
-    openProject: (id) => { setProjectId(id); openScene("detail") },
+    navigate: (next) => openScene(next, "b2b-workspace"),
+    openProject: (id) => { setProjectId(id); openScene("detail", "b2b-workspace") },
     createProject: (title, description, priority) => {
       const newProject: Project = { id: crypto.randomUUID(), title, description, priority, status: "规划中", progress: 0, icon: "layers", color: "green", date: "待安排" }
       setProjects((items) => [newProject, ...items])
-      openScene("projects")
+      openScene("projects", "b2b-workspace")
       notify("项目已创建")
     },
     archiveProject: (id) => { setProjects((items) => items.filter((item) => item.id !== id)); notify("项目已归档") },
@@ -131,14 +197,125 @@ export function StudioApp() {
     annual,
     setAnnual,
   }
-  const selectedScene = scenes.find((item) => item.id === scene)!
-  const activeNav = studioNav.find((item) => item.id === page)!
-  const ActiveIcon = activeNav.icon
+
+  const b2cFrameProps: Omit<SocialFrameProps, "platform"> = {
+    scene: (socialScenes.some((s) => s.id === scene) ? scene : "feed") as SocialScene,
+    previewState,
+    users: socialUsers,
+    posts: socialPosts,
+    selectedPostId,
+    likedIds,
+    bookmarkedIds,
+    followingIds,
+    activities,
+    threads,
+    activeThreadId,
+    profileView,
+    setProfileView,
+    navigate: (next) => openScene(next, "b2c-social"),
+    openPost: (postId) => { setSelectedPostId(postId); openScene("post", "b2c-social") },
+    toggleLike: (postId) => {
+      setLikedIds((prev) => prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId])
+    },
+    toggleBookmark: (postId) => {
+      setBookmarkedIds((prev) => {
+        const saved = prev.includes(postId)
+        notify(saved ? "已取消收藏" : "已加入收藏夹")
+        return saved ? prev.filter((id) => id !== postId) : [...prev, postId]
+      })
+    },
+    toggleFollow: (userId) => {
+      const user = socialUsers.find((u) => u.id === userId)
+      setFollowingIds((prev) => {
+        const following = prev.includes(userId)
+        if (user) notify(following ? `已取消关注 ${user.name}` : `已关注 ${user.name}`)
+        return following ? prev.filter((id) => id !== userId) : [...prev, userId]
+      })
+    },
+    addComment: (postId, text) => {
+      setSocialPosts((items) => items.map((post) => post.id !== postId ? post : {
+        ...post,
+        comments: [...post.comments, { id: crypto.randomUUID(), authorId: currentUserId, time: "刚刚", text, likes: 0 }],
+      }))
+      notify("评论已发送")
+    },
+    toggleCommentLike: (postId, commentId) => {
+      setSocialPosts((items) => items.map((post) => post.id !== postId ? post : {
+        ...post,
+        comments: post.comments.map((comment) => comment.id !== commentId ? comment : {
+          ...comment,
+          liked: !comment.liked,
+          likes: comment.likes + (comment.liked ? -1 : 1),
+        }),
+      }))
+    },
+    createPost: ({ text, tags, visibility, media, location }) => {
+      const nextPost: SocialPost = {
+        id: crypto.randomUUID(),
+        authorId: currentUserId,
+        time: "刚刚",
+        location,
+        text,
+        tags,
+        category: "城市光影",
+        media,
+        likes: 0,
+        bookmarks: 0,
+        shares: 0,
+        visibility,
+        comments: [],
+      }
+      setSocialPosts((items) => [nextPost, ...items])
+      setSelectedPostId(nextPost.id)
+      openScene("feed", "b2c-social")
+      notify("动态已发布到 Luma 轻圈")
+    },
+    markAllActivitiesRead: () => {
+      setActivities((items) => items.map((item) => ({ ...item, unread: false })))
+      notify("全部互动通知已标记已读")
+    },
+    openThread: (threadId) => {
+      setActiveThreadId(threadId)
+      setThreads((items) => items.map((t) => t.id === threadId ? { ...t, unread: 0 } : t))
+    },
+    sendMessage: (threadId, text) => {
+      setThreads((items) => items.map((thread) => thread.id !== threadId ? thread : {
+        ...thread,
+        unread: 0,
+        messages: [...thread.messages, { id: crypto.randomUUID(), fromMe: true, text, time: "刚刚" }],
+      }))
+    },
+    startChatWith: (userId) => {
+      const existing = threads.find((t) => t.peerId === userId)
+      if (existing) {
+        setActiveThreadId(existing.id)
+      } else {
+        const created = { id: `t-${userId}`, peerId: userId, unread: 0, online: true, messages: [] }
+        setThreads((items) => [created, ...items])
+        setActiveThreadId(created.id)
+      }
+      openScene("messages", "b2c-social")
+    },
+    saveProfile: (draft) => {
+      setSocialUsers((items) => items.map((u) => u.id === currentUserId ? { ...u, ...draft } : u))
+      notify("个人主页资料已更新")
+    },
+    socialPrefs,
+    setSocialPref: (key, value) => setSocialPrefs((prev) => ({ ...prev, [key]: value })),
+    clearState: () => setPreviewState("default"),
+    notify,
+    dark,
+    setDark,
+    palette,
+    setPalette,
+    backdrop,
+    setBackdrop,
+  }
 
   return <div className="studio-shell">
     <a href="#review-main" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById("review-main")?.focus() }}>跳到主要内容</a>
     <aside className="studio-sidebar">
-      <button className="studio-brand" onClick={() => go("preview", "overview")} aria-label="Forma Studio 首页"><Mark /><span><strong>Forma<span>.</span></strong><small>DESIGN STUDIO</small></span></button>
+      <button className="studio-brand" onClick={() => go("preview", activeKit.defaultScene, kit)} aria-label="Forma Studio 首页"><Mark /><span><strong>Forma<span>.</span></strong><small>DESIGN STUDIO</small></span></button>
       <nav className="studio-nav" aria-label="设计评审导航">
         <div className="studio-nav-group"><span>评审工作台</span>{studioNav.slice(0, 2).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
         <div className="studio-nav-group"><span>设计系统</span>{studioNav.slice(2).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
@@ -163,10 +340,14 @@ export function StudioApp() {
         {page === "preview" && <>
           <div className="preview-toolbar">
             <div className="preview-selects">
-              <div className="toolbar-field"><span className="scenario-kit-badge">{activeKit.category} · {activeKit.name}</span></div>
+              <div className="kit-switch" role="group" aria-label="切换产品场景">
+                {scenarioKits.map((item) => <button key={item.id} type="button" aria-pressed={kit === item.id} onClick={() => switchKit(item.id)}>
+                  {item.shortLabel}
+                </button>)}
+              </div>
               <span className="toolbar-rule" aria-hidden />
               <div className="toolbar-field"><span>页面</span>
-                <Select value={scene} onValueChange={(value) => openScene(value as Scene)}><SelectTrigger className="scene-selector" aria-label="选择页面"><PanelTop size={16} /><SelectValue /></SelectTrigger><SelectContent>{scenes.map((item) => <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent></Select>
+                <Select value={selectedScene.id} onValueChange={(value) => openScene(value, kit)}><SelectTrigger className="scene-selector" aria-label="选择页面"><PanelTop size={16} /><SelectValue /></SelectTrigger><SelectContent>{activeScenes.map((item) => <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent></Select>
               </div>
               <span className="toolbar-rule" aria-hidden />
               <div className="toolbar-field"><span>状态</span>
@@ -176,13 +357,18 @@ export function StudioApp() {
             <div className="device-switch" aria-label="预览设备">{([{ id: "both", label: "双端", icon: Layers3 }, { id: "desktop", label: "桌面", icon: Monitor }, { id: "ios", label: "iOS", icon: Smartphone }] as const).map(({ id, label, icon: Icon }) => <button key={id} onClick={() => setView(id)} aria-pressed={view === id}><Icon size={15} />{label}</button>)}</div>
           </div>
           <div className={`preview-stage view-${view}`}>
-            {view !== "ios" && <WorkspaceFrame platform="desktop" {...frameProps} />}
-            {view !== "desktop" && <WorkspaceFrame platform="ios" {...frameProps} />}
+            {kit === "b2b-workspace" ? <>
+              {view !== "ios" && <WorkspaceFrame platform="desktop" {...b2bFrameProps} />}
+              {view !== "desktop" && <WorkspaceFrame platform="ios" {...b2bFrameProps} />}
+            </> : <>
+              {view !== "ios" && <SocialFrame platform="desktop" {...b2cFrameProps} />}
+              {view !== "desktop" && <SocialFrame platform="ios" {...b2cFrameProps} />}
+            </>}
           </div>
           <div className="preview-footer"><div><strong>{selectedScene.title}</strong><span>{previewState === "default" ? selectedScene.description : previewStates.find((item) => item.id === previewState)?.text}</span></div><div className="tag-stack">{selectedScene.patterns.map((pattern) => <span className="neutral-tag" key={pattern}>{pattern}</span>)}</div></div>
         </>}
         {page !== "preview" && <Suspense fallback={<p role="status">正在加载评审页面…</p>}>
-          <DesignLab page={page} openScene={openScene} dark={dark} palette={palette} setPalette={setPalette} notify={notify} reduced={reduceMotion} setReduced={setReduceMotion} />
+          <DesignLab page={page} kit={kit} setKit={switchKit} openScene={openScene} dark={dark} palette={palette} setPalette={setPalette} notify={notify} reduced={reduceMotion} setReduced={setReduceMotion} />
         </Suspense>}
       </main>
     </div>

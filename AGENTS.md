@@ -18,6 +18,7 @@
    - **按对话共享 Worktree**：同一段对话内的多轮迭代共享同一个 worktree 与分支，**不要每轮对话都新开一个 worktree**，除非用户明确要求另起新分支。
    - **每轮完成后执行 `commit & push`**：每轮开发完成并通过构建/验证与保密自检后，执行提交并 `git push` 到当前特性分支。提交信息格式为 `(type)scope:description`（保留圆括号，范围紧跟右括号，半角冒号后写简洁具体的中文说明），例如 `(feat)button:升级胶囊毛玻璃质感`。
    - **用户指定开启 PR，默认 Squash and Merge**：开发轮次结束后，由用户明确指令再开启 PR；PR 标题沿用提交规范，正文必须写清 **① 增加了什么 / 变更摘要、② 主要修改了哪些文件、③ 做了哪些验证**（遵守 `.github/pull_request_template.md`），合并方式默认使用 **Squash and Merge**。
+4. **每轮修改完成后必须同步更新对应文档**：每轮代码或结构修改完成后、执行 `commit & push` 之前，**必须**同步检查并更新受影响的对应文档（如 `docs/themes-and-surfaces.md`、`docs/components.md`、`docs/motion-and-gestures.md`、`docs/scenarios/`、`README.md` 等），保证文档与最新实现严格一致，不得只改代码不改文档。
 
 ## 渐进式查阅路由（AI 优先按此路径阅读）
 
