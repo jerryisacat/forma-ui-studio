@@ -9,12 +9,12 @@
 在**其他前端项目**中想让 AI Agent 直接复用本仓库的审美规范与设计系统源码时，可直接复制下面这段提示词（按需替换括号内的路径或配色偏好）：
 
 ```text
-请先阅读我的设计系统仓库 `<本地路径或仓库地址>` 中的技能文件 `.agents/skills/forma-ui-studio/SKILL.md`，再按其中的指引依次查阅 `docs/STATUS.md`、`docs/reuse-guide.md` 与对应规范文档。
+请先阅读我的设计系统仓库 [forma-ui-studio](https://github.com/jerryisacat/forma-ui-studio) 中的技能文件 `.agents/skills/forma-ui-studio/SKILL.md`，再按其中的指引依次查阅 `docs/STATUS.md`、`docs/reuse-guide.md` 与对应规范文档。  
+请遵循其中标记为「已验收」的设计规范，从该仓库的 `src/design-system/` 与 `src/components/ui/` 中按需复用源码（不要整包复制 `src/studio/`）：  
 
-请遵循其中标记为「已验收」的设计规范，从该仓库的 `src/design-system/` 与 `src/components/ui/` 中按需复用源码（不要整包复制 `src/studio/`）：
-- 默认配色方案：静谧云蓝（blue） / 云舞摩卡（mocha） / 暮光虹彩（iris）【请按需保留 1 套或全部 3 套】
-- 默认背景样式：波点渐变（dots） / 纯白背景（solid） / 渐变背景（gradient）
-- 目标产品形态：To B（data-profile="b2b"） / To C（data-profile="b2c"）
+- 默认配色方案：静谧云蓝（blue） / 云舞摩卡（mocha） / 暮光虹彩（iris）【请按需保留 1 套或全部 3 套】  
+- 默认背景样式：波点渐变（dots） / 纯白背景（solid） / 渐变背景（gradient）  
+- 目标产品形态：To B（data-profile="b2b"） / To C（data-profile="b2c"）  
 - 按钮统一采用胶囊毛玻璃样式（无表面斜向渐变），保留舒展的卡片与列表留白。
 
 先列出你计划复用的文件清单与接入方案，确认后再开始改代码。
