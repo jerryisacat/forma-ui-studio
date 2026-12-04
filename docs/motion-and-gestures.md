@@ -17,6 +17,7 @@
 | 桌面对话框 | `--motion-dialog` | 居中磨砂面板打开（微缩放 + 上移 + 星光） | `220 ms` | `cubic-bezier(.2,.7,.3,1)` | `1 ms`，隐藏星光 |
 | iOS 底部面板 | `--motion-sheet` | 底部磨砂 Sheet 上滑进入（`translateY(100%) → 0`） | `280 ms` | `cubic-bezier(.16,1,.3,1)` | `1 ms`，隐藏星光 |
 | 轻提示 Toast | `--motion-toast` | 操作完成反馈从底边轻入并闪过星光 | `220 ms` | `cubic-bezier(.2,.7,.3,1)` | `1 ms`，隐藏星光 |
+| 消息发送 | `--motion-send` | 点击发送或快捷短语时纸飞机 45° 起飞复位（`send-fly`）+ 星光 + 新气泡底部轻弹入场（`bubble-pop`） | `360 ms` | `cubic-bezier(.16,1,.3,1)` | `1 ms`，隐藏星光 |
 | 进度变化 | `--motion-progress` | 任务勾选或目标值变化时连续过渡 | `420 ms` | `cubic-bezier(.16,1,.3,1)` | `1 ms` |
 | 星光反射 | `--motion-starlight` | 导航切换、弹层或轻提示出现时短暂闪烁 | `430 ms` | `cubic-bezier(.16,1,.3,1)` | 彻底隐藏（`display: none`） |
 

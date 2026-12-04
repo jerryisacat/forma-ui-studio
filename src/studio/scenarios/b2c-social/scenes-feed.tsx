@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { Fragment, useRef, useState } from "react"
 import {
   Check, ChevronLeft, ChevronRight, Flame, Heart, Link2, MapPin,
   Plus, Search, Send, Sparkles, TrendingUp,
@@ -6,7 +6,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { IconButton } from "@/design-system/patterns/brand"
-import { ReactionBar } from "@/design-system/patterns/social-kit"
+import { GlassComposer, ReactionBar, type GlassComposerHandle } from "@/design-system/patterns/social-kit"
 import { currentUserId, exploreCategories, moments, trendingTopics, type SocialPost } from "./fixtures"
 import { EditorialMedia, SocialAvatar } from "./SocialArt"
 import type { SocialContentProps } from "./types"
@@ -16,6 +16,8 @@ export function FeedScene(props: SocialContentProps) {
   const [tab, setTab] = useState<"recommend" | "following">("recommend")
   const [activeTag, setActiveTag] = useState<string | null>(null)
   const byId = (id: string) => users.find((u) => u.id === id) ?? users[0]
+
+  const suggestedCreators = users.filter((u) => u.id !== currentUserId)
 
   const visiblePosts = posts.filter((post) => {
     const matchTab = tab === "recommend" || post.authorId === currentUserId || followingIds.includes(post.authorId)
@@ -77,50 +79,91 @@ export function FeedScene(props: SocialContentProps) {
     </div>}
 
     <div className="social-post-list">
-      {visiblePosts.map((post) => {
+      {visiblePosts.map((post, postIndex) => {
         const author = byId(post.authorId)
         const liked = likedIds.includes(post.id)
         const bookmarked = bookmarkedIds.includes(post.id)
         const following = followingIds.includes(author.id)
         const isMe = author.id === currentUserId
-        return <article className="social-card" key={post.id}>
-          <header className="social-card-head">
-            <button type="button" className="social-author" onClick={() => { props.setProfileView(isMe ? "me" : "other"); navigate("profile") }}>
-              <SocialAvatar user={author} size="sm" />
-              <span><strong>{author.name}</strong><small>{post.time}{post.location ? ` · ${post.location}` : ""}</small></span>
+        return <Fragment key={post.id}>
+          <article className="social-card">
+            <header className="social-card-head">
+              <button type="button" className="social-author" onClick={() => { props.setProfileView(isMe ? "me" : "other"); navigate("profile") }}>
+                <SocialAvatar user={author} size="sm" />
+                <span><strong>{author.name}</strong><small>{post.time}{post.location ? ` · ${post.location}` : ""}</small></span>
+              </button>
+              {!isMe && <button type="button" className={`follow-pill ${following ? "is-following" : ""}`} onClick={() => toggleFollow(author.id)}>
+                {following ? <><Check size={12} />已关注</> : "+ 关注"}
+              </button>}
+            </header>
+
+            <button type="button" className="social-card-copy" onClick={() => openPost(post.id)}>
+              <p>{post.text}</p>
             </button>
-            {!isMe && <button type="button" className={`follow-pill ${following ? "is-following" : ""}`} onClick={() => toggleFollow(author.id)}>
-              {following ? <><Check size={12} />已关注</> : "+ 关注"}
+
+            {post.tags.length > 0 && <div className="social-tag-row">
+              {post.tags.map((tag) => <button key={tag} type="button" className={`topic-chip ${activeTag === tag ? "is-active" : ""}`} onClick={() => setActiveTag(activeTag === tag ? null : tag)}>{tag}</button>)}
+            </div>}
+
+            {post.media.length > 0 && <button type="button" className={`social-media-grid count-${Math.min(post.media.length, 3)}`} onClick={() => openPost(post.id)} aria-label="查看动态详情">
+              {post.media.slice(0, 3).map((item, idx) => <EditorialMedia key={`${post.id}-${idx}`} variant={item.variant} caption={item.caption} compact={post.media.length > 1} hideCaption={post.media.length === 3 && idx > 0} />)}
             </button>}
-          </header>
 
-          <button type="button" className="social-card-copy" onClick={() => openPost(post.id)}>
-            <p>{post.text}</p>
-          </button>
+            <footer>
+              <ReactionBar
+                likes={post.likes + (liked ? 1 : 0)}
+                liked={liked}
+                comments={post.comments.length}
+                bookmarks={post.bookmarks + (bookmarked ? 1 : 0)}
+                bookmarked={bookmarked}
+                shares={post.shares}
+                onLike={() => toggleLike(post.id)}
+                onComment={() => openPost(post.id)}
+                onBookmark={() => toggleBookmark(post.id)}
+                onShare={() => openShare(post)}
+              />
+            </footer>
+          </article>
 
-          {post.tags.length > 0 && <div className="social-tag-row">
-            {post.tags.map((tag) => <button key={tag} type="button" className={`topic-chip ${activeTag === tag ? "is-active" : ""}`} onClick={() => setActiveTag(activeTag === tag ? null : tag)}>{tag}</button>)}
-          </div>}
+          {!activeTag && postIndex === 0 && <section className="social-panel-card feed-insert-card" aria-label="热议话题">
+            <div className="social-section-head">
+              <h3><TrendingUp size={14} />热议话题</h3>
+              <button type="button" className="insert-more-link" onClick={() => navigate("explore")}>更多发现</button>
+            </div>
+            <div className="inline-topics-grid">
+              {trendingTopics.map((topic, idx) => <button key={topic.tag} type="button" className="inline-topic-tile" onClick={() => setActiveTag(topic.tag)}>
+                <div className="inline-topic-top">
+                  <span className="trend-rank">{idx + 1}</span>
+                  <span className="trend-heat"><Flame size={11} />{topic.count}</span>
+                </div>
+                <strong>{topic.tag}</strong>
+                <small>{topic.category}</small>
+              </button>)}
+            </div>
+          </section>}
 
-          {post.media.length > 0 && <button type="button" className={`social-media-grid count-${Math.min(post.media.length, 3)}`} onClick={() => openPost(post.id)} aria-label="查看动态详情">
-            {post.media.slice(0, 3).map((item, idx) => <EditorialMedia key={`${post.id}-${idx}`} variant={item.variant} caption={item.caption} compact={post.media.length > 1} hideCaption={post.media.length === 3 && idx > 0} />)}
-          </button>}
-
-          <footer>
-            <ReactionBar
-              likes={post.likes + (liked ? 1 : 0)}
-              liked={liked}
-              comments={post.comments.length}
-              bookmarks={post.bookmarks + (bookmarked ? 1 : 0)}
-              bookmarked={bookmarked}
-              shares={post.shares}
-              onLike={() => toggleLike(post.id)}
-              onComment={() => openPost(post.id)}
-              onBookmark={() => toggleBookmark(post.id)}
-              onShare={() => openShare(post)}
-            />
-          </footer>
-        </article>
+          {!activeTag && postIndex === 1 && <section className="social-panel-card feed-insert-card" aria-label="值得关注">
+            <div className="social-section-head">
+              <h3>值得关注</h3>
+              <button type="button" className="insert-more-link" onClick={() => navigate("explore")}>全部创作者</button>
+            </div>
+            <div className="inline-creators-rail">
+              {suggestedCreators.map((creator) => {
+                const isFollowingCreator = followingIds.includes(creator.id)
+                return <div className="inline-creator-card" key={creator.id}>
+                  <SocialAvatar user={creator} size="sm" />
+                  <div className="inline-creator-meta">
+                    <strong>{creator.name}</strong>
+                    <small>{creator.tag}</small>
+                  </div>
+                  <button type="button" className={`follow-pill ${isFollowingCreator ? "is-following" : ""}`} onClick={() => toggleFollow(creator.id)}>
+                    {isFollowingCreator ? <><Check size={12} />已关注</> : "+ 关注"}
+                  </button>
+                </div>
+              })}
+            </div>
+          </section>}
+        </Fragment>
       })}
 
       {visiblePosts.length === 0 && <div className="social-empty-inline">
@@ -138,21 +181,13 @@ export function PostDetailScene(props: SocialContentProps) {
   const author = users.find((u) => u.id === post.authorId) ?? users[0]
   const byId = (id: string) => users.find((u) => u.id === id) ?? users[0]
   const [slide, setSlide] = useState(0)
-  const [draft, setDraft] = useState("")
-  const commentInputRef = useRef<HTMLInputElement>(null)
+  const composerRef = useRef<GlassComposerHandle>(null)
 
   const safeSlide = Math.min(slide, Math.max(post.media.length - 1, 0))
   const liked = likedIds.includes(post.id)
   const bookmarked = bookmarkedIds.includes(post.id)
   const following = followingIds.includes(author.id)
   const isMe = author.id === currentUserId
-
-  function submitComment(event: React.FormEvent) {
-    event.preventDefault()
-    if (!draft.trim()) return
-    addComment(post.id, draft.trim())
-    setDraft("")
-  }
 
   return <div className="social-detail-stack">
     <article className="social-card is-detail">
@@ -197,7 +232,7 @@ export function PostDetailScene(props: SocialContentProps) {
           bookmarked={bookmarked}
           shares={post.shares}
           onLike={() => toggleLike(post.id)}
-          onComment={() => commentInputRef.current?.focus()}
+          onComment={() => composerRef.current?.focus()}
           onBookmark={() => toggleBookmark(post.id)}
           onShare={() => notify("已复制动态分享链接")}
         />
@@ -226,10 +261,13 @@ export function PostDetailScene(props: SocialContentProps) {
         {post.comments.length === 0 && <p className="comments-empty">还没有评论，来说第一句吧。</p>}
       </div>
 
-      <form className="comment-composer glass-panel" onSubmit={submitComment}>
-        <Input ref={commentInputRef} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="写下你的想法，按回车发送…" aria-label="输入评论" />
-        <Button type="submit" size="sm" disabled={!draft.trim()}><Send size={13} />发送</Button>
-      </form>
+      <GlassComposer
+        ref={composerRef}
+        variant="expandable"
+        placeholder="写下你的想法…"
+        expandedPlaceholder="写下你的想法，回车或点击发送…"
+        onSend={(text) => addComment(post.id, text)}
+      />
     </section>
   </div>
 }

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
-import { Check, FolderOpen, Hand, Play, Plus, Sparkles } from "lucide-react"
+import { Check, FolderOpen, Hand, Play, Plus, Send, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Switch } from "@/components/ui/switch"
 import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
@@ -66,12 +66,23 @@ export function MotionLab({ reduced, setReduced }: { reduced: boolean; setReduce
           {selected.id === "press" ? <Button onClick={play}><Plus size={17} />新建项目</Button> :
             selected.id === "progress" ? <div className="motion-demo-progress"><div><span>项目进度</span><strong>72%</strong></div><div><i /></div></div> :
             selected.id === "toast" ? <div className="mock-toast glass-panel"><GlassSparkles /><Check size={20} /> 操作已完成</div> :
+            selected.id === "send" ? <div className="motion-demo-send">
+              <div className="motion-send-bubble">周末去美术馆拍光影！</div>
+              <div className="motion-send-bar glass-panel">
+                <span>给 白桃 发消息…</span>
+                <button type="button" className="ds-send-circle is-visible" onClick={play} aria-label="重播发送动效">
+                  <GlassSparkles />
+                  <Send size={13} className="is-flying" />
+                </button>
+              </div>
+            </div> :
             selected.id === "fade" ? <div className="motion-tile"><FolderOpen size={24} /><strong>最近项目</strong></div> :
             <div className="motion-tile glass-panel"><GlassSparkles /><strong>{selected.id === "dialog" ? "确认操作" : "排序与筛选"}</strong><p>查看浮层进入过渡。</p><div className="compact"><Button variant="outline" size="sm" onClick={play}>重播</Button><Button size="sm" onClick={play}>确定</Button></div></div>}
         </div>}
       </div>
       {selected.id === "tab" && <p className="motion-gesture-hint"><Hand size={14} />支持直接点按切换，也可按住选中胶囊左右拖动体验跟手吸附</p>}
       {selected.id === "tab-scroll" && <p className="motion-gesture-hint"><Hand size={14} />在上方手机示例区上下滚动，观察底部导航的 94% 缩放过渡</p>}
+      {selected.id === "send" && <p className="motion-gesture-hint"><Hand size={14} />点击纸飞机或「重播动效」，开启「慢速预览」可细看 45° 起飞与气泡弹入节奏</p>}
       <div className="motion-actions"><Button onClick={play}><Play size={15} />重播动效</Button><label><Switch checked={slow} onCheckedChange={setSlow} />慢速预览</label><label><Switch checked={isReduced} disabled={systemReduced} onCheckedChange={setReduced} />减少动态效果</label></div>
       <div className="motion-spec"><code>{duration} ms</code><code>{selected.easing}</code></div>
     </LabCard>

@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from "react"
-import { Bookmark, Check, Heart, MapPin, MessageCircle, Send, Share2 } from "lucide-react"
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from "react"
+import { Bookmark, Check, Heart, MapPin, MessageCircle, Send, Share2, Smile } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { GlassSparkles } from "@/design-system/patterns/glass-sparkles"
 import { cn } from "@/lib/utils"
 
 export type AvatarTone = "blue" | "mocha" | "iris" | "amber" | "sage"
@@ -219,34 +219,157 @@ export function ChatBubble({
   </div>
 }
 
-export function GlassComposer({
-  placeholder = "写下你的想法…",
-  buttonLabel = "发送",
-  iconOnly = false,
-  onSend,
-  className,
-}: {
+export type GlassComposerHandle = {
+  focus: () => void
+  triggerSendMotion: () => void
+}
+
+const quickEmojis = ["✨", "👏", "❤️", "☕️"] as const
+
+export const GlassComposer = forwardRef<GlassComposerHandle, {
+  variant?: "inline" | "expandable"
   placeholder?: string
+  expandedPlaceholder?: string
   buttonLabel?: string
-  iconOnly?: boolean
   onSend: (text: string) => void
   className?: string
-}) {
+}>(function GlassComposer({
+  variant = "inline",
+  placeholder = "写下你的想法…",
+  expandedPlaceholder = "写下你的想法，回车或点击发送…",
+  buttonLabel = "发送",
+  onSend,
+  className,
+}, ref) {
   const [value, setValue] = useState("")
-  function handleSubmit(event: React.FormEvent) {
-    event.preventDefault()
-    if (!value.trim()) return
+  const [expanded, setExpanded] = useState(false)
+  const [sendingKey, setSendingKey] = useState(0)
+  const [sending, setSending] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const timerRef = useRef<number | null>(null)
+
+  const fireMotion = () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+    setSending(true)
+    setSendingKey((k) => k + 1)
+    timerRef.current = window.setTimeout(() => setSending(false), 420)
+  }
+
+  useEffect(() => () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current)
+  }, [])
+
+  useImperativeHandle(ref, () => ({
+    focus: () => {
+      if (variant === "expandable") {
+        setExpanded(true)
+        window.requestAnimationFrame(() => textareaRef.current?.focus())
+      } else {
+        inputRef.current?.focus()
+      }
+    },
+    triggerSendMotion: fireMotion,
+  }), [variant])
+
+  const hasText = value.trim().length > 0
+
+  function submit() {
+    if (!hasText) return
     onSend(value.trim())
     setValue("")
+    fireMotion()
+    if (variant === "expandable") {
+      window.setTimeout(() => setExpanded(false), 260)
+    }
   }
-  return <form className={cn("ds-glass-composer glass-panel", className)} onSubmit={handleSubmit}>
-    <Input value={value} onChange={(e) => setValue(e.target.value)} placeholder={placeholder} aria-label={placeholder} />
-    <Button type="submit" size="sm" disabled={!value.trim()} aria-label={buttonLabel}>
-      <Send size={13} />
-      {!iconOnly && <span>{buttonLabel}</span>}
-    </Button>
+
+  function handleSubmit(event: React.FormEvent) {
+    event.preventDefault()
+    submit()
+  }
+
+  if (variant === "expandable") {
+    return <form
+      className={cn("ds-glass-composer is-expandable glass-panel", expanded && "is-expanded", className)}
+      onSubmit={handleSubmit}
+    >
+      {!expanded ? <button
+        type="button"
+        className="ds-composer-collapsed"
+        onClick={() => {
+          setExpanded(true)
+          window.requestAnimationFrame(() => textareaRef.current?.focus())
+        }}
+      >
+        <span>{placeholder}</span>
+        <Smile size={15} aria-hidden="true" />
+      </button> : <>
+        <textarea
+          ref={textareaRef}
+          rows={2}
+          maxLength={240}
+          value={value}
+          placeholder={expandedPlaceholder}
+          aria-label={placeholder}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault()
+              submit()
+            } else if (e.key === "Escape" && !hasText) {
+              setExpanded(false)
+            }
+          }}
+        />
+        <div className="ds-composer-bar">
+          <div className="ds-composer-tools">
+            {quickEmojis.map((emoji) => <button
+              key={emoji}
+              type="button"
+              className="ds-emoji-btn"
+              onClick={() => {
+                setValue((prev) => `${prev}${emoji}`)
+                textareaRef.current?.focus()
+              }}
+            >{emoji}</button>)}
+            {value.length > 0 && <small className="ds-composer-count">{value.length}/240</small>}
+          </div>
+          <div className="ds-composer-actions">
+            {!hasText && <button type="button" className="ds-composer-cancel" onClick={() => setExpanded(false)}>收起</button>}
+            <Button type="submit" size="sm" className={cn("ds-send-btn", sending && "is-sending")} disabled={!hasText && !sending}>
+              {sending && <GlassSparkles key={`sp-${sendingKey}`} />}
+              <Send key={`icon-${sendingKey}`} size={13} className={sending ? "is-flying" : undefined} />
+              <span>{buttonLabel}</span>
+            </Button>
+          </div>
+        </div>
+      </>}
+    </form>
+  }
+
+  const showAction = hasText || sending
+  return <form className={cn("ds-glass-composer is-inline glass-panel", showAction && "has-action", className)} onSubmit={handleSubmit}>
+    <input
+      ref={inputRef}
+      type="text"
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      placeholder={placeholder}
+      aria-label={placeholder}
+    />
+    <button
+      type="submit"
+      className={cn("ds-send-circle", showAction && "is-visible", sending && "is-sending")}
+      disabled={!hasText && !sending}
+      aria-label={buttonLabel}
+      tabIndex={showAction ? 0 : -1}
+    >
+      {sending && <GlassSparkles key={`sp-${sendingKey}`} />}
+      <Send key={`icon-${sendingKey}`} size={13} className={sending ? "is-flying" : undefined} />
+    </button>
   </form>
-}
+})
 
 export function FeedPostCard({
   author,

@@ -1,12 +1,12 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
-  ArrowLeft, Check, CheckCheck, Eye, Heart, ImagePlus, MapPin, MessageCircle, Send, Sparkles, UserPlus, X,
+  ArrowLeft, Check, CheckCheck, Eye, Heart, ImagePlus, MapPin, MessageCircle, Sparkles, UserPlus, X,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { IconButton } from "@/design-system/patterns/brand"
+import { GlassComposer, type GlassComposerHandle } from "@/design-system/patterns/social-kit"
 import { composeMediaPresets, currentUserId, quickReplies, type ArtVariant, type SocialPost } from "./fixtures"
 import { EditorialMedia, SocialAvatar } from "./SocialArt"
 import type { SocialContentProps } from "./types"
@@ -189,16 +189,22 @@ export function MessagesScene(props: SocialContentProps) {
   const { platform, users, threads, activeThreadId, openThread, sendMessage } = props
   const ios = platform === "ios"
   const [iosInChat, setIosInChat] = useState(false)
-  const [draft, setDraft] = useState("")
+  const messagesRef = useRef<HTMLDivElement>(null)
+  const composerRef = useRef<GlassComposerHandle>(null)
   const byId = (id: string) => users.find((u) => u.id === id) ?? users[0]
 
   const activeThread = threads.find((t) => t.id === activeThreadId) ?? threads[0]
   const activePeer = byId(activeThread.peerId)
 
-  function handleSend(textToSend: string) {
+  useEffect(() => {
+    const el = messagesRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [activeThread.id, activeThread.messages.length, iosInChat])
+
+  function handleSend(textToSend: string, triggerFly = false) {
     if (!textToSend.trim()) return
     sendMessage(activeThread.id, textToSend.trim())
-    setDraft("")
+    if (triggerFly) composerRef.current?.triggerSendMotion()
   }
 
   const threadList = <aside className="chat-sidebar" aria-label="私信会话列表">
@@ -238,7 +244,7 @@ export function MessagesScene(props: SocialContentProps) {
       </div>
     </header>
 
-    <div className="chat-messages">
+    <div className="chat-messages" ref={messagesRef}>
       <div className="chat-date-chip">今天</div>
       {activeThread.messages.map((msg) => <div key={msg.id} className={`chat-bubble-row ${msg.fromMe ? "is-me" : "is-peer"}`}>
         <div className="chat-bubble">{msg.text}</div>
@@ -247,13 +253,16 @@ export function MessagesScene(props: SocialContentProps) {
     </div>
 
     <div className="chat-quick-row">
-      {quickReplies.map((reply) => <button key={reply} type="button" onClick={() => handleSend(reply)}>{reply}</button>)}
+      {quickReplies.map((reply) => <button key={reply} type="button" onClick={() => handleSend(reply, true)}>{reply}</button>)}
     </div>
 
-    <form className="chat-composer glass-panel" onSubmit={(e) => { e.preventDefault(); handleSend(draft) }}>
-      <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={`给 ${activePeer.name} 发消息…`} aria-label="输入私信内容" />
-      <Button type="submit" size="sm" disabled={!draft.trim()}><Send size={13} /></Button>
-    </form>
+    <GlassComposer
+      ref={composerRef}
+      variant="inline"
+      className="chat-pane-composer"
+      placeholder={`给 ${activePeer.name} 发消息…`}
+      onSend={(text) => handleSend(text)}
+    />
   </section>
 
   if (ios) {

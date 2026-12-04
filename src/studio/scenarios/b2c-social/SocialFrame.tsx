@@ -1,23 +1,22 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, Bell, Flame, PenSquare, Plus, Settings, TrendingUp } from "lucide-react"
+import { ArrowLeft, Bell, PenSquare, Plus, Settings } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { IconButton } from "@/design-system/patterns/brand"
 import { GlassTabBar, useTabBarScroll } from "@/design-system/patterns/glass-tab-bar"
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { BrowserChrome, DeviceCaption, StatusBar } from "@/studio/frames/DeviceChrome"
-import { currentUserId, trendingTopics } from "./fixtures"
 import { socialDesktopNav, socialIosNav, socialNavParents, socialScenes, type SocialScene } from "./manifest"
 import { ExploreScene, FeedScene, PostDetailScene } from "./scenes-feed"
 import { ActivityScene, ComposeScene, MessagesScene } from "./scenes-interact"
 import { ProfileScene, SocialSettingsScene } from "./scenes-space"
-import { LumaMark, SocialAvatar } from "./SocialArt"
+import { LumaMark } from "./SocialArt"
 import type { SocialContentProps, SocialFrameProps, SocialOverlay } from "./types"
 
 export type { SocialFrameProps }
 
 export function SocialFrame(props: SocialFrameProps) {
-  const { platform, scene, previewState, users, activities, threads, followingIds, toggleFollow, navigate } = props
+  const { platform, scene, previewState, activities, threads, navigate } = props
   const ios = platform === "ios"
   const [container, attach] = useState<HTMLDivElement | null>(null)
   const [overlay, setOverlay] = useState<SocialOverlay | null>(null)
@@ -43,8 +42,6 @@ export function SocialFrame(props: SocialFrameProps) {
 
   const unreadActivities = activities.filter((a) => a.unread).length
   const unreadMessages = threads.reduce((sum, t) => sum + t.unread, 0)
-  const showRightRail = !ios && (scene === "feed" || scene === "post" || scene === "compose" || scene === "activity")
-  const suggestedCreators = users.filter((u) => u.id !== currentUserId).slice(0, 3)
 
   return <section className={`frame-unit ${ios ? "ios-unit" : "h5-unit"} social-frame-unit`} data-profile="b2c" aria-label={ios ? "iOS App 预览" : "桌面 H5 预览"}>
     <DeviceCaption ios={ios} />
@@ -53,7 +50,7 @@ export function SocialFrame(props: SocialFrameProps) {
       <div className={`app-viewport social-viewport ${ios ? "app-ios" : "app-desktop"}`} ref={attach}>
         {ios && <StatusBar />}
 
-        {!ios ? <div className={`social-desktop-layout ${showRightRail ? "has-right-rail" : "is-wide-main"}`}>
+        {!ios ? <div className="social-desktop-layout">
           <aside className="social-left-rail" aria-label="Luma 轻圈桌面导航">
             <button type="button" className="luma-wordmark" onClick={() => go("feed")}>
               <LumaMark /><span>luma<i>.</i></span>
@@ -85,33 +82,6 @@ export function SocialFrame(props: SocialFrameProps) {
                   }} />}
             </div>
           </div>
-
-          {showRightRail && <aside className="social-right-rail" aria-label="趋势与推荐关注">
-            <div className="rail-card">
-              <h4><TrendingUp size={13} />热议话题</h4>
-              <div className="rail-topics">
-                {trendingTopics.map((topic) => <button key={topic.tag} type="button" onClick={() => go("explore")}>
-                  <strong>{topic.tag}</strong>
-                  <span><Flame size={10} />{topic.count}</span>
-                </button>)}
-              </div>
-            </div>
-            <div className="rail-card">
-              <h4>值得关注</h4>
-              <div className="rail-creators">
-                {suggestedCreators.map((creator) => {
-                  const following = followingIds.includes(creator.id)
-                  return <div className="rail-creator-row" key={creator.id}>
-                    <SocialAvatar user={creator} size="xs" />
-                    <div><strong>{creator.name}</strong><small>{creator.tag}</small></div>
-                    <button type="button" className={`mini-follow ${following ? "is-following" : ""}`} onClick={() => toggleFollow(creator.id)}>
-                      {following ? "已关注" : "关注"}
-                    </button>
-                  </div>
-                })}
-              </div>
-            </div>
-          </aside>}
         </div> : <>
           <div className="app-main social-main" ref={scrollArea} onScroll={onScroll}>
             <div className="mobile-topbar social-mobile-topbar">

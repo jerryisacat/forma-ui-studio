@@ -32,7 +32,7 @@
 | --- | --- | --- |
 | `GlassTabBar` & `useTabBarScroll` | `patterns/glass-tab-bar.tsx` + `.css` | iOS 高透毛玻璃底部导航；支持点按、按住横拖跟手吸附、内容上滚 94% 缩放、键盘聚焦 |
 | `GlassCombobox` | `patterns/glass-combobox.tsx` + `surfaces.css` | 可搜索下拉选单：胶囊毛玻璃触发器 + 磨砂下拉浮层，支持单选/多选胶囊回显、分组、色点、实时搜索过滤、禁用项与一键清空 |
-| `social-kit`（社交模块套件） | `patterns/social-kit.tsx` + `.css` | 面向 To C 内容社区的业务中立组件：`StoryAvatar`（四档尺寸/瞬间光环/在线点）、`FollowButton`（关注/已关注/已互关）、`SegmentedPills`（胶囊分段切换）、`TopicChip`（话题与位置胶囊）、`ReactionBar` & `ReactionAction`（透明无框 `space-between` 等净间距 + 图标光学边距补偿 + `tabular-nums` 等宽数字的点赞/评论/收藏/分享栏）、`ChatBubble`（气泡消息）、`GlassComposer`（悬浮毛玻璃输入条）、`FeedPostCard`（图片通栏贴边 Full-bleed 图文动态卡） |
+| `social-kit`（社交模块套件） | `patterns/social-kit.tsx` + `.css` | 面向 To C 内容社区的业务中立组件：`StoryAvatar`（四档尺寸/瞬间光环/在线点）、`FollowButton`（关注/已关注/已互关）、`SegmentedPills`（胶囊分段切换）、`TopicChip`（话题与位置胶囊）、`ReactionBar` & `ReactionAction`（透明无框 `space-between` 等净间距 + 图标光学边距补偿 + `tabular-nums` 等宽数字的点赞/评论/收藏/分享栏）、`ChatBubble`（气泡消息）、`GlassComposer`（双模式悬浮毛玻璃输入条：`inline` 私信有字弹入圆形纸飞机 / `expandable` 评论点击展开多行+表情底栏，统一外层 `:focus-within` 单焦环与 45° 发送动效）、`FeedPostCard`（图片通栏贴边 Full-bleed 图文动态卡） |
 | `PreviewDialog` | `patterns/preview-dialog.tsx` | 跨端自适应弹层：`platform="desktop"` 为居中磨砂对话框，`platform="ios"` 为底部弹出 Sheet（带拖拽把手），支持 `container` 局部挂载；调用方应将 `open` 状态与内容状态分离以避免退出动画闪烁 |
 | `GlassSparkles` | `patterns/glass-sparkles.tsx` | 磨砂表面星光反射装饰；浅色模式自带柔和光晕（`--glass-star-glow`），减少动态效果时自动隐藏 |
 | `OrbitArtwork` | `patterns/orbit-artwork.tsx` | Hero / 引导页的 Canvas 轨道线稿，通过 `MutationObserver` 自动跟随 `data-palette` 实时重绘对应潘通色系 |
