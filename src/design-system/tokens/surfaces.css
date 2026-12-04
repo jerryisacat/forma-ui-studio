@@ -54,6 +54,9 @@
 }
 [data-slot=button]:active:not(:disabled), [data-demo-state=active] { scale: .965; filter: brightness(1.08); }
 [data-slot=button]:disabled { box-shadow: none; opacity: .62; }
+/* Optical trim for narrow-silhouette Lucide icons inside inline icon+label buttons */
+[data-slot=button]:not([data-size=icon]) svg:is(.lucide-bookmark, .lucide-smartphone, .lucide-file-text) { margin-inline: -1.5px; }
+[data-slot=button]:not([data-size=icon]) svg:is(.lucide-map-pin, .lucide-flame) { margin-inline: -1px; }
 
 /* Demo state hooks (for component showcases) */
 [data-slot=button][data-variant=default][data-demo-state=hover] { background: var(--glass-btn-primary-hover); filter: brightness(1.04); }

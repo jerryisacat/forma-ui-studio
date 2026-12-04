@@ -138,7 +138,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           <div className="lab-control-group">
             <span className="lab-control-caption">开关与滑块</span>
             <label className="lab-setting"><Switch defaultChecked />允许通知</label>
-            <div className="field"><Label>透明度 · {slider}%</Label><Slider aria-label="透明度" value={[slider]} onValueChange={([value]) => setSlider(value)} /></div>
+            <div className="field"><Label className="tabular-nums">透明度 · {slider}%</Label><Slider aria-label="透明度" value={[slider]} onValueChange={([value]) => setSlider(value)} /></div>
           </div>
         </div></LabCard>
       </div>
@@ -240,7 +240,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     </TabsContent>
     <TabsContent value="display" className="lab-stack">
       <div className="lab-two"><LabCard title="标签、状态与头像"><div className="component-bench column-bench"><div className="compact"><ProjectBadge status="进行中" /><ProjectBadge status="已完成" /><ProjectBadge status="规划中" /><Badge variant="outline">默认标签</Badge></div><div className="compact">{["林", "周", "陈"].map((name) => <Avatar key={name} className="user-avatar"><AvatarFallback>{name}</AvatarFallback></Avatar>)}</div></div></LabCard>
-      <LabCard title="进度条"><div className="component-bench column-bench"><Meter value={slider} label="项目进度" /><Slider aria-label="调整进度" value={[slider]} onValueChange={([value]) => setSlider(value)} /><p>{slider}% 已完成</p></div></LabCard></div>
+      <LabCard title="进度条"><div className="component-bench column-bench"><Meter value={slider} label="项目进度" /><Slider aria-label="调整进度" value={[slider]} onValueChange={([value]) => setSlider(value)} /><p className="tabular-nums">{slider}% 已完成</p></div></LabCard></div>
       <LabCard title="项目数据与列表"><div className="app-list">{initialProjects.slice(0, 3).map((item) => <button key={item.id} className="list-item-button" onClick={() => notify(`已选择${item.title}`)}><ProjectIcon icon={item.icon} color={item.color} /><span><strong>{item.title}</strong><small>{item.date}</small></span><ProjectBadge status={item.status} /><ChevronRight size={15} /></button>)}</div></LabCard>
     </TabsContent>
     <TabsContent value="feedback" className="lab-stack">
@@ -435,5 +435,5 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
 
 function PaginationSample() {
   const [page, setPage] = useState(1)
-  return <nav className="lab-pagination" aria-label="页码"><Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>上一页</Button>{[1, 2, 3].map((number) => <Button key={number} size="sm" variant={page === number ? "default" : "ghost"} aria-current={page === number ? "page" : undefined} onClick={() => setPage(number)}>{number}</Button>)}<Button variant="outline" size="sm" disabled={page === 3} onClick={() => setPage(page + 1)}>下一页</Button></nav>
+  return <nav className="lab-pagination" aria-label="页码"><Button variant="outline" size="sm" disabled={page === 1} onClick={() => setPage(page - 1)}>上一页</Button>{[1, 2, 3].map((number) => <Button key={number} size="sm" className="page-num-btn" variant={page === number ? "default" : "ghost"} aria-current={page === number ? "page" : undefined} onClick={() => setPage(number)}>{number}</Button>)}<Button variant="outline" size="sm" disabled={page === 3} onClick={() => setPage(page + 1)}>下一页</Button></nav>
 }

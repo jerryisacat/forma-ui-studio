@@ -56,6 +56,7 @@
 .toolbar-rule { height: 23px; width: 1px; background: var(--border); margin: 0 4px; }
 .device-switch { display: flex; flex: 0 0 auto; align-items: center; background: var(--muted); padding: 3px; border: 1px solid var(--border); border-radius: 9px; gap: 1px; }
 .device-switch button { display: flex; align-items: center; gap: 5px; padding: 4px 9px; min-height: 27px; border-radius: 6px; color: var(--muted-foreground); font-size: 12px; font-weight: 600; }
+.device-switch button svg.lucide-smartphone { margin-inline: -2px; }
 .device-switch button:hover { color: var(--foreground); }
 .device-switch button[aria-pressed=true] { color: var(--foreground); background: var(--card); box-shadow: 0 1px 3px #12261919; }
 .preview-stage { display: grid; grid-template-columns: minmax(0,1fr) 284px; justify-content: center; align-items: start; gap: 22px; background-color: var(--glass-surface-soft); background-image: radial-gradient(color-mix(in srgb, var(--dot) 72%, transparent) 1px, transparent 1px); background-size: 11px 11px; padding: 16px 20px 19px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 12px 12px; }
@@ -153,11 +154,13 @@
 .lab-control-caption { font-size: 11px; font-weight: 680; letter-spacing: .03em; color: var(--subtle); }
 .lab-breadcrumb button { color: var(--success); }
 .lab-breadcrumb button:hover { text-decoration: underline; }
-.lab-pagination { flex-wrap: wrap; }
+.lab-pagination { flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.lab-pagination .page-num-btn { min-width: 34px; padding-inline: 0; }
 .state-bench .empty-sample { min-height: 126px; }
 .state-bench .skeleton-hero { height: 52px; }
 .lab-accordion [data-slot=accordion-trigger] { font-weight: 680; }
-.social-avatar-row { display: flex; align-items: end; gap: 16px; flex-wrap: wrap; padding-top: 4px; }
+.social-avatar-row { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; padding-top: 4px; }
+.social-avatar-row .bench-item { min-width: 68px; }
 .social-chat-bench { display: grid; gap: 10px; }
 .social-chat-log { display: flex; flex-direction: column; gap: 8px; max-height: 170px; overflow: auto; padding: 2px 2px 4px; }
 .social-chat-bench .chat-quick-row { padding: 0; }
