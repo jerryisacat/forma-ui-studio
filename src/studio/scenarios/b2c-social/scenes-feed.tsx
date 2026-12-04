@@ -119,8 +119,8 @@ export function FeedScene(props: SocialContentProps) {
             <button type="button" className={`social-action ${bookmarked ? "is-saved" : ""}`} onClick={() => toggleBookmark(post.id)} aria-pressed={bookmarked}>
               <Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} /><span>{formatCount(post.bookmarks + (bookmarked ? 1 : 0))}</span>
             </button>
-            <button type="button" className="social-action is-share" onClick={() => openShare(post)} aria-label="分享动态">
-              <Share2 size={15} />
+            <button type="button" className="social-action" onClick={() => openShare(post)} aria-label="分享动态">
+              <Share2 size={15} /><span>{formatCount(post.shares)}</span>
             </button>
           </footer>
         </article>
@@ -197,8 +197,8 @@ export function PostDetailScene(props: SocialContentProps) {
         <button type="button" className={`social-action ${bookmarked ? "is-saved" : ""}`} onClick={() => toggleBookmark(post.id)}>
           <Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} /><span>{formatCount(post.bookmarks + (bookmarked ? 1 : 0))}</span>
         </button>
-        <button type="button" className="social-action is-share" onClick={() => notify("已复制动态分享链接")} aria-label="分享">
-          <Share2 size={15} />
+        <button type="button" className="social-action" onClick={() => notify("已复制动态分享链接")} aria-label="分享">
+          <Share2 size={15} /><span>{formatCount(post.shares)}</span>
         </button>
       </footer>
     </article>

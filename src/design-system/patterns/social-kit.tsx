@@ -111,6 +111,7 @@ export function ReactionBar({
   comments,
   bookmarks,
   bookmarked,
+  shares = 0,
   onLike,
   onComment,
   onBookmark,
@@ -123,6 +124,7 @@ export function ReactionBar({
   comments: number
   bookmarks: number
   bookmarked: boolean
+  shares?: number
   onLike: () => void
   onComment?: () => void
   onBookmark: () => void
@@ -144,8 +146,9 @@ export function ReactionBar({
       <Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} />
       <span>{formatCount(bookmarks)}</span>
     </button>
-    {onShare && <button type="button" className="ds-reaction-btn is-share" onClick={onShare} aria-label="分享">
+    {onShare && <button type="button" className="ds-reaction-btn" onClick={onShare} aria-label="分享">
       <Share2 size={15} />
+      <span>{formatCount(shares)}</span>
     </button>}
   </div>
 }
@@ -231,7 +234,7 @@ export function FeedPostCard({
     {tags && tags.length > 0 && <div className="ds-feed-tags">
       {tags.map((tag) => <TopicChip key={tag} label={tag} />)}
     </div>}
-    {media}
+    {media && <div className="ds-feed-media">{media}</div>}
     {footer}
   </article>
 }

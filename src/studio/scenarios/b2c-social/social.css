@@ -1,12 +1,12 @@
 /* Luma 轻圈 · To C 图文轻社区场景样式（适配 data-profile="b2c" 与三套潘通配色） */
 
 .social-viewport { background: var(--background); }
-.social-desktop-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 114px minmax(0, 1fr); }
-.social-desktop-layout.has-right-rail { grid-template-columns: 114px minmax(0, 1fr) 178px; }
+.social-desktop-layout { flex: 1; min-height: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+.social-desktop-layout.has-right-rail { grid-template-columns: 112px minmax(0, 1fr) 152px; }
 
 .social-left-rail {
   display: flex; flex-direction: column; gap: 10px;
-  padding: 14px 10px 14px;
+  padding: 14px 7px 14px;
   background: var(--glass-surface);
   border-right: 1px solid var(--border);
   min-width: 0;
@@ -26,8 +26,8 @@
 
 .social-rail-nav { display: grid; gap: 3px; margin-top: 2px; }
 .social-rail-nav button {
-  display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 9999px;
-  color: var(--muted-foreground); font-size: 12.5px; font-weight: 560; text-align: left;
+  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border-radius: 9999px;
+  color: var(--muted-foreground); font-size: 12px; font-weight: 560; text-align: left; white-space: nowrap;
   transition: background-color var(--motion-press) var(--ease), color var(--motion-press) var(--ease);
 }
 .social-rail-nav button:hover { background: var(--muted); color: var(--foreground); }
@@ -40,13 +40,13 @@
 .rail-compose-btn { margin-top: auto; width: 100%; }
 
 .social-right-rail {
-  padding: 14px 12px; border-left: 1px solid var(--border);
+  padding: 12px 9px; border-left: 1px solid var(--border);
   background: color-mix(in srgb, var(--glass-surface) 72%, transparent);
-  display: flex; flex-direction: column; gap: 12px; overflow: auto; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: 10px; overflow: auto; scrollbar-width: none;
 }
 .rail-card {
-  border: 1px solid var(--border); border-radius: 16px; background: var(--glass-surface);
-  padding: 12px; display: grid; gap: 9px;
+  border: 1px solid var(--border); border-radius: 15px; background: var(--glass-surface);
+  padding: 10px 9px; display: grid; gap: 8px;
 }
 .rail-card h4 { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 730; color: var(--foreground); }
 .rail-card h4 svg { color: var(--success); }
@@ -74,8 +74,8 @@
 
 .social-main { flex: 1; min-width: 0; min-height: 0; }
 .social-scene-body { min-width: 0; }
-.app-desktop .social-scene-body { padding: 16px 18px 24px; max-width: 680px; margin: 0 auto; }
-.app-ios .social-scene-body { padding: 4px 12px 86px; overflow-x: hidden; }
+.app-desktop .social-scene-body { padding: 14px 12px 24px; max-width: 720px; margin: 0 auto; }
+.app-ios .social-scene-body { padding: 4px 6px 86px; overflow-x: hidden; }
 
 .social-mobile-topbar { padding: 0 13px; height: 42px; }
 .social-mobile-title { font-size: 16px; font-weight: 760; letter-spacing: -.02em; }
@@ -119,11 +119,8 @@
 .editorial-orb.orb-a { width: 68%; aspect-ratio: 1; top: -28%; right: -16%; background: #ffffff38; }
 .editorial-orb.orb-b { width: 55%; aspect-ratio: 1; bottom: -26%; left: -12%; background: #00000028; }
 .editorial-grid {
-  position: absolute; inset: 0; z-index: -1; opacity: .24; pointer-events: none;
+  position: absolute; inset: 0; z-index: -1; opacity: .22; pointer-events: none;
   background-image: radial-gradient(#ffffff77 1px, transparent 1px); background-size: 14px 14px;
-}
-.editorial-frame-line {
-  position: absolute; inset: 9px; border-radius: 10px; border: 1px solid #ffffff24; pointer-events: none; z-index: -1;
 }
 .editorial-overlay { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 8px; }
 .editorial-badge {
@@ -183,10 +180,13 @@
 .social-card {
   background: var(--glass-surface); border: 1px solid var(--border);
   border-radius: var(--profile-card-radius, 20px);
-  padding: 15px 16px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; min-width: 0;
+  padding: 14px 0 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; min-width: 0;
+  overflow: hidden;
   box-shadow: 0 2px 10px #00000008;
 }
-.app-ios .social-card { padding: 13px 14px 11px; border-radius: 18px; gap: 9px; }
+.social-card > :not(.social-media-grid):not(.detail-gallery):not(.profile-cover):not(.profile-identity) { padding-inline: 16px; }
+.app-ios .social-card { padding: 12px 0 9px; border-radius: 18px; gap: 9px; }
+.app-ios .social-card > :not(.social-media-grid):not(.detail-gallery):not(.profile-cover):not(.profile-identity) { padding-inline: 12px; }
 
 .social-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .social-author { display: flex; align-items: center; gap: 9px; text-align: left; min-width: 0; }
@@ -217,32 +217,34 @@
 .location-chip { background: var(--muted); color: var(--muted-foreground); }
 .location-chip svg.lucide-map-pin, .location-toggle svg.lucide-map-pin { margin-inline: -1.5px; }
 
-.social-media-grid { display: grid; gap: 6px; width: 100%; }
+.social-media-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; width: 100%; padding: 0; border: 0; }
+.social-card > .social-media-grid .editorial-media,
+.social-card.is-detail .detail-gallery .editorial-media { border-radius: 0; border-inline: 0; }
+.social-card.is-detail .detail-gallery { width: 100%; }
 .social-media-grid.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .social-media-grid.count-3 { grid-template-columns: 1.25fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .social-media-grid.count-3 > :first-child { grid-row: span 2; aspect-ratio: auto; min-height: 168px; }
 .social-media-grid.count-3 > :not(:first-child) { aspect-ratio: 16 / 10; }
 
 .social-card-actions {
-  display: grid; grid-template-columns: repeat(3, minmax(68px, auto)) 1fr; align-items: center; gap: 4px; padding-top: 2px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: center; gap: 4px; padding-top: 2px;
 }
-.app-ios .social-card-actions { grid-template-columns: repeat(3, minmax(58px, auto)) 1fr; gap: 2px; }
+.app-ios .social-card-actions { gap: 2px; }
 .social-card-actions.is-bordered { padding-top: 10px; border-top: 1px solid var(--border); }
 .social-action {
-  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; justify-self: start;
-  padding: 5px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 5px; white-space: nowrap;
+  justify-self: start; padding: 5px 9px; border-radius: 9999px; font-size: 12px; font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
   transition: background-color var(--motion-press) var(--ease), color var(--motion-press) var(--ease), transform var(--motion-press) var(--ease);
 }
 .social-action svg { flex: 0 0 auto; }
-.social-action svg.lucide-message-circle { margin-right: -.5px; }
+.social-action svg:is(.lucide-message-circle, .lucide-share-2) { margin-right: -.5px; }
 .social-action svg.lucide-bookmark { margin-inline: -2px; }
 .social-action:not(.is-static):hover { background: var(--muted); color: var(--foreground); }
 .social-action:active { transform: scale(.94); }
 .social-action.is-liked { color: #d95b6a; background: color-mix(in srgb, #d95b6a 12%, transparent); }
 .social-action.is-saved { color: var(--success); background: var(--accent); }
-.social-action.is-share { justify-self: end; padding: 5px 8px; }
 
 .social-share-sheet { display: grid; gap: 10px; }
 .social-share-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

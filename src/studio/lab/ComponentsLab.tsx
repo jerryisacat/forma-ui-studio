@@ -308,13 +308,14 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
         <LabCard title="高频互动反馈栏 ReactionBar" note="支持点赞红心与计数弹跳、评论入口、品牌色收藏与分享，具备完整 aria-pressed 语义。">
           <div className="component-bench glass-bench lab-control-stack">
             <div className="lab-control-group">
-              <span className="lab-control-caption">轻量化卡片底栏（无分割线）</span>
+              <span className="lab-control-caption">轻量化卡片底栏（无分割线 · 含 0 计数示例）</span>
               <ReactionBar
                 likes={184 + (liked ? 1 : 0)}
                 liked={liked}
                 comments={12}
                 bookmarks={62 + (bookmarked ? 1 : 0)}
                 bookmarked={bookmarked}
+                shares={0}
                 onLike={() => setLiked((v) => !v)}
                 onComment={() => notify("打开评论区")}
                 onBookmark={() => { setBookmarked((v) => !v); notify(bookmarked ? "已取消收藏" : "已加入收藏夹") }}
@@ -330,6 +331,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
                 comments={48}
                 bookmarks={316 + (bookmarked ? 1 : 0)}
                 bookmarked={bookmarked}
+                shares={27}
                 onLike={() => setLiked((v) => !v)}
                 onComment={() => notify("聚焦评论输入框")}
                 onBookmark={() => setBookmarked((v) => !v)}
@@ -387,6 +389,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
                 comments={3}
                 bookmarks={62 + (bookmarked ? 1 : 0)}
                 bookmarked={bookmarked}
+                shares={19}
                 onLike={() => setLiked((v) => !v)}
                 onComment={() => notify("查看动态评论")}
                 onBookmark={() => setBookmarked((v) => !v)}
