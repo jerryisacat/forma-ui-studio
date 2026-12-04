@@ -1,18 +1,15 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import {
-  Bookmark, Check, ChevronLeft, ChevronRight, Flame, Heart, Link2, MapPin, MessageCircle,
-  Plus, Search, Send, Share2, Sparkles, TrendingUp,
+  Check, ChevronLeft, ChevronRight, Flame, Heart, Link2, MapPin,
+  Plus, Search, Send, Sparkles, TrendingUp,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { IconButton } from "@/design-system/patterns/brand"
+import { ReactionBar } from "@/design-system/patterns/social-kit"
 import { currentUserId, exploreCategories, moments, trendingTopics, type SocialPost } from "./fixtures"
 import { EditorialMedia, SocialAvatar } from "./SocialArt"
 import type { SocialContentProps } from "./types"
-
-function formatCount(value: number) {
-  return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value)
-}
 
 export function FeedScene(props: SocialContentProps) {
   const { users, posts, likedIds, bookmarkedIds, followingIds, openPost, toggleLike, toggleBookmark, toggleFollow, navigate, showOverlay, closeOverlay, notify, platform } = props
@@ -109,19 +106,19 @@ export function FeedScene(props: SocialContentProps) {
             {post.media.slice(0, 3).map((item, idx) => <EditorialMedia key={`${post.id}-${idx}`} variant={item.variant} caption={item.caption} compact={post.media.length > 1} hideCaption={post.media.length === 3 && idx > 0} />)}
           </button>}
 
-          <footer className="social-card-actions">
-            <button type="button" className={`social-action ${liked ? "is-liked" : ""}`} onClick={() => toggleLike(post.id)} aria-pressed={liked}>
-              <Heart size={15} fill={liked ? "currentColor" : "none"} /><span>{formatCount(post.likes + (liked ? 1 : 0))}</span>
-            </button>
-            <button type="button" className="social-action" onClick={() => openPost(post.id)}>
-              <MessageCircle size={15} /><span>{post.comments.length}</span>
-            </button>
-            <button type="button" className={`social-action ${bookmarked ? "is-saved" : ""}`} onClick={() => toggleBookmark(post.id)} aria-pressed={bookmarked}>
-              <Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} /><span>{formatCount(post.bookmarks + (bookmarked ? 1 : 0))}</span>
-            </button>
-            <button type="button" className="social-action" onClick={() => openShare(post)} aria-label="分享动态">
-              <Share2 size={15} /><span>{formatCount(post.shares)}</span>
-            </button>
+          <footer>
+            <ReactionBar
+              likes={post.likes + (liked ? 1 : 0)}
+              liked={liked}
+              comments={post.comments.length}
+              bookmarks={post.bookmarks + (bookmarked ? 1 : 0)}
+              bookmarked={bookmarked}
+              shares={post.shares}
+              onLike={() => toggleLike(post.id)}
+              onComment={() => openPost(post.id)}
+              onBookmark={() => toggleBookmark(post.id)}
+              onShare={() => openShare(post)}
+            />
           </footer>
         </article>
       })}
@@ -142,6 +139,7 @@ export function PostDetailScene(props: SocialContentProps) {
   const byId = (id: string) => users.find((u) => u.id === id) ?? users[0]
   const [slide, setSlide] = useState(0)
   const [draft, setDraft] = useState("")
+  const commentInputRef = useRef<HTMLInputElement>(null)
 
   const safeSlide = Math.min(slide, Math.max(post.media.length - 1, 0))
   const liked = likedIds.includes(post.id)
@@ -189,17 +187,20 @@ export function PostDetailScene(props: SocialContentProps) {
         {post.tags.map((tag) => <span key={tag} className="topic-chip">{tag}</span>)}
       </div>
 
-      <footer className="social-card-actions is-bordered">
-        <button type="button" className={`social-action ${liked ? "is-liked" : ""}`} onClick={() => toggleLike(post.id)}>
-          <Heart size={15} fill={liked ? "currentColor" : "none"} /><span>{formatCount(post.likes + (liked ? 1 : 0))}</span>
-        </button>
-        <span className="social-action is-static"><MessageCircle size={15} /><span>{post.comments.length}</span></span>
-        <button type="button" className={`social-action ${bookmarked ? "is-saved" : ""}`} onClick={() => toggleBookmark(post.id)}>
-          <Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} /><span>{formatCount(post.bookmarks + (bookmarked ? 1 : 0))}</span>
-        </button>
-        <button type="button" className="social-action" onClick={() => notify("已复制动态分享链接")} aria-label="分享">
-          <Share2 size={15} /><span>{formatCount(post.shares)}</span>
-        </button>
+      <footer>
+        <ReactionBar
+          bordered
+          likes={post.likes + (liked ? 1 : 0)}
+          liked={liked}
+          comments={post.comments.length}
+          bookmarks={post.bookmarks + (bookmarked ? 1 : 0)}
+          bookmarked={bookmarked}
+          shares={post.shares}
+          onLike={() => toggleLike(post.id)}
+          onComment={() => commentInputRef.current?.focus()}
+          onBookmark={() => toggleBookmark(post.id)}
+          onShare={() => notify("已复制动态分享链接")}
+        />
       </footer>
     </article>
 
@@ -226,7 +227,7 @@ export function PostDetailScene(props: SocialContentProps) {
       </div>
 
       <form className="comment-composer glass-panel" onSubmit={submitComment}>
-        <Input value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="写下你的想法，按回车发送…" aria-label="输入评论" />
+        <Input ref={commentInputRef} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder="写下你的想法，按回车发送…" aria-label="输入评论" />
         <Button type="submit" size="sm" disabled={!draft.trim()}><Send size={13} />发送</Button>
       </form>
     </section>

@@ -105,6 +105,44 @@ export function TopicChip({
   </button>
 }
 
+function formatReactionCount(value: number) {
+  return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(value)
+}
+
+export function ReactionAction({
+  icon,
+  count,
+  label,
+  tone = "default",
+  active = false,
+  onClick,
+  className,
+}: {
+  icon: ReactNode
+  count: number
+  label: string
+  tone?: "default" | "like" | "save"
+  active?: boolean
+  onClick?: () => void
+  className?: string
+}) {
+  return <button
+    type="button"
+    aria-label={label}
+    aria-pressed={tone === "default" ? undefined : active}
+    onClick={onClick}
+    className={cn(
+      "ds-reaction-btn",
+      active && tone === "like" && "is-liked",
+      active && tone === "save" && "is-saved",
+      className,
+    )}
+  >
+    {icon}
+    <span>{formatReactionCount(count)}</span>
+  </button>
+}
+
 export function ReactionBar({
   likes,
   liked,
@@ -132,24 +170,35 @@ export function ReactionBar({
   bordered?: boolean
   className?: string
 }) {
-  const formatCount = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n))
   return <div className={cn("ds-reaction-bar", bordered && "is-bordered", className)}>
-    <button type="button" className={cn("ds-reaction-btn", liked && "is-liked")} aria-pressed={liked} onClick={onLike}>
-      <Heart size={15} fill={liked ? "currentColor" : "none"} />
-      <span>{formatCount(likes)}</span>
-    </button>
-    <button type="button" className="ds-reaction-btn" onClick={onComment}>
-      <MessageCircle size={15} />
-      <span>{formatCount(comments)}</span>
-    </button>
-    <button type="button" className={cn("ds-reaction-btn", bookmarked && "is-saved")} aria-pressed={bookmarked} onClick={onBookmark}>
-      <Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} />
-      <span>{formatCount(bookmarks)}</span>
-    </button>
-    {onShare && <button type="button" className="ds-reaction-btn" onClick={onShare} aria-label="分享">
-      <Share2 size={15} />
-      <span>{formatCount(shares)}</span>
-    </button>}
+    <ReactionAction
+      label="点赞"
+      tone="like"
+      active={liked}
+      count={likes}
+      onClick={onLike}
+      icon={<Heart size={15} fill={liked ? "currentColor" : "none"} />}
+    />
+    <ReactionAction
+      label="评论"
+      count={comments}
+      onClick={onComment}
+      icon={<MessageCircle size={15} />}
+    />
+    <ReactionAction
+      label="收藏"
+      tone="save"
+      active={bookmarked}
+      count={bookmarks}
+      onClick={onBookmark}
+      icon={<Bookmark size={15} fill={bookmarked ? "currentColor" : "none"} />}
+    />
+    {onShare && <ReactionAction
+      label="分享"
+      count={shares}
+      onClick={onShare}
+      icon={<Share2 size={15} />}
+    />}
   </div>
 }
 

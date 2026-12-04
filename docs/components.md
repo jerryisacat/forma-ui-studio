@@ -52,6 +52,6 @@
 ## 5. 图标光学间距与数字对齐防复发约定
 
 1. **窄轮廓 Lucide 图标光学边距补偿**：`Bookmark`、`Smartphone`、`FileText`、`MapPin`、`Flame` 等窄竖形图标在 `24×24` viewBox 内左右留白偏大；当与文字或数字同行排布时（不含纯图标按钮），须通过 `margin-inline: -1px ~ -2px` 做光学补偿（已在 `surfaces.css`、`social-kit.css` 等处全局固化），避免同一排图标与文字/数字视觉间隔不均。
-2. **多状态操作项与互动栏等宽左对齐**：`ReactionBar`（点赞 / 评论 / 收藏 / 分享）采用四等宽列（`grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr)`），**每个按钮在各自列内统一居左（`justify-self: start`）且全部展示计数（无数据时仍显示 `0`）**，保证四个图标严格按 `0% / 25% / 50% / 75%` 等距排布；`FollowButton` 与分页数字按钮固定合理 `min-width` 并居中，确保切换状态或上下多行对照时纵向对齐、不跳动。
+2. **多状态操作项与互动栏统一等宽胶囊组件**：`ReactionBar`（点赞 / 评论 / 收藏 / 分享）四个操作项全部由同一原子组件 `ReactionAction` 渲染（首页、详情页与组件库统一复用，无静态 `<span>` 例外），采用四等宽列（`grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr)`）+ 可见轻磨砂胶囊描边（`width: 100%` 均分整行，按钮间距严格一致），**每个胶囊内统一居左（`justify-content: flex-start`）并全显计数（无数据时仍显示 `0`）**；`FollowButton` 与分页数字按钮同样固定合理 `min-width` 并居中，确保切换状态或上下多行对照时纵向对齐、不跳动。
 3. **图文卡片媒体通栏贴边（Full-bleed）**：To C 动态卡片（`FeedPostCard` / `.social-card`）内的图片/画廊须左右顶齐卡片外框边缘（不叠加多余内边距与装饰内框线），最大化可视画面宽度。
 4. **动态计数统一 `tabular-nums`**：所有计数器、指标卡数字、点赞/收藏数、百分比滑块与页码必须启用 `font-variant-numeric: tabular-nums`，杜绝数字变更时的横向微抖。
