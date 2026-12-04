@@ -218,19 +218,15 @@ export function StudioApp() {
       setLikedIds((prev) => prev.includes(postId) ? prev.filter((id) => id !== postId) : [...prev, postId])
     },
     toggleBookmark: (postId) => {
-      setBookmarkedIds((prev) => {
-        const saved = prev.includes(postId)
-        notify(saved ? "已取消收藏" : "已加入收藏夹")
-        return saved ? prev.filter((id) => id !== postId) : [...prev, postId]
-      })
+      const saved = bookmarkedIds.includes(postId)
+      setBookmarkedIds((prev) => saved ? prev.filter((id) => id !== postId) : [...prev, postId])
+      notify(saved ? "已取消收藏" : "已加入收藏夹")
     },
     toggleFollow: (userId) => {
       const user = socialUsers.find((u) => u.id === userId)
-      setFollowingIds((prev) => {
-        const following = prev.includes(userId)
-        if (user) notify(following ? `已取消关注 ${user.name}` : `已关注 ${user.name}`)
-        return following ? prev.filter((id) => id !== userId) : [...prev, userId]
-      })
+      const following = followingIds.includes(userId)
+      setFollowingIds((prev) => following ? prev.filter((id) => id !== userId) : [...prev, userId])
+      if (user) notify(following ? `已取消关注 ${user.name}` : `已关注 ${user.name}`)
     },
     addComment: (postId, text) => {
       setSocialPosts((items) => items.map((post) => post.id !== postId ? post : {
