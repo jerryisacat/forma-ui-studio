@@ -33,12 +33,13 @@ import { initialProjects } from "@/studio/scenarios/b2b-workspace/fixtures"
 import { EditorialMedia } from "@/studio/scenarios/b2c-social/SocialArt"
 import { quickReplies, trendingTopics } from "@/studio/scenarios/b2c-social/fixtures"
 import { previewStates } from "@/studio/studio-nav"
+import { FlowchartBench } from "./FlowchartBench"
 import { LabCard } from "./LabCard"
 
 const componentGroups = [
   { id: "actions", label: "操作" }, { id: "inputs", label: "输入" }, { id: "dropdowns", label: "下拉选单" },
   { id: "navigation", label: "导航" }, { id: "display", label: "展示" }, { id: "feedback", label: "反馈" },
-  { id: "overlays", label: "浮层" }, { id: "social", label: "社交模块" },
+  { id: "overlays", label: "浮层" }, { id: "social", label: "社交模块" }, { id: "flowchart", label: "流程图" },
 ] as const
 
 const ownerOptions: readonly ComboboxOption[] = [
@@ -436,6 +437,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           </div>
         </LabCard>
       </div>
+    </TabsContent>
+    <TabsContent value="flowchart" className="lab-stack">
+      <FlowchartBench notify={notify} />
     </TabsContent>
     <PreviewDialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="desktop"><div className="dialog-actions"><Button variant="outline" onClick={() => setDialogOpen(false)}>取消</Button><Button variant="destructive" onClick={() => { setDialogOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
   </Tabs></TooltipProvider>
