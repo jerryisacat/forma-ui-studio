@@ -33,10 +33,10 @@ npm run build
 | 左侧导航 | 说明 |
 | --- | --- |
 | 基础规范 | 3 套潘通语义色板（点击复制 CSS 变量）、排版字阶、4px 间距与胶囊圆角规范（默认入口） |
-| 组件库 | 操作、输入、下拉选单、导航、展示、反馈、浮层、社交模块、流程图 9 类组件一页平铺全览，配底部悬浮毛玻璃快速跳转栏 |
+| 组件库 | 操作、输入、下拉选单、导航、展示、反馈、浮层、社交模块、流程图、幻灯片 10 类组件一页平铺全览，桌面端配顶部吸顶毛玻璃快速跳转栏（移动端自动吸底） |
 | 交互动效 | 9 项核心过渡与手势（含消息发送纸飞机起飞、支持重播、3 倍慢速、减少动态效果切换） |
-| 场景预览 | 双端并排或单端（桌面 H5 / iOS）预览各场景套件页面，支持 6 种页面状态、3 套潘通配色、3 档背景样式与深浅模式 |
-| 页面地图 | 按业务旅程分组展示当前场景套件的全部页面与交互模式标签 |
+| 场景预览 | 通过左侧二级菜单切换 To B / To C / Deck 场景，支持双端并排或单端（桌面 H5 / iOS）预览、6 种页面状态、3 套潘通配色、3 档背景样式与深浅模式 |
+| 页面地图 | 通过左侧二级菜单切换场景，按业务旅程分组展示当前场景套件的全部页面与交互模式标签 |
 
 ## 仓库结构
 
@@ -54,13 +54,13 @@ npm run build
 │   ├── components.md                    # 组件规范、变体状态与跨端差异
 │   ├── motion-and-gestures.md           # 动效参数表与手势规范
 │   ├── reuse-guide.md                   # 按需复用配方
-│   └── scenarios/                       # 多场景（To B / To C）设计说明
+│   └── scenarios/                       # 多场景（To B / To C / Deck）设计说明
 └── src/
     ├── components/ui/                   # shadcn/ui 基础原语（兼容 shadcn CLI）
     ├── design-system/                   # ★ 可直接复用的业务中立设计系统
     │   ├── index.css                    # 样式统一入口
     │   ├── tokens/                      # 配色 / 背景 / 磨砂 / 动效令牌
-    │   ├── patterns/                    # GlassTabBar / GlassCombobox / social-kit / flowchart / PreviewDialog 等
+    │   ├── patterns/                    # GlassTabBar / GlassCombobox / social-kit / flowchart / deck / charts / PreviewDialog 等
     │   └── profiles/                    # To B / To C 密度与气质预设
     ├── lib/utils.ts                     # 通用工具（cn）
     └── studio/                          # 本地评审台（仅用于展示与验收）
@@ -70,7 +70,8 @@ npm run build
         └── scenarios/                   # 按产品形态拆分的场景套件与注册表
             ├── registry.ts
             ├── b2b-workspace/           # To B · Forma 协作工作台（12 页）
-            └── b2c-social/              # To C · Luma 轻圈图文社区（8 页）
+            ├── b2c-social/              # To C · Luma 轻圈图文社区（8 页）
+            └── deck-studio/             # Deck · 幻灯片提案演示（5 页）
 ```
 
 ## 文档导航
@@ -81,7 +82,7 @@ npm run build
 - 3 套潘通配色、背景与材质：[docs/themes-and-surfaces.md](docs/themes-and-surfaces.md)
 - 组件规范与跨端差异：[docs/components.md](docs/components.md)
 - 动效参数与手势交互：[docs/motion-and-gestures.md](docs/motion-and-gestures.md)
-- 多场景规范索引（To B / To C）：[docs/scenarios/README.md](docs/scenarios/README.md)
+- 多场景规范索引（To B / To C / Deck）：[docs/scenarios/README.md](docs/scenarios/README.md)（含 [Deck 幻灯片场景规范](docs/scenarios/deck-studio.md)）
 - 按需复用指南：[docs/reuse-guide.md](docs/reuse-guide.md)
 
 评审偏好（场景 `forma-kit`、配色 `forma-palette`、背景样式 `forma-backdrop`、深浅 `forma-theme`、减少动态 `forma-reduced`）仅保存在本地浏览器 `localStorage`。

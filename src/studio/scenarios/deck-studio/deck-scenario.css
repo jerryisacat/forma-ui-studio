@@ -1,0 +1,296 @@
+/* ============================================================================
+ * Forma Studio · Deck Bench & Full-Screen Deck Scenario Styles (Studio-only)
+ * ============================================================================ */
+
+/* ComponentsLab DeckBench helpers */
+.deck-bench-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.deck-ctrl-inline {
+  margin-bottom: 0;
+}
+
+.deck-atom-stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.deck-atom-box {
+  display: grid;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass-surface);
+}
+
+.deck-pagenum-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.deck-pagenum-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
+  background: var(--card);
+}
+
+.deck-pagenum-item > span:first-child {
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+}
+
+.deck-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .deck-pagenum-showcase,
+  .deck-figure-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Scenario Preview: Full-Screen Immersive DeckFrame */
+.deck-viewport-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  background-image: var(--page-backdrop);
+  background-size: var(--page-backdrop-size);
+  overflow: hidden;
+}
+
+.deck-ios-status-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.deck-viewport-shell.is-accent-stage .deck-ios-status-layer .phone-status {
+  color: #ffffff;
+}
+
+.deck-immersive-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.deck-stage-progress {
+  height: 2.5px;
+  z-index: 11;
+}
+
+.deck-viewport-shell.is-accent-stage .deck-stage-progress {
+  background: color-mix(in srgb, #ffffff 18%, transparent);
+}
+
+.deck-viewport-shell.is-accent-stage .deck-stage-progress span {
+  background: var(--brand-accent);
+}
+
+.deck-immersive-slide {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  animation: ds-deck-in-fade var(--motion-fade) var(--ease) both;
+}
+
+/* Reserve bottom space so content & footer sit cleanly above the floating frosted dock */
+.deck-viewport-shell.is-desktop-deck .deck-fullscreen-canvas {
+  padding: 22px 32px 64px;
+  gap: 12px;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-fullscreen-canvas {
+  padding: 46px 18px 74px;
+}
+
+/* Floating frosted-glass bottom dock */
+.deck-floating-dock {
+  bottom: 16px;
+  background: var(--glass-panel-fill);
+  border-color: var(--glass-edge);
+  box-shadow:
+    inset 0 1px 0 var(--glass-gleam),
+    0 10px 28px #10243d2b,
+    0 0 0 1px color-mix(in srgb, var(--border) 62%, transparent);
+}
+
+.deck-viewport-shell.is-ios-deck .deck-floating-dock {
+  bottom: 14px;
+  padding: 3px 5px;
+  gap: 2px;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-floating-dock .ds-deck-ctrl-title {
+  max-width: 72px;
+  font-size: 11.5px;
+}
+
+.deck-stage-overview {
+  padding-top: 22px;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-stage-overview {
+  padding-top: 48px;
+}
+
+.deck-state-wrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.deck-scenario-col {
+  display: grid;
+  gap: 10px;
+}
+
+.deck-scenario-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-scenario-overview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.deck-scenario-overview-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-press) var(--ease), box-shadow var(--motion-press) var(--ease);
+}
+
+.deck-scenario-overview-item:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+
+.deck-scenario-overview-item[aria-current="page"] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--accent) 52%, var(--card));
+}
+
+.deck-scenario-overview-item strong {
+  font-size: 11.5px;
+  font-weight: 660;
+  line-height: 1.3;
+}
+
+.deck-scenario-overview-item small {
+  font-size: 9.5px;
+  color: var(--subtle);
+}
+
+/* Multi-chart single-screen bento inside Deck metrics slide */
+.deck-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.deck-chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 72%, var(--border));
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 var(--glass-gleam);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.deck-chart-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.deck-chart-panel-head strong {
+  font-size: 11.5px;
+  font-weight: 680;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-chart-panel-head span {
+  font-size: 10px;
+  font-weight: 620;
+  color: var(--success);
+  padding: 1.5px 6px;
+  border-radius: 9999px;
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.deck-chart-panel-body {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-charts-grid {
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 0 auto;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-chart-panel {
+  min-height: 158px;
+}
+
+@container (max-width: 440px) {
+  .deck-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+    flex: 0 0 auto;
+  }
+}

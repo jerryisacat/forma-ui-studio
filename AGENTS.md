@@ -4,10 +4,15 @@
 
 ## 仓库定位与资产边界
 
-本仓库沉淀用户的前端视觉偏好、可复用设计系统资产与多场景（To B / To C 等）跨端评审台（React + Vite + TypeScript + Tailwind CSS + shadcn/ui New York + Radix UI）。
+本仓库的核心定位是一个**可复用的跨端设计系统与组件库**（React + Vite + TypeScript + Tailwind CSS + shadcn/ui New York + Radix UI），用于沉淀用户的前端视觉偏好、通用原子/组合组件资产，并通过多场景（To B / To C / Deck 幻灯片等）本地评审台完成对照与验收。
 
-- **`src/design-system/` 与 `src/components/ui/`**：可直接复用的设计系统资产，保持业务中立，不依赖评审台代码。
-- **`src/studio/`**：本地浏览器评审台与按产品形态拆分的场景套件（`src/studio/scenarios/`），仅用于展示、对照与验收，不应整包拷入业务项目。
+- **`src/design-system/` 与 `src/components/ui/`**：可直接复用的设计系统与组件库核心资产，保持业务中立，不依赖评审台代码。
+- **`src/studio/`**：本地浏览器评审台与按产品形态拆分的场景套件（`src/studio/scenarios/`），仅用于展示、对照与验收，不应整包拷入业务项目；评审台本身也须严格复用同一套组件与容器规范，保持组件库内外风格一致。
+
+## 核心开发原则：组件库优先（Component-First）
+
+- **优先从组件层与 Token 层解决根因**：收到任何样式、排版、交互或体验修改诉求时，必须先判断问题是否属于组件能力、布局原语、主题 Token 或通用模式缺陷——优先抽象、升级或修复 `src/design-system/` 与 `src/components/ui/` 中的共享资产，让所有复用该组件的页面与场景自动受益。
+- **禁止“让改哪儿就只改哪儿”的单点补丁**：不得只针对用户点名的某一处页面 DOM 写一次性覆盖样式或硬编码特例，避免组件库内部出现风格割裂，或同类问题在其他页面与业务复用时反复复发。
 
 ## 安全与变更红线（必须严格遵守）
 
@@ -19,6 +24,7 @@
    - **每轮完成后执行 `commit & push`**：每轮开发完成并通过构建/验证与保密自检后，执行提交并 `git push` 到当前特性分支。提交信息格式为 `(type)scope:description`（保留圆括号，范围紧跟右括号，半角冒号后写简洁具体的中文说明），例如 `(feat)button:升级胶囊毛玻璃质感`。
    - **用户指定开启 PR，默认 Squash and Merge**：开发轮次结束后，由用户明确指令再开启 PR；PR 标题沿用提交规范，正文必须写清 **① 增加了什么 / 变更摘要、② 主要修改了哪些文件、③ 做了哪些验证**（遵守 `.github/pull_request_template.md`），合并方式默认使用 **Squash and Merge**。
 4. **每轮修改完成后必须同步更新对应文档**：每轮代码或结构修改完成后、执行 `commit & push` 之前，**必须**同步检查并更新受影响的对应文档（如 `docs/themes-and-surfaces.md`、`docs/components.md`、`docs/motion-and-gestures.md`、`docs/scenarios/`、`README.md` 等），保证文档与最新实现严格一致，不得只改代码不改文档。
+5. **每次 PR 前必须核对 `README.md`**：在开启 Pull Request 之前，**必须**逐项核对根目录 `README.md`（评审台入口表、仓库目录结构、可复用资产清单、场景列表与文档导航）是否已同步更新至最新状态，确认无遗漏或过时描述后再创建 PR。
 
 ## 渐进式查阅路由（AI 优先按此路径阅读）
 
@@ -31,7 +37,7 @@
 | 查阅 3 套潘通主题、3 档背景与磨砂质感 | `docs/themes-and-surfaces.md` | `src/design-system/tokens/themes.css`、`surfaces.css`、`themes.ts` |
 | 查阅基础组件与特色组合组件 | `docs/components.md` | `src/components/ui/`、`src/design-system/patterns/` |
 | 查阅动效参数、手势交互与降级策略 | `docs/motion-and-gestures.md` | `src/design-system/tokens/motion.ts`、`motion.css`、`patterns/glass-tab-bar.tsx` |
-| 查阅或新增 To B / To C 场景套件 | `docs/scenarios/README.md` | `src/studio/scenarios/`、`src/design-system/profiles/` |
+| 查阅或新增 To B / To C / Deck 场景套件 | `docs/scenarios/README.md`、`docs/scenarios/deck-studio.md` | `src/studio/scenarios/`、`src/design-system/profiles/` |
 
 ## 代码复用与文档同步
 

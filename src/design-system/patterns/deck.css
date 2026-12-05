@@ -1,0 +1,1272 @@
+/* ============================================================================
+ * Forma UI · Deck & Slide Atomic Components
+ * Reusable presentation primitives synchronized with Pantone themes,
+ * light/dark modes, 3 page backdrops, and capsule frosted-glass surfaces.
+ * ============================================================================ */
+
+/* 1. Slide Canvas */
+.ds-slide-canvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  overflow: hidden;
+  container-type: inline-size;
+  box-shadow: var(--shadow);
+  transition:
+    background-color var(--motion-fade) var(--ease),
+    border-color var(--motion-fade) var(--ease),
+    box-shadow var(--motion-fade) var(--ease);
+}
+
+.ds-slide-canvas.is-ratio-16-9 {
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.ds-slide-canvas.is-ratio-4-3 {
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.ds-slide-canvas.is-ratio-auto {
+  aspect-ratio: auto;
+}
+
+.ds-slide-canvas.is-ratio-full {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.ds-slide-canvas.is-pad-comfortable {
+  padding: clamp(18px, 3.6cqi, 36px) clamp(20px, 4.4cqi, 44px);
+  gap: clamp(10px, 2cqi, 20px);
+}
+
+.ds-slide-canvas.is-pad-compact {
+  padding: clamp(14px, 3cqi, 24px) clamp(16px, 3.6cqi, 28px);
+  gap: clamp(10px, 1.8cqi, 16px);
+}
+
+.ds-slide-canvas.is-surface-glass {
+  background: var(--glass-surface);
+  border-color: color-mix(in srgb, var(--glass-edge) 72%, var(--border));
+  box-shadow: inset 0 1px 0 var(--glass-gleam), var(--shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-slide-canvas.is-surface-glass {
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+}
+
+.ds-slide-canvas.is-surface-solid {
+  background: var(--card);
+}
+
+.ds-slide-canvas.is-surface-tinted {
+  background:
+    radial-gradient(ellipse 68% 64% at 88% 12%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 68%),
+    radial-gradient(ellipse 60% 60% at 10% 92%, color-mix(in srgb, var(--accent) 68%, transparent), transparent 72%),
+    var(--card);
+  border-color: color-mix(in srgb, var(--primary) 18%, var(--border));
+}
+
+.ds-slide-canvas.is-surface-accent {
+  background: var(--hero-bg);
+  border-color: color-mix(in srgb, var(--hero-btn-edge) 45%, transparent);
+  color: #ffffff;
+  --foreground: #ffffff;
+  --muted-foreground: var(--hero-copy);
+  --subtle: var(--hero-kicker);
+  --border: color-mix(in srgb, #ffffff 18%, transparent);
+  --muted: color-mix(in srgb, #ffffff 12%, transparent);
+  --accent: color-mix(in srgb, #ffffff 15%, transparent);
+  --card: color-mix(in srgb, #ffffff 10%, transparent);
+  --glass-surface: color-mix(in srgb, #ffffff 11%, transparent);
+  --glass-edge: color-mix(in srgb, #ffffff 28%, transparent);
+  --glass-gleam: color-mix(in srgb, #ffffff 24%, transparent);
+  --success: var(--hero-kicker);
+}
+
+.ds-slide-canvas.is-surface-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--brand-accent) 26%, transparent), transparent 46%),
+    linear-gradient(125deg, color-mix(in srgb, #ffffff 6%, transparent), transparent 55%);
+  pointer-events: none;
+}
+
+.ds-slide-slot-header,
+.ds-slide-slot-body,
+.ds-slide-slot-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.ds-slide-slot-header,
+.ds-slide-slot-footer {
+  flex: 0 0 auto;
+}
+
+.ds-slide-slot-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.8cqi, 18px);
+  overflow: hidden;
+}
+
+.ds-slide-canvas.is-align-center .ds-slide-slot-body {
+  justify-content: safe center;
+}
+
+@container (max-width: 440px) {
+  .ds-slide-slot-body {
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* 2. Slide Header & Footer */
+.ds-slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.ds-slide-header-left,
+.ds-slide-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ds-slide-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--success);
+  font-size: clamp(10.5px, 1.3cqi, 12px);
+  font-weight: 660;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.ds-slide-section-name {
+  font-size: clamp(11px, 1.35cqi, 12.5px);
+  font-weight: 560;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-slide-header-meta {
+  font-size: clamp(11px, 1.3cqi, 12px);
+  color: var(--subtle);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ds-slide-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: clamp(8px, 1.4cqi, 12px);
+  border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.ds-slide-footer-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ds-slide-footer-brand {
+  font-size: clamp(11px, 1.3cqi, 12.5px);
+  font-weight: 660;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.ds-slide-footer-note {
+  font-size: clamp(10.5px, 1.25cqi, 12px);
+  color: var(--subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-slide-footer-right {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 3. Slide Page Number (4 variants) */
+.ds-slide-page-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+
+.ds-slide-page-number strong {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.ds-slide-page-number i {
+  font-style: normal;
+  opacity: 0.45;
+}
+
+.ds-slide-page-number.is-pill {
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--glass-btn-outline-bg);
+  border: 1px solid var(--glass-btn-outline-edge);
+  box-shadow: var(--glass-btn-outline-shadow);
+}
+
+.ds-slide-canvas.is-surface-accent .ds-slide-page-number.is-pill {
+  background: color-mix(in srgb, #ffffff 14%, transparent);
+  border-color: color-mix(in srgb, #ffffff 28%, transparent);
+  box-shadow: none;
+}
+
+.ds-slide-page-number.is-minimal {
+  font-weight: 700;
+  color: var(--subtle);
+  letter-spacing: 0.06em;
+}
+
+.ds-slide-page-number.is-dots {
+  gap: 6px;
+}
+
+.ds-slide-page-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--muted-foreground) 34%, transparent);
+  transition:
+    width var(--motion-tab) var(--ease-enter),
+    background-color var(--motion-press) var(--ease);
+}
+
+.ds-slide-page-dot[aria-current="step"],
+.ds-slide-page-dot[data-active="true"] {
+  width: 18px;
+  background: var(--primary);
+}
+
+.ds-slide-canvas.is-surface-accent .ds-slide-page-dot {
+  background: color-mix(in srgb, #ffffff 34%, transparent);
+}
+
+.ds-slide-canvas.is-surface-accent .ds-slide-page-dot[aria-current="step"],
+.ds-slide-canvas.is-surface-accent .ds-slide-page-dot[data-active="true"] {
+  background: #ffffff;
+}
+
+button.ds-slide-page-dot {
+  cursor: pointer;
+}
+
+/* 4. Slide Title & Highlight */
+.ds-slide-title {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5px, 1cqi, 10px);
+}
+
+.ds-slide-title.is-align-center {
+  align-items: center;
+  text-align: center;
+}
+
+.ds-slide-title-eyebrow {
+  font-size: clamp(11px, 1.3cqi, 12.5px);
+  font-weight: 680;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--success);
+}
+
+.ds-slide-title-heading {
+  margin: 0;
+  color: var(--foreground);
+  font-weight: 760;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.ds-slide-title.is-level-cover .ds-slide-title-heading {
+  font-size: clamp(21px, 4.3cqi, 40px);
+  line-height: 1.18;
+}
+
+.ds-slide-title.is-level-section .ds-slide-title-heading {
+  font-size: clamp(19px, 3.5cqi, 32px);
+  line-height: 1.2;
+}
+
+.ds-slide-title.is-level-page .ds-slide-title-heading {
+  font-size: clamp(16px, 2.4cqi, 23px);
+  line-height: 1.26;
+}
+
+.ds-slide-title-subtitle {
+  margin: 0;
+  max-width: 56ch;
+  color: var(--muted-foreground);
+  font-size: clamp(12.5px, 1.7cqi, 15px);
+  line-height: 1.55;
+}
+
+.ds-slide-highlight {
+  padding: 0.04em 0.34em;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 90%, transparent);
+  color: var(--success);
+}
+
+.ds-slide-canvas.is-surface-accent .ds-slide-highlight {
+  background: color-mix(in srgb, var(--brand-accent) 28%, transparent);
+  color: #ffffff;
+}
+
+/* 5. Slide Body */
+.ds-slide-body {
+  color: var(--foreground);
+  font-size: clamp(12.5px, 1.65cqi, 14.5px);
+  line-height: 1.66;
+}
+
+.ds-slide-body p {
+  margin: 0;
+}
+
+.ds-slide-body p + p {
+  margin-top: 0.7em;
+}
+
+.ds-slide-body.is-tone-lead {
+  font-size: clamp(13.5px, 1.9cqi, 16.5px);
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.ds-slide-body.is-tone-caption {
+  font-size: clamp(11.5px, 1.4cqi, 13px);
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.ds-slide-body.is-two-columns {
+  column-count: 2;
+  column-gap: clamp(16px, 3cqi, 28px);
+}
+
+.ds-slide-body.is-align-center {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 58ch;
+}
+
+@container (max-width: 480px) {
+  .ds-slide-body.is-two-columns {
+    column-count: 1;
+  }
+}
+
+/* 6. Slide List */
+.ds-slide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: clamp(8px, 1.5cqi, 13px);
+}
+
+.ds-slide-list.is-density-compact {
+  gap: 7px;
+}
+
+.ds-slide-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ds-slide-list-marker {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  display: inline-grid;
+  place-items: center;
+}
+
+.ds-slide-list.is-marker-bullet .ds-slide-list-marker {
+  width: 18px;
+  height: 18px;
+}
+
+.ds-slide-list.is-marker-bullet .ds-slide-list-marker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--primary);
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.ds-slide-canvas.is-surface-accent .ds-slide-list.is-marker-bullet .ds-slide-list-marker i {
+  background: var(--brand-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, #ffffff 16%, transparent);
+}
+
+.ds-slide-list.is-marker-number .ds-slide-list-marker {
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-slide-list.is-marker-check .ds-slide-list-marker {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--success);
+}
+
+.ds-slide-list-content {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.ds-slide-list-title-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.ds-slide-list-content strong {
+  font-size: clamp(12.5px, 1.65cqi, 14px);
+  font-weight: 660;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+.ds-slide-list-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1.5px 7px;
+  border-radius: 9999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  font-weight: 620;
+}
+
+.ds-slide-list-content p {
+  margin: 0;
+  font-size: clamp(11.5px, 1.4cqi, 13px);
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+/* 7. Slide Quote (3 variants) */
+.ds-slide-quote {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ds-slide-quote-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--success);
+}
+
+.ds-slide-quote-text {
+  margin: 0;
+  font-size: clamp(13.5px, 1.9cqi, 17px);
+  font-weight: 560;
+  line-height: 1.6;
+  color: var(--foreground);
+  text-wrap: pretty;
+}
+
+.ds-slide-quote-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(11.5px, 1.35cqi, 12.5px);
+  color: var(--muted-foreground);
+}
+
+.ds-slide-quote-meta strong {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.ds-slide-quote.is-variant-bar {
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--primary);
+}
+
+.ds-slide-quote.is-variant-glass {
+  padding: clamp(14px, 2.2cqi, 20px);
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 72%, var(--border));
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 var(--glass-gleam), 0 6px 20px color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.ds-slide-quote.is-variant-centered {
+  align-items: center;
+  text-align: center;
+  padding: clamp(14px, 2.4cqi, 24px) clamp(12px, 3cqi, 28px);
+}
+
+.ds-slide-quote.is-variant-centered .ds-slide-quote-text {
+  font-size: clamp(16px, 2.5cqi, 23px);
+  font-weight: 660;
+  letter-spacing: -0.015em;
+  max-width: 34ch;
+}
+
+/* 8. Slide Callout */
+.ds-slide-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: clamp(11px, 1.8cqi, 15px) clamp(13px, 2cqi, 17px);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.ds-slide-callout.is-tone-accent {
+  background: color-mix(in srgb, var(--accent) 68%, var(--card));
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border));
+}
+
+.ds-slide-callout.is-tone-neutral {
+  background: var(--glass-surface-soft);
+}
+
+.ds-slide-callout-icon {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  display: inline-grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--success);
+}
+
+.ds-slide-callout-body {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+  font-size: clamp(12px, 1.45cqi, 13.5px);
+  line-height: 1.52;
+  color: var(--muted-foreground);
+}
+
+.ds-slide-callout-body strong {
+  color: var(--foreground);
+  font-weight: 670;
+}
+
+/* 9. Slide Divider */
+.ds-slide-divider.is-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.ds-slide-divider-line {
+  flex: 1;
+  height: 1px;
+  background: color-mix(in srgb, var(--border) 82%, transparent);
+}
+
+.ds-slide-divider-label {
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  color: var(--subtle);
+  white-space: nowrap;
+}
+
+.ds-slide-divider.is-vertical {
+  display: inline-block;
+  width: 1px;
+  align-self: stretch;
+  min-height: 20px;
+  background: color-mix(in srgb, var(--border) 82%, transparent);
+}
+
+/* 10. Slide Figure (插入图片 / 媒体块) */
+.ds-slide-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.ds-slide-figure.is-fill {
+  flex: 1 1 0;
+  min-height: 112px;
+}
+
+.ds-slide-figure.is-fill .ds-slide-figure-media {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-slide-figure.is-fill .ds-slide-figure-media > svg,
+.ds-slide-figure.is-fill .ds-slide-figure-media > img {
+  width: 100%;
+  height: 100%;
+}
+
+.ds-slide-figure-caption {
+  flex: 0 0 auto;
+}
+
+.ds-slide-figure-media {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--muted);
+}
+
+.ds-slide-figure-media.is-aspect-16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ds-slide-figure-media.is-aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.ds-slide-figure-media.is-aspect-1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.ds-slide-figure-media.is-aspect-auto {
+  aspect-ratio: auto;
+}
+
+.ds-slide-figure-media > img,
+.ds-slide-figure-media > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-slide-figure-media.is-fit-cover > img {
+  object-fit: cover;
+}
+
+.ds-slide-figure-media.is-fit-contain > img {
+  object-fit: contain;
+  padding: 12px;
+}
+
+.ds-slide-figure.is-frame-clean .ds-slide-figure-media {
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.ds-slide-figure.is-frame-glass .ds-slide-figure-media {
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--glass-surface);
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 76%, var(--border));
+  box-shadow: inset 0 1px 0 var(--glass-gleam), 0 8px 22px color-mix(in srgb, var(--foreground) 8%, transparent);
+}
+
+.ds-slide-figure.is-frame-glass .ds-slide-figure-media > img,
+.ds-slide-figure.is-frame-glass .ds-slide-figure-media > svg,
+.ds-slide-figure.is-frame-glass .ds-slide-figure-media > :first-child {
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.ds-slide-figure.is-frame-elevated .ds-slide-figure-media {
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 68%, var(--border));
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--foreground) 14%, transparent);
+}
+
+.ds-slide-figure-credit {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 75%, transparent);
+  color: var(--foreground);
+  font-size: 10.5px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ds-slide-figure-caption {
+  font-size: clamp(11px, 1.3cqi, 12px);
+  color: var(--muted-foreground);
+  line-height: 1.45;
+  padding-inline: 2px;
+}
+
+/* 11. Slide Stat */
+.ds-slide-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: clamp(10px, 1.7cqi, 16px);
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 70%, var(--border));
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 var(--glass-gleam);
+  min-width: 0;
+}
+
+.ds-slide-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ds-slide-stat-label {
+  font-size: clamp(10.5px, 1.3cqi, 12px);
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.ds-slide-stat-delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  background: var(--accent);
+  color: var(--success);
+}
+
+.ds-slide-stat.is-tone-neutral .ds-slide-stat-delta {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.ds-slide-stat-value {
+  font-size: clamp(18px, 2.9cqi, 28px);
+  font-weight: 780;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-slide-stat-caption {
+  margin: 0;
+  font-size: clamp(11px, 1.3cqi, 12px);
+  color: var(--subtle);
+  line-height: 1.42;
+}
+
+/* 12. Slide Grid Helper */
+.ds-slide-grid {
+  display: grid;
+  min-width: 0;
+}
+
+.ds-slide-grid.is-gap-sm { gap: clamp(8px, 1.4cqi, 12px); }
+.ds-slide-grid.is-gap-md { gap: clamp(12px, 2.2cqi, 20px); }
+.ds-slide-grid.is-gap-lg { gap: clamp(16px, 3cqi, 28px); }
+
+.ds-slide-grid.is-align-start { align-items: start; }
+.ds-slide-grid.is-align-center { align-items: center; }
+.ds-slide-grid.is-align-stretch { align-items: stretch; }
+
+.ds-slide-grid.is-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-slide-grid.is-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ds-slide-grid.is-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.ds-slide-grid.is-cols-split-left { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
+.ds-slide-grid.is-cols-split-right { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+
+@container (max-width: 440px) {
+  .ds-slide-grid.is-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-slide-grid.is-cols-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .ds-slide-grid.is-cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-slide-grid.is-cols-2,
+  .ds-slide-grid.is-cols-split-left,
+  .ds-slide-grid.is-cols-split-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 13. Lightweight Deck Viewport, Controls & Thumbnails */
+.ds-deck-viewport {
+  display: grid;
+  gap: 12px;
+  outline: none;
+}
+
+.ds-deck-viewport:focus-visible .ds-deck-stage-shell {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.ds-deck-viewport.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  padding: 24px 32px;
+  background: var(--background);
+  background-image: var(--page-backdrop);
+  background-size: var(--page-backdrop-size);
+  align-content: center;
+  justify-items: center;
+  overflow: auto;
+}
+
+.ds-deck-viewport.is-expanded > * {
+  width: min(100%, 1160px);
+}
+
+.ds-deck-stage-shell {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.ds-deck-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 8;
+  background: color-mix(in srgb, var(--border) 42%, transparent);
+  pointer-events: none;
+}
+
+.ds-deck-progress span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 0 9999px 9999px 0;
+  transition: width var(--motion-progress) var(--ease-enter);
+}
+
+.ds-deck-stage-frame.is-transition-slide[data-dir="next"] {
+  animation: ds-deck-in-next var(--motion-tab) var(--ease-enter) both;
+}
+
+.ds-deck-stage-frame.is-transition-slide[data-dir="prev"] {
+  animation: ds-deck-in-prev var(--motion-tab) var(--ease-enter) both;
+}
+
+.ds-deck-stage-frame.is-transition-fade {
+  animation: ds-deck-in-fade var(--motion-fade) var(--ease) both;
+}
+
+@keyframes ds-deck-in-next {
+  from { opacity: 0; transform: translateX(18px) scale(0.992); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes ds-deck-in-prev {
+  from { opacity: 0; transform: translateX(-18px) scale(0.992); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes ds-deck-in-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Capsule frosted-glass controls (no diagonal surface gradient) */
+.ds-deck-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-btn-outline-edge);
+  background: var(--glass-btn-outline-bg);
+  box-shadow: var(--glass-btn-outline-shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-deck-controls {
+    -webkit-backdrop-filter: blur(var(--glass-btn-blur)) saturate(var(--glass-btn-sat));
+    backdrop-filter: blur(var(--glass-btn-blur)) saturate(var(--glass-btn-sat));
+  }
+}
+
+.ds-deck-controls.is-floating {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 9;
+  max-width: calc(100% - 24px);
+}
+
+.ds-deck-ctrl-title {
+  font-size: 12px;
+  font-weight: 640;
+  color: var(--foreground);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-deck-ctrl-dot {
+  color: var(--subtle);
+  opacity: 0.65;
+  font-size: 12px;
+}
+
+.ds-deck-ctrl-btn {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--foreground);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-press) var(--ease),
+    color var(--motion-press) var(--ease),
+    scale var(--motion-press) var(--ease);
+}
+
+.ds-deck-ctrl-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--success);
+}
+
+.ds-deck-ctrl-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ds-deck-ctrl-btn:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.ds-deck-ctrl-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.ds-deck-ctrl-counter {
+  border: 0;
+  background: transparent;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  transition: background-color var(--motion-press) var(--ease);
+}
+
+.ds-deck-ctrl-counter:hover,
+.ds-deck-ctrl-counter[aria-pressed="true"] {
+  background: var(--accent);
+}
+
+.ds-deck-ctrl-counter-static {
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ds-deck-ctrl-sep {
+  width: 1px;
+  height: 14px;
+  margin-inline: 2px;
+  background: color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.ds-deck-dock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ds-deck-dock-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ds-deck-dock-title {
+  font-size: 13px;
+  font-weight: 660;
+  color: var(--foreground);
+}
+
+.ds-deck-dock-hint {
+  font-size: 11.5px;
+  color: var(--subtle);
+}
+
+/* Thumbnail Strip */
+.ds-deck-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 1px 4px;
+  scrollbar-width: thin;
+}
+
+.ds-deck-thumb {
+  flex: 1 0 132px;
+  max-width: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--glass-surface);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-press) var(--ease),
+    background-color var(--motion-press) var(--ease),
+    box-shadow var(--motion-press) var(--ease),
+    transform var(--motion-press) var(--ease);
+}
+
+.ds-deck-thumb:hover {
+  border-color: color-mix(in srgb, var(--primary) 36%, var(--border));
+  background: var(--card);
+}
+
+.ds-deck-thumb[aria-selected="true"] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--accent) 55%, var(--card));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 26%, transparent), 0 6px 16px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.ds-deck-thumb-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.ds-deck-thumb-num {
+  font-size: 10.5px;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+  color: var(--success);
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+.ds-deck-thumb-eyebrow {
+  font-size: 10.5px;
+  color: var(--subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-deck-thumb-title {
+  font-size: 12px;
+  font-weight: 630;
+  line-height: 1.35;
+  color: var(--foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Overview Grid Overlay */
+.ds-deck-overview {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--glass-panel-fill);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  overflow: auto;
+  animation: ds-deck-in-fade var(--motion-fade) var(--ease) both;
+}
+
+.ds-deck-overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ds-deck-overview-head strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.ds-deck-overview-head span {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.ds-deck-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.ds-deck-overview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--motion-press) var(--ease),
+    box-shadow var(--motion-press) var(--ease);
+}
+
+.ds-deck-overview-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+}
+
+.ds-deck-overview-card[aria-current="page"] {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--accent) 45%, var(--card));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.ds-deck-overview-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-deck-overview-card strong {
+  font-size: 13px;
+  font-weight: 660;
+  line-height: 1.35;
+}
+
+.ds-deck-overview-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted-foreground);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-deck-stage-frame,
+  .ds-deck-overview,
+  .ds-deck-progress span,
+  .ds-slide-page-dot {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:root[data-motion="reduced"] .ds-deck-stage-frame,
+:root[data-motion="reduced"] .ds-deck-overview,
+:root[data-motion="reduced"] .ds-deck-progress span,
+:root[data-motion="reduced"] .ds-slide-page-dot {
+  animation: none !important;
+  transition: none !important;
+}

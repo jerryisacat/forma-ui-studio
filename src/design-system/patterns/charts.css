@@ -1,0 +1,369 @@
+/* ============================================================================
+ * Forma UI · Reusable Data Visualization Charts
+ * Pantone-synchronized semantic chart tones across blue / mocha / iris
+ * and light / dark modes.
+ * ============================================================================ */
+
+:root {
+  --chart-tone-primary: var(--primary);
+  --chart-tone-secondary: var(--chart-2);
+  --chart-tone-soft: var(--chart-1);
+  --chart-tone-warm: color-mix(in srgb, var(--warning) 78%, var(--chart-1));
+  --chart-tone-muted: color-mix(in srgb, var(--muted-foreground) 34%, var(--border));
+}
+
+.ds-chart {
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+}
+
+/* Tone helpers */
+.is-tone-primary { --tone-color: var(--chart-tone-primary); }
+.is-tone-secondary { --tone-color: var(--chart-tone-secondary); }
+.is-tone-soft { --tone-color: var(--chart-tone-soft); }
+.is-tone-warm { --tone-color: var(--chart-tone-warm); }
+.is-tone-muted { --tone-color: var(--chart-tone-muted); }
+
+/* 1. LineAreaChart */
+.ds-line-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-chart-grid {
+  stroke: color-mix(in srgb, var(--border) 82%, transparent);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+}
+
+.ds-chart-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.ds-line-stroke {
+  fill: none;
+  stroke: var(--chart-tone-primary);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-chart-point-group {
+  cursor: pointer;
+}
+
+.ds-line-dot {
+  fill: var(--card);
+  stroke: var(--chart-tone-primary);
+  stroke-width: 2.6;
+  transition: r var(--motion-press) var(--ease), fill var(--motion-press) var(--ease);
+}
+
+.ds-line-dot.is-hot {
+  fill: var(--chart-tone-primary);
+}
+
+.ds-chart-label {
+  fill: var(--subtle);
+  font-size: 10.5px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-chart-tip-bg {
+  fill: var(--foreground);
+}
+
+.ds-chart-tip-text {
+  fill: var(--card);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. DonutPieChart */
+.ds-pie-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ds-pie-chart.is-compact {
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ds-pie-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.ds-pie-chart.is-compact .ds-pie-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+}
+
+.ds-pie-visual {
+  position: relative;
+  width: clamp(92px, 34%, 134px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+}
+
+.ds-pie-chart.is-compact .ds-pie-visual {
+  width: auto;
+  height: 100%;
+  max-height: 104px;
+  max-width: 100%;
+  min-height: 62px;
+}
+
+.ds-pie-visual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-pie-slice {
+  stroke: var(--tone-color);
+  cursor: pointer;
+  transition:
+    opacity var(--motion-press) var(--ease),
+    stroke-width var(--motion-press) var(--ease);
+}
+
+.ds-pie-slice.is-dimmed {
+  opacity: 0.28;
+}
+
+.ds-pie-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  padding: 8px;
+}
+
+.ds-pie-center strong {
+  font-size: clamp(12.5px, 1.8cqi, 17px);
+  font-weight: 780;
+  line-height: 1.1;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-pie-center span {
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: var(--muted-foreground);
+  max-width: 64px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Shared legend */
+.ds-chart-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ds-chart-legend.is-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 6px;
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.ds-chart-legend-item {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: 10.5px;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color var(--motion-press) var(--ease);
+}
+
+.ds-chart-legend.is-inline .ds-chart-legend-item {
+  width: auto;
+  padding: 1.5px 4px;
+  font-size: 10px;
+  gap: 4px;
+}
+
+.ds-chart-legend-item:hover,
+.ds-chart-legend-item.is-active {
+  background: var(--accent);
+}
+
+.ds-chart-swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  flex: 0 0 auto;
+  background: var(--tone-color);
+}
+
+.ds-chart-legend-label {
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  text-align: left;
+}
+
+.ds-chart-legend-val {
+  font-weight: 700;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+/* 3. DotMatrixChart */
+.ds-dot-matrix {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ds-dot-matrix.is-compact {
+  gap: 6px;
+}
+
+.ds-dot-stage {
+  flex: 0 1 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ds-dot-matrix.is-compact .ds-dot-stage {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.ds-dot-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 248px;
+  max-height: 150px;
+}
+
+.ds-dot-matrix.is-compact .ds-dot-stage svg {
+  width: 100%;
+  height: 100%;
+  max-width: 210px;
+  max-height: 100%;
+}
+
+.ds-dot-cell {
+  fill: var(--tone-color);
+  cursor: pointer;
+  transition:
+    opacity var(--motion-press) var(--ease),
+    r var(--motion-press) var(--ease);
+}
+
+.ds-dot-cell.is-dimmed {
+  opacity: 0.22;
+}
+
+/* 4. BarComparisonChart */
+.ds-bar-chart {
+  display: grid;
+  gap: 9px;
+  align-content: center;
+  height: 100%;
+}
+
+.ds-bar-row {
+  display: grid;
+  gap: 4px;
+}
+
+.ds-bar-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.ds-bar-head span {
+  color: var(--muted-foreground);
+}
+
+.ds-bar-head strong {
+  color: var(--foreground);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-bar-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.ds-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--tone-color);
+  transition: width var(--motion-progress) var(--ease-enter);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-line-dot,
+  .ds-pie-slice,
+  .ds-dot-cell,
+  .ds-bar-fill {
+    transition: none !important;
+  }
+}
+
+:root[data-motion="reduced"] .ds-line-dot,
+:root[data-motion="reduced"] .ds-pie-slice,
+:root[data-motion="reduced"] .ds-dot-cell,
+:root[data-motion="reduced"] .ds-bar-fill {
+  transition: none !important;
+}

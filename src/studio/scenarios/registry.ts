@@ -1,10 +1,11 @@
 import type { LucideIcon } from "lucide-react"
 import { sceneGroups as b2bGroups, scenes as b2bScenes } from "./b2b-workspace/manifest"
 import { socialSceneGroups as b2cGroups, socialScenes as b2cScenes } from "./b2c-social/manifest"
+import { deckSceneGroups, deckScenes } from "./deck-studio/manifest"
 
-export type ScenarioCategory = "To B" | "To C"
+export type ScenarioCategory = "To B" | "To C" | "演示"
 export type ScenarioProfile = "b2b" | "b2c"
-export type ScenarioKitId = "b2b-workspace" | "b2c-social"
+export type ScenarioKitId = "b2b-workspace" | "b2c-social" | "deck-studio"
 
 export type GenericSceneInfo = {
   id: string
@@ -61,6 +62,19 @@ export const scenarioKits: readonly ScenarioKitSpec[] = [
     docPath: "docs/scenarios/b2c-social.md",
     scenes: b2cScenes,
     groups: b2cGroups,
+  },
+  {
+    id: "deck-studio",
+    category: "演示",
+    profile: "b2b",
+    name: "Deck 幻灯片提案",
+    shortLabel: "Deck · 幻灯片",
+    defaultScene: "cover",
+    description: "基于页码、标题、正文、列表、引用块、插入图片与数据指标块拼装的跨端幻灯片展示场景（5 个页面）。",
+    platforms: ["desktop", "ios"],
+    docPath: "docs/scenarios/deck-studio.md",
+    scenes: deckScenes,
+    groups: deckSceneGroups,
   },
 ] as const
 
