@@ -15,6 +15,8 @@ import {
 } from "./scenarios/b2c-social/fixtures"
 import { socialScenes, type SocialScene } from "./scenarios/b2c-social/manifest"
 import type { SocialPreferences } from "./scenarios/b2c-social/types"
+import { DeckFrame, type DeckFrameProps } from "./scenarios/deck-studio/DeckFrame"
+import { deckScenes, type DeckScene } from "./scenarios/deck-studio/manifest"
 import { getScenarioKit, scenarioKits, type ScenarioKitId } from "./scenarios/registry"
 import { previewStates, studioNav, type PreviewState, type StudioPage } from "./studio-nav"
 
@@ -26,7 +28,7 @@ const descriptions: Record<StudioPage, { title: string; text: string }> = {
   preview: { title: "跨端场景预览", text: "在同一个工作流里并排对照桌面 H5 与 iOS，切换不同产品形态检查布局、组件和交互反馈。" },
   map: { title: "页面地图", text: "按产品场景查看高频页面与对应的交互模式，一键直达双端预览。" },
   tokens: { title: "基础规范", text: "对照深浅主题，检查色彩、排版、间距和圆角。" },
-  components: { title: "组件库", text: "一页平铺浏览全部 9 类组件变体与交互状态，可使用底部悬浮导航栏快速跳转。" },
+  components: { title: "组件库", text: "一页平铺浏览全部 10 类组件变体与交互状态，桌面端可通过顶部悬浮导航栏快速跳转。" },
   motion: { title: "交互动效", text: "播放典型过渡，逐一校准时长、缓动和减少动态效果下的行为。" },
 }
 
@@ -34,12 +36,13 @@ function readLocation(): { page: StudioPage; kit: ScenarioKitId; scene: string }
   const parts = window.location.hash.slice(1).split("/").filter(Boolean)
   const route = parts[0]
   const page: StudioPage = studioNav.find((item) => item.id === route)?.id ?? "tokens"
-  const savedKit: ScenarioKitId = localStorage.getItem("forma-kit") === "b2c-social" ? "b2c-social" : "b2b-workspace"
+  const rawSavedKit = localStorage.getItem("forma-kit")
+  const savedKit: ScenarioKitId = rawSavedKit === "b2c-social" || rawSavedKit === "deck-studio" ? rawSavedKit : "b2b-workspace"
 
   if (page === "preview") {
     const second = parts[1]
     const third = parts[2]
-    if (second === "b2c-social" || second === "b2b-workspace") {
+    if (second === "b2c-social" || second === "b2b-workspace" || second === "deck-studio") {
       const kitSpec = getScenarioKit(second)
       const validScene = kitSpec.scenes.find((s) => s.id === third)?.id ?? kitSpec.defaultScene
       return { page, kit: second, scene: validScene }
@@ -49,6 +52,17 @@ function readLocation(): { page: StudioPage; kit: ScenarioKitId; scene: string }
     }
     if (second && socialScenes.some((s) => s.id === second)) {
       return { page, kit: "b2c-social", scene: second }
+    }
+    if (second && deckScenes.some((s) => s.id === second)) {
+      return { page, kit: "deck-studio", scene: second }
+    }
+  }
+
+  if (page === "map") {
+    const second = parts[1]
+    if (second === "b2c-social" || second === "b2b-workspace" || second === "deck-studio") {
+      const kitSpec = getScenarioKit(second)
+      return { page, kit: second, scene: kitSpec.defaultScene }
     }
   }
 
@@ -135,20 +149,13 @@ export function StudioApp() {
     const validScene = kitSpec.scenes.some((item) => item.id === nextScene) ? nextScene : kitSpec.defaultScene
     const hash = nextPage === "preview"
       ? (nextKit === "b2b-workspace" ? `preview/${validScene}` : `preview/${nextKit}/${validScene}`)
-      : nextPage
+      : nextPage === "map"
+        ? (nextKit === "b2b-workspace" ? "map" : `map/${nextKit}`)
+        : nextPage
     if (window.location.hash !== "#" + hash) window.history.pushState(null, "", "#" + hash)
     setLocation({ page: nextPage, kit: nextKit, scene: validScene })
     setPreviewState("default")
     if (nextPage !== page) window.scrollTo(0, 0)
-  }
-
-  const switchKit = (nextKit: ScenarioKitId) => {
-    const nextSpec = getScenarioKit(nextKit)
-    if (page === "preview") {
-      go("preview", nextSpec.defaultScene, nextKit)
-    } else {
-      setLocation((prev) => ({ ...prev, kit: nextKit, scene: nextSpec.defaultScene }))
-    }
   }
 
   const openScene = (nextScene: string, targetKit: ScenarioKitId = kit) => go("preview", nextScene, targetKit)
@@ -308,18 +315,50 @@ export function StudioApp() {
     setBackdrop,
   }
 
+  const deckFrameProps: Omit<DeckFrameProps, "platform"> = {
+    scene: (deckScenes.some((s) => s.id === scene) ? scene : "cover") as DeckScene,
+    previewState,
+    navigate: (next) => openScene(next, "deck-studio"),
+    clearState: () => setPreviewState("default"),
+    notify,
+  }
+
   return <div className="studio-shell">
     <a href="#review-main" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById("review-main")?.focus() }}>跳到主要内容</a>
     <aside className="studio-sidebar">
       <button className="studio-brand" onClick={() => go("tokens")} aria-label="Forma Studio 首页"><Mark /><span><strong>Forma<span>.</span></strong><small>DESIGN STUDIO</small></span></button>
       <nav className="studio-nav" aria-label="设计评审导航">
         <div className="studio-nav-group"><span>设计系统</span>{studioNav.slice(0, 3).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
-        <div className="studio-nav-group"><span>评审工作台</span>{studioNav.slice(3).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
+        <div className="studio-nav-group">
+          <span>评审工作台</span>
+          {studioNav.slice(3).map(({ id, title, icon: Icon }) => (
+            <div key={id} className="studio-nav-entry">
+              <button onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>
+              {(id === "preview" || id === "map") && (
+                <div className="studio-subnav" role="group" aria-label={`${title}场景列表`}>
+                  {scenarioKits.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="studio-subnav-item"
+                      aria-current={page === id && kit === item.id ? "page" : undefined}
+                      title={item.name}
+                      onClick={() => go(id, item.defaultScene, item.id)}
+                    >
+                      <span className="studio-subnav-dot" aria-hidden="true" />
+                      <span>{item.shortLabel}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </nav>
       <div className="studio-sidebar-foot"><span><Layers3 size={16} /></span><div><strong>评审草案</strong><small>Forma UI · v0.1</small></div></div>
     </aside>
     <div className="studio-content">
-      <header className="studio-header"><div className="studio-crumb"><ActiveIcon size={16} /><span>Forma UI</span><i>/</i><strong>{activeNav.title}</strong></div>
+      <header className="studio-header"><div className="studio-crumb"><ActiveIcon size={16} /><span>Forma UI</span><i>/</i><strong>{activeNav.title}</strong>{(page === "preview" || page === "map") && <><i>/</i><strong>{activeKit.shortLabel}</strong></>}</div>
       <div className="studio-header-actions">
         <div className="palette-switch" role="group" aria-label="配色方案">
           {colorThemes.map((item) => <button key={item.id} type="button" aria-pressed={palette === item.id} onClick={() => setPalette(item.id)} title={item.pantoneLabel}>
@@ -336,12 +375,6 @@ export function StudioApp() {
         {page === "preview" && <>
           <div className="preview-toolbar">
             <div className="preview-selects">
-              <div className="kit-switch" role="group" aria-label="切换产品场景">
-                {scenarioKits.map((item) => <button key={item.id} type="button" aria-pressed={kit === item.id} onClick={() => switchKit(item.id)}>
-                  {item.shortLabel}
-                </button>)}
-              </div>
-              <span className="toolbar-rule" aria-hidden />
               <div className="toolbar-field"><span>页面</span>
                 <Select value={selectedScene.id} onValueChange={(value) => openScene(value, kit)}><SelectTrigger className="scene-selector" aria-label="选择页面"><PanelTop size={16} /><SelectValue /></SelectTrigger><SelectContent>{activeScenes.map((item) => <SelectItem key={item.id} value={item.id}>{item.title}</SelectItem>)}</SelectContent></Select>
               </div>
@@ -356,15 +389,18 @@ export function StudioApp() {
             {kit === "b2b-workspace" ? <>
               {view !== "ios" && <WorkspaceFrame platform="desktop" {...b2bFrameProps} />}
               {view !== "desktop" && <WorkspaceFrame platform="ios" {...b2bFrameProps} />}
-            </> : <>
+            </> : kit === "b2c-social" ? <>
               {view !== "ios" && <SocialFrame platform="desktop" {...b2cFrameProps} />}
               {view !== "desktop" && <SocialFrame platform="ios" {...b2cFrameProps} />}
+            </> : <>
+              {view !== "ios" && <DeckFrame platform="desktop" {...deckFrameProps} />}
+              {view !== "desktop" && <DeckFrame platform="ios" {...deckFrameProps} />}
             </>}
           </div>
           <div className="preview-footer"><div><strong>{selectedScene.title}</strong><span>{previewState === "default" ? selectedScene.description : previewStates.find((item) => item.id === previewState)?.text}</span></div><div className="tag-stack">{selectedScene.patterns.map((pattern) => <span className="neutral-tag" key={pattern}>{pattern}</span>)}</div></div>
         </>}
         {page !== "preview" && <Suspense fallback={<p role="status">正在加载评审页面…</p>}>
-          <DesignLab page={page} kit={kit} setKit={switchKit} openScene={openScene} dark={dark} palette={palette} setPalette={setPalette} notify={notify} reduced={reduceMotion} setReduced={setReduceMotion} />
+          <DesignLab page={page} kit={kit} openScene={openScene} dark={dark} palette={palette} setPalette={setPalette} notify={notify} reduced={reduceMotion} setReduced={setReduceMotion} />
         </Suspense>}
       </main>
     </div>

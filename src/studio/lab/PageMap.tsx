@@ -1,25 +1,26 @@
 import { ArrowUpRight, Map } from "lucide-react"
-import { getScenarioKit, scenarioKits, type ScenarioKitId } from "@/studio/scenarios/registry"
+import { Button } from "@/components/ui/button"
+import { getScenarioKit, type ScenarioKitId } from "@/studio/scenarios/registry"
 
 export function PageMap({
   kit,
-  setKit,
   openScene,
 }: {
   kit: ScenarioKitId
-  setKit: (kit: ScenarioKitId) => void
   openScene: (scene: string, kitId?: ScenarioKitId) => void
 }) {
   const activeKit = getScenarioKit(kit)
 
   return <div className="lab-stack">
     <div className="map-toolbar">
-      <div className="kit-switch" role="group" aria-label="切换场景套件">
-        {scenarioKits.map((item) => <button key={item.id} type="button" aria-pressed={kit === item.id} onClick={() => setKit(item.id)}>
-          {item.shortLabel}
-        </button>)}
+      <div className="map-kit-meta">
+        <span className="map-kit-badge">{activeKit.category}</span>
+        <strong>{activeKit.name}</strong>
+        <p>{activeKit.description}</p>
       </div>
-      <p>{activeKit.description}</p>
+      <Button variant="outline" size="sm" onClick={() => openScene(activeKit.defaultScene, kit)}>
+        进入场景预览<ArrowUpRight size={15} />
+      </Button>
     </div>
 
     {activeKit.groups.map((group) => <section className="map-group" key={`${kit}-${group.title}`}><div className="lab-section-heading"><h2>{group.title}</h2><p>{group.description}</p></div>
@@ -34,6 +35,6 @@ export function PageMap({
       })}</div>
     </section>)}
 
-    <section className="inventory-callout"><Map size={22} /><div><h2>按产品场景选用</h2><p>同一套潘通配色、背景质感与胶囊毛玻璃组件，分别通过 <code>data-profile="b2b"</code> 与 <code>data-profile="b2c"</code> 适配协作工作台与图文轻社区。可随时按需扩展更多产品场景套件。</p></div></section>
+    <section className="inventory-callout"><Map size={22} /><div><h2>按产品场景选用</h2><p>同一套潘通配色、背景质感与胶囊毛玻璃组件，分别通过 <code>data-profile="b2b"</code> 与 <code>data-profile="b2c"</code> 适配协作工作台、图文轻社区与幻灯片 Deck 展示。可在左侧「页面地图」下方随时切换其他场景。</p></div></section>
   </div>
 }

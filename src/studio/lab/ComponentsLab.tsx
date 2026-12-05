@@ -33,6 +33,7 @@ import { initialProjects } from "@/studio/scenarios/b2b-workspace/fixtures"
 import { EditorialMedia } from "@/studio/scenarios/b2c-social/SocialArt"
 import { quickReplies, trendingTopics } from "@/studio/scenarios/b2c-social/fixtures"
 import { previewStates } from "@/studio/studio-nav"
+import { DeckBench } from "./DeckBench"
 import { FlowchartBench } from "./FlowchartBench"
 import { LabCard } from "./LabCard"
 
@@ -46,6 +47,7 @@ const componentGroups = [
   { id: "overlays", num: "07", label: "浮层", summary: "桌面居中对话框与 iOS 标准竖屏底部面板 Sheet" },
   { id: "social", num: "08", label: "社交模块", summary: "关注胶囊、透明等净间距互动栏、双模式输入条与图文卡" },
   { id: "flowchart", num: "09", label: "流程图", summary: "可拖拽分支画布、5 类节点状态、纵向流与线性步骤条" },
+  { id: "deck", num: "10", label: "幻灯片", summary: "画板、页码、标题、正文、列表、引用块、插入图片与轻量舞台" },
 ] as const
 
 type ComponentGroupId = (typeof componentGroups)[number]["id"]
@@ -139,6 +141,18 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
   }
 
   return <TooltipProvider delayDuration={120}><div className="components-catalog components-lab">
+    <nav className="components-dock glass-panel" aria-label="组件分类快速跳转">
+      {componentGroups.map(({ id: key, label }) => (
+        <button
+          key={key}
+          type="button"
+          aria-current={activeGroup === key ? "location" : undefined}
+          onClick={() => jumpToGroup(key)}
+        >
+          {label}
+        </button>
+      ))}
+    </nav>
     <section id="comp-actions" className="comp-section lab-stack">
       <SectionHeading group={componentGroups[0]} />
       <LabCard title="按钮 Button" note="采用与底部毛玻璃导航一致的胶囊弧度与高透磨砂质感；同一状态下比较主按钮、次按钮、描边、幽灵和危险变体。">
@@ -484,18 +498,10 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
       <SectionHeading group={componentGroups[8]} />
       <FlowchartBench notify={notify} />
     </section>
-    <nav className="components-dock glass-panel" aria-label="组件分类快速跳转">
-      {componentGroups.map(({ id: key, label }) => (
-        <button
-          key={key}
-          type="button"
-          aria-current={activeGroup === key ? "location" : undefined}
-          onClick={() => jumpToGroup(key)}
-        >
-          {label}
-        </button>
-      ))}
-    </nav>
+    <section id="comp-deck" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[9]} />
+      <DeckBench notify={notify} />
+    </section>
     <PreviewDialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="desktop"><div className="dialog-actions"><Button variant="outline" onClick={() => setDialogOpen(false)}>取消</Button><Button variant="destructive" onClick={() => { setDialogOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
   </div></TooltipProvider>
 }

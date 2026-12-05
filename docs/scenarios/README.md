@@ -10,8 +10,14 @@
 | --- | --- | --- | --- | --- | --- |
 | `b2b-workspace` | To B | `data-profile="b2b"` | Forma 协作工作台 | `src/studio/scenarios/b2b-workspace/` | [b2b-workspace.md](./b2b-workspace.md) |
 | `b2c-social` | To C | `data-profile="b2c"` | Luma 轻圈（图文轻社区） | `src/studio/scenarios/b2c-social/` | [b2c-social.md](./b2c-social.md) |
+| `deck-studio` | 演示 | `data-profile="b2b"` | Deck 幻灯片提案（5 页） | `src/studio/scenarios/deck-studio/` | [deck-studio.md](./deck-studio.md) |
 
 > 后续新增更多场景（如轻电商、内容阅读、消费工具或 AI 对话应用）时，按 `docs/governance.md` 在 `src/studio/scenarios/` 新建套件目录并在此表登记。
+
+## 评审台导航与工具栏分层规范
+
+- **场景切换统一归属左侧导航栏**：所有已注册的场景套件（`To B · Forma`、`To C · Luma 轻圈`、`Deck · 幻灯片` 等）统一作为左侧导航栏「场景预览」与「页面地图」各自的二级子导航项呈现，点击直接进入对应场景的预览或页面地图，顶栏面包屑同步显示当前场景名称。
+- **主内容区顶部工具栏保持精简**：场景预览区顶部的 `.preview-toolbar` 仅承载当前场景内部的「页面」下拉选择、「状态」下拉选择与右侧「双端 / 桌面 / iOS」设备视图切换；页面地图顶部的 `.map-toolbar` 仅展示当前场景摘要与「进入场景预览」快捷入口，严禁在主内容区重复塞入横向多场景切换胶囊。
 
 ---
 
