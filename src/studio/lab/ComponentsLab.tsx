@@ -21,6 +21,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import { IconButton, Meter, ProjectBadge, ProjectIcon } from "@/design-system/patterns/brand"
+import { BarComparisonChart, DonutPieChart, DotMatrixChart, LineAreaChart } from "@/design-system/patterns/charts"
 import { GlassCombobox, type ComboboxOption } from "@/design-system/patterns/glass-combobox"
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
 import {
@@ -42,7 +43,7 @@ const componentGroups = [
   { id: "inputs", num: "02", label: "输入", summary: "文本校验、选择器、复选半选、单选、开关与滑块" },
   { id: "dropdowns", num: "03", label: "下拉选单", summary: "操作型菜单、分组选择器与可搜索多选 Combobox" },
   { id: "navigation", num: "04", label: "导航", summary: "面包屑、页签、等宽分页与折叠面板" },
-  { id: "display", num: "05", label: "展示", summary: "状态徽标、头像、进度条与项目数据列表" },
+  { id: "display", num: "05", label: "展示", summary: "状态徽标、头像、进度条、多维数据图表与项目数据列表" },
   { id: "feedback", num: "06", label: "反馈", summary: "告警提示、轻提示 Toast 与多态骨架空状态" },
   { id: "overlays", num: "07", label: "浮层", summary: "桌面居中对话框与 iOS 标准竖屏底部面板 Sheet" },
   { id: "social", num: "08", label: "社交模块", summary: "关注胶囊、透明等净间距互动栏、双模式输入条与图文卡" },
@@ -75,6 +76,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
   const [sheetOpen, setSheetOpen] = useState(false)
   const [sheetStage, attachSheetStage] = useState<HTMLDivElement | null>(null)
   const [status, setStatus] = useState<(typeof previewStates)[number]["id"]>("empty")
+  const [pieStyle, setPieStyle] = useState<"donut" | "pie">("donut")
   const [slider, setSlider] = useState(48)
   const [tab, setTab] = useState("overview")
   const [menuShowGrid, setMenuShowGrid] = useState(true)
@@ -299,6 +301,68 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
       <div className="lab-two"><LabCard title="标签、状态与头像"><div className="component-bench column-bench"><div className="compact"><ProjectBadge status="进行中" /><ProjectBadge status="已完成" /><ProjectBadge status="规划中" /><Badge variant="outline">默认标签</Badge></div><div className="compact">{["林", "周", "陈"].map((name) => <Avatar key={name} className="user-avatar"><AvatarFallback>{name}</AvatarFallback></Avatar>)}</div></div></LabCard>
       <LabCard title="进度条"><div className="component-bench column-bench"><Meter value={slider} label="项目进度" /><Slider aria-label="调整进度" value={[slider]} onValueChange={([value]) => setSlider(value)} /><p className="tabular-nums">{slider}% 已完成</p></div></LabCard></div>
       <LabCard title="项目数据与列表"><div className="app-list">{initialProjects.slice(0, 3).map((item) => <button key={item.id} className="list-item-button" onClick={() => notify(`已选择${item.title}`)}><ProjectIcon icon={item.icon} color={item.color} /><span><strong>{item.title}</strong><small>{item.date}</small></span><ProjectBadge status={item.status} /><ChevronRight size={15} /></button>)}</div></LabCard>
+      <LabCard
+        title="数据图表套件（LineAreaChart / DonutPieChart / DotMatrixChart / BarComparisonChart）"
+        note="源码位于 src/design-system/patterns/charts.tsx；统一读取语义色板变量，随 3 套潘通配色与深浅模式实时换肤，支持悬停/点选交互高亮。"
+      >
+        <div className="control-group" role="group" aria-label="饼图形态">
+          <button type="button" aria-pressed={pieStyle === "donut"} onClick={() => setPieStyle("donut")}>环状饼图 Donut</button>
+          <button type="button" aria-pressed={pieStyle === "pie"} onClick={() => setPieStyle("pie")}>实心饼图 Pie</button>
+        </div>
+        <div className="lab-two">
+          <div className="component-bench glass-bench deck-atom-stack">
+            <span className="lab-control-caption">面积折线图 · LineAreaChart</span>
+            <LineAreaChart
+              data={[
+                { label: "W1", value: 62 },
+                { label: "W2", value: 71 },
+                { label: "W3", value: 79 },
+                { label: "W4", value: 88 },
+                { label: "W5", value: 94 },
+              ]}
+              unit="%"
+            />
+          </div>
+          <div className="component-bench glass-bench deck-atom-stack">
+            <span className="lab-control-caption">饼图 · DonutPieChart（支持悬停/点击扇区）</span>
+            <DonutPieChart
+              variant={pieStyle}
+              centerValue="94%"
+              centerLabel="复用占比"
+              data={[
+                { label: "基础原语", value: 48, tone: "primary" },
+                { label: "毛玻璃套件", value: 30, tone: "secondary" },
+                { label: "图表与流", value: 22, tone: "warm" },
+              ]}
+            />
+          </div>
+          <div className="component-bench glass-bench deck-atom-stack">
+            <span className="lab-control-caption">点阵图 · DotMatrixChart（10 × 6 分布）</span>
+            <DotMatrixChart
+              columns={10}
+              rows={6}
+              data={[
+                { label: "已验收", value: 76, tone: "primary" },
+                { label: "评审中", value: 18, tone: "secondary" },
+                { label: "待微调", value: 6, tone: "warm" },
+              ]}
+            />
+          </div>
+          <div className="component-bench glass-bench deck-atom-stack">
+            <span className="lab-control-caption">柱状对比图 · BarComparisonChart</span>
+            <BarComparisonChart
+              unit="%"
+              max={100}
+              data={[
+                { label: "To B 工作台", value: 96, tone: "primary" },
+                { label: "To C 轻社区", value: 91, tone: "secondary" },
+                { label: "Deck 幻灯片", value: 94, tone: "warm" },
+                { label: "流程图画布", value: 88, tone: "soft" },
+              ]}
+            />
+          </div>
+        </div>
+      </LabCard>
     </section>
     <section id="comp-feedback" className="comp-section lab-stack">
       <SectionHeading group={componentGroups[5]} />

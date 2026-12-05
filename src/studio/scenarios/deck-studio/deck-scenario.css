@@ -218,3 +218,77 @@
   font-size: 9.5px;
   color: var(--subtle);
 }
+
+/* Multi-chart single-screen bento inside Deck metrics slide */
+.deck-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.deck-chart-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--glass-edge) 72%, var(--border));
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 var(--glass-gleam);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.deck-chart-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.deck-chart-panel-head strong {
+  font-size: 11.5px;
+  font-weight: 680;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deck-chart-panel-head span {
+  font-size: 10px;
+  font-weight: 620;
+  color: var(--success);
+  padding: 1.5px 6px;
+  border-radius: 9999px;
+  background: var(--accent);
+  white-space: nowrap;
+}
+
+.deck-chart-panel-body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-charts-grid {
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 0 auto;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-chart-panel {
+  min-height: 158px;
+}
+
+@container (max-width: 440px) {
+  .deck-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+    flex: 0 0 auto;
+  }
+}

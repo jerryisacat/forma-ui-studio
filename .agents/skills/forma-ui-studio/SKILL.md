@@ -33,10 +33,10 @@ description: >-
 
 - 确认哪些偏好已定稿：[docs/STATUS.md](../../../docs/STATUS.md)
 - 查看配色、背景与材质规范：[docs/themes-and-surfaces.md](../../../docs/themes-and-surfaces.md)
-- 查看基础组件与特色组合件（`GlassTabBar` / `GlassCombobox` / `PreviewDialog`）：[docs/components.md](../../../docs/components.md)
+- 查看基础组件与特色组合件（`GlassTabBar` / `GlassCombobox` / `flowchart` / `deck` / `charts` / `PreviewDialog`）：[docs/components.md](../../../docs/components.md)
 - 查看动效参数与手势降级：[docs/motion-and-gestures.md](../../../docs/motion-and-gestures.md)
 - 查看按场景摘取源码的配方：[docs/reuse-guide.md](../../../docs/reuse-guide.md)
-- 查看 To B / To C 多场景规范差异：[docs/scenarios/README.md](../../../docs/scenarios/README.md)
+- 查看 To B / To C / Deck 多场景规范差异：[docs/scenarios/README.md](../../../docs/scenarios/README.md) 与 [docs/scenarios/deck-studio.md](../../../docs/scenarios/deck-studio.md)
 - 查看本仓库分支、Worktree 与 PR 治理：[docs/governance.md](../../../docs/governance.md)
 
 ## 三、跨项目复用步骤
@@ -50,9 +50,28 @@ description: >-
    - 运行类型检查与生产构建（`npm run build`）。
    - 检查浅色/深色模式、目标潘通配色、桌面与移动端视口无水平裁切、浮层关闭无内容闪烁、`prefers-reduced-motion` 下动效平滑降级。
 
-## 四、在本仓库内开发时的必守纪律
+## 四、Deck 幻灯片组件库使用指南
+
+在业务项目或展示站中构建幻灯片（Deck / Slide）页面时，直接复用本仓库沉淀的原子化 Deck 套件，而不是手写零散页面样式：
+
+1. **最小复用文件清单**：
+   - 必选：`src/design-system/patterns/deck.tsx` + `deck.css`（依赖 `src/design-system/index.css` 中的潘通配色、背景与毛玻璃 Token，以及 `src/lib/utils.ts`）。
+   - 若幻灯片包含数据图表：一并复用 `src/design-system/patterns/charts.tsx` + `charts.css`（`LineAreaChart` 折线图、`DonutPieChart` 环状/实心饼图、`DotMatrixChart` 点阵图、`BarComparisonChart` 柱状对比图）。
+   - 切勿整包拷贝 `src/studio/scenarios/deck-studio/`（仅作为本地参考示例）。
+2. **用原子积木拼装每一页（而非僵硬模板）**：
+   - **画板与页眉页脚**：`SlideCanvas`（`surface="glass | solid | tinted | accent"`、`ratio="16:9 | 4:3 | auto | full"`）、`SlideHeader`、`SlideFooter`、`SlidePageNumber`（`fraction | pill | dots | minimal`，等宽数字 `tabular-nums`）。
+   - **排版内容块**：`SlideTitle`（`cover | section | page` 三档字阶）+ `SlideHighlight`、`SlideBody`（`lead | default | caption` 与单双栏）、`SlideList`（`bullet | number | check`）、`SlideQuote`（`bar | glass | centered`）、`SlideCallout`、`SlideDivider`。
+   - **媒体与数据块**：`SlideFigure`（支持 `<img>` 与自定义插画/图表、`frame="clean | glass | elevated"`、`fill` 弹性适配剩余高度，以及图注与来源角标）、`SlideStat`、`SlideGrid`。
+   - **轻量播放容器**：嵌页展示用 `DeckViewport`（含键盘 `←`/`→`/`G`/`F`、网格总览、缩略图条与全屏），全屏沉浸演示直接配合 `DeckControls placement="floating" slideTitle={...}`。
+3. **Deck 幻灯片必守体验铁律**：
+   - **全屏画布 + 底部悬浮毛玻璃胶囊**：整页演示场景使用 `SlideCanvas ratio="full"` 铺满视口，导航收束为底部居中的单条悬浮磨砂胶囊（显示当前页面标题、页码与总览网格入口），**禁止**像 To B 后台一样堆砌常驻左侧大纲栏、顶栏工具条或底部多槽 TabBar；画布底部须留出安全内边距避免正文或页脚被胶囊遮挡。
+   - **桌面端单屏零滚动**：桌面端单页幻灯片必须在一屏内完整呈现，**禁止**画板内上下滚动；图表、插画等大块视觉内容通过 `<SlideFigure fill />` 或弹性栅格自动吃满剩余高度，确保标题、指标、图表、图注与页脚完整可见；仅窄屏竖屏手机（`<= 440px`）自动降级为纵向阅读与 2+1 便当盒布局。
+   - **聚焦展示本身**：默认保持轻量化阅读与放映体验，不擅自加入演讲者备注、计时器等重型演示器负担。
+
+## 五、在本仓库内开发时的必守纪律
 
 - 严格遵守 [AGENTS.md](../../../AGENTS.md) 与 [docs/governance.md](../../../docs/governance.md)：
+  - **组件库优先原则**：本仓库核心是组件库，收到任何样式、排版或交互反馈时优先从组件层、Token 层与共享模式根治问题，禁止针对单一页面打临时补丁。
   - **公开仓库保密红线**：绝不写入或提交任何密钥、Token、私有地址或真实隐私数据。
   - **全仓规则改动须先确认**：修改 `AGENTS.md`、`docs/STATUS.md`、`docs/governance.md`、PR 模板或本 `SKILL.md` 前须先向用户说明并获确认。
   - **Worktree 工作流**：新开发对话从最新 `origin/main` 检出 `.worktrees/<branch-slug>`（同一对话共享同一个 worktree），每轮开发验证后执行 `commit & push` 到特性分支；由用户指令开启 PR，默认 **Squash and Merge** 合并。

@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react"
 import { Lightbulb, X } from "lucide-react"
 import {
+  DonutPieChart,
+  DotMatrixChart,
+  LineAreaChart,
+  type CategoryChartDatum,
+  type LineChartPoint,
+} from "@/design-system/patterns/charts"
+import {
   DeckControls,
   SlideBody,
   SlideCallout,
@@ -20,8 +27,28 @@ import {
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { BrowserChrome, DeviceCaption, StatusBar } from "@/studio/frames/DeviceChrome"
 import type { PreviewState } from "@/studio/studio-nav"
-import { DeckArtwork, deckSampleImageSrc } from "./DeckArt"
+import { deckSampleImageSrc } from "./DeckArt"
 import { deckScenes, type DeckScene } from "./manifest"
+
+const reuseTrendData: readonly LineChartPoint[] = [
+  { label: "W1", value: 62 },
+  { label: "W2", value: 71 },
+  { label: "W3", value: 79 },
+  { label: "W4", value: 88 },
+  { label: "W5", value: 94 },
+]
+
+const reuseSourceData: readonly CategoryChartDatum[] = [
+  { label: "基础原语", value: 48, tone: "primary" },
+  { label: "毛玻璃套件", value: 30, tone: "secondary" },
+  { label: "图表与流", value: 22, tone: "warm" },
+]
+
+const auditDotData: readonly CategoryChartDatum[] = [
+  { label: "已验收", value: 76, tone: "primary" },
+  { label: "评审中", value: 18, tone: "secondary" },
+  { label: "待微调", value: 6, tone: "warm" },
+]
 
 export interface DeckFrameProps {
   platform: "desktop" | "ios"
@@ -224,27 +251,58 @@ export function DeckFrame({
           header={
             <SlideHeader
               eyebrow="04 数据成效"
-              section={ios ? undefined : "组件复用与交付效率"}
-              meta="SlideStat"
+              section={ios ? undefined : "多维图表与阶段进展"}
+              meta="Line · Pie · DotMatrix"
             />
           }
           footer={
             <SlideFooter
               brand="Forma Studio"
-              note={ios ? undefined : "虚构占位数据 · 仅作排版演示"}
+              note={ios ? undefined : "虚构占位数据 · 悬停或点击图表高亮"}
               pageNumber={pageNum}
             />
           }
         >
-          <SlideTitle level="page">等宽数字指标卡配合趋势图，一屏看清阶段进展</SlideTitle>
+          <SlideTitle level="page">折线、饼图与点阵图并览，一屏读懂趋势与结构</SlideTitle>
           <SlideGrid columns={3} gap="sm">
-            <SlideStat value="94.2%" label="资产直接复用率" delta="+18%" caption="覆盖多业务线" />
-            <SlideStat value="2.4 天" label="新场景交付周期" delta="-46%" caption="对比从零搭建" />
-            <SlideStat value="100%" label="对比度达标率" delta="AA" caption="3 套潘通色卡" />
+            <SlideStat value="94.2%" label="资产直接复用率" delta="+18%" />
+            <SlideStat value="2.4 天" label="新场景交付周期" delta="-46%" />
+            <SlideStat value="100%" label="AA 对比度达标" delta="3 主题" />
           </SlideGrid>
-          <SlideFigure frame="clean" fill={!ios} aspect="auto" caption="图 4.1 · 近五个迭代周期组件复用占比走势">
-            <DeckArtwork variant="chart" />
-          </SlideFigure>
+          <div className="deck-charts-grid">
+            <div className="deck-chart-panel">
+              <div className="deck-chart-panel-head">
+                <strong>复用率趋势</strong>
+                <span>折线图</span>
+              </div>
+              <div className="deck-chart-panel-body">
+                <LineAreaChart data={reuseTrendData} unit="%" compact />
+              </div>
+            </div>
+            <div className="deck-chart-panel">
+              <div className="deck-chart-panel-head">
+                <strong>资产来源构成</strong>
+                <span>环状饼图</span>
+              </div>
+              <div className="deck-chart-panel-body">
+                <DonutPieChart
+                  data={reuseSourceData}
+                  centerValue="94%"
+                  centerLabel="直接复用"
+                  compact={!ios}
+                />
+              </div>
+            </div>
+            <div className="deck-chart-panel">
+              <div className="deck-chart-panel-head">
+                <strong>视觉走查分布</strong>
+                <span>点阵图</span>
+              </div>
+              <div className="deck-chart-panel-body">
+                <DotMatrixChart data={auditDotData} columns={10} rows={5} compact />
+              </div>
+            </div>
+          </div>
         </SlideCanvas>
       )
     }

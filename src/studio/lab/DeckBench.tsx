@@ -2,6 +2,13 @@ import { useState } from "react"
 import { BookOpen, Image as ImageIcon, Layers, Lightbulb, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
+  DonutPieChart,
+  DotMatrixChart,
+  LineAreaChart,
+  type CategoryChartDatum,
+  type LineChartPoint,
+} from "@/design-system/patterns/charts"
+import {
   DeckViewport,
   SlideBody,
   SlideCallout,
@@ -23,6 +30,26 @@ import {
 } from "@/design-system/patterns/deck"
 import { DeckArtwork, deckSampleImageSrc } from "@/studio/scenarios/deck-studio/DeckArt"
 import { LabCard } from "./LabCard"
+
+const benchTrendData: readonly LineChartPoint[] = [
+  { label: "W1", value: 62 },
+  { label: "W2", value: 71 },
+  { label: "W3", value: 79 },
+  { label: "W4", value: 88 },
+  { label: "W5", value: 94 },
+]
+
+const benchPieData: readonly CategoryChartDatum[] = [
+  { label: "基础原语", value: 48, tone: "primary" },
+  { label: "毛玻璃套件", value: 30, tone: "secondary" },
+  { label: "图表与流", value: 22, tone: "warm" },
+]
+
+const benchDotData: readonly CategoryChartDatum[] = [
+  { label: "已验收", value: 76, tone: "primary" },
+  { label: "评审中", value: 18, tone: "secondary" },
+  { label: "待微调", value: 6, tone: "warm" },
+]
 
 export function DeckBench({ notify }: { notify: (message: string) => void }) {
   const [slideIndex, setSlideIndex] = useState(0)
@@ -181,35 +208,61 @@ export function DeckBench({ notify }: { notify: (message: string) => void }) {
     {
       id: "metrics",
       eyebrow: "04 数据",
-      title: "关键指标与趋势图示",
-      summary: "3 列数据指标卡配合折线趋势插图与结论条。",
+      title: "多维指标与图表并览",
+      summary: "3 列数据指标卡配合面积折线图、环状饼图与点阵图，一屏呈现趋势与构成。",
       content: (
         <SlideCanvas
           surface={surface}
           header={
             <SlideHeader
               eyebrow="阶段成效"
-              section="设计系统复用效率观察"
-              meta="SlideStat · SlideFigure"
+              section="多维图表与阶段进展"
+              meta="Line · Pie · DotMatrix"
             />
           }
           footer={
             <SlideFooter
               brand="Forma Design Studio"
-              note="示例占位数据 · 仅用于视觉评审"
+              note="虚构占位数据 · 悬停或点击图表高亮"
               pageNumber={<SlidePageNumber current={4} total={total} variant={pageNumVariant} />}
             />
           }
         >
-          <SlideTitle level="page">组件复用率稳步提升，跨端走查耗时减半</SlideTitle>
+          <SlideTitle level="page">折线、饼图与点阵图并览，一屏读懂趋势与结构</SlideTitle>
           <SlideGrid columns={3} gap="sm">
-            <SlideStat value="94.2%" label="资产直接复用率" delta="+18%" caption="覆盖桌面 H5 与 iOS 端" />
-            <SlideStat value="2.4 天" label="新场景落地周期" delta="-46%" caption="复用现有 Token 与毛玻璃原语" />
-            <SlideStat value="100%" label="AA 对比度达标" delta="3 主题" caption="浅色与深色全量通过" />
+            <SlideStat value="94.2%" label="资产直接复用率" delta="+18%" />
+            <SlideStat value="2.4 天" label="新场景交付周期" delta="-46%" />
+            <SlideStat value="100%" label="AA 对比度达标" delta="3 主题" />
           </SlideGrid>
-          <SlideFigure frame="clean" fill caption="图 4.1 · 近五个迭代周期内各场景组件复用占比趋势">
-            <DeckArtwork variant="chart" />
-          </SlideFigure>
+          <div className="deck-charts-grid">
+            <div className="deck-chart-panel">
+              <div className="deck-chart-panel-head">
+                <strong>复用率趋势</strong>
+                <span>折线图</span>
+              </div>
+              <div className="deck-chart-panel-body">
+                <LineAreaChart data={benchTrendData} unit="%" compact />
+              </div>
+            </div>
+            <div className="deck-chart-panel">
+              <div className="deck-chart-panel-head">
+                <strong>资产来源构成</strong>
+                <span>环状饼图</span>
+              </div>
+              <div className="deck-chart-panel-body">
+                <DonutPieChart data={benchPieData} centerValue="94%" centerLabel="直接复用" compact />
+              </div>
+            </div>
+            <div className="deck-chart-panel">
+              <div className="deck-chart-panel-head">
+                <strong>视觉走查分布</strong>
+                <span>点阵图</span>
+              </div>
+              <div className="deck-chart-panel-body">
+                <DotMatrixChart data={benchDotData} columns={10} rows={5} compact />
+              </div>
+            </div>
+          </div>
         </SlideCanvas>
       ),
     },

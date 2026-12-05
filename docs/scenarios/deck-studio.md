@@ -3,7 +3,7 @@
 - **套件 ID**：`deck-studio`
 - **产品形态**：全屏沉浸式幻灯片演示 / 跨端提案阅读（共享 `data-profile="b2b"` 舒展留白基线）
 - **源码目录**：`src/studio/scenarios/deck-studio/`
-- **复用资产**：`src/design-system/patterns/deck.tsx` + `deck.css`
+- **复用资产**：`src/design-system/patterns/deck.tsx` + `deck.css`、`src/design-system/patterns/charts.tsx` + `charts.css`
 
 ---
 
@@ -31,5 +31,5 @@
 | `cover` | 封面与开场 | `SlideCanvas(accent, full)` + `SlideTitle(cover)` + `SlideHighlight` + `SlideStat` |
 | `editorial` | 图文分栏页 | `SlideGrid(split-left)` + `SlideBody` + `SlideList(number)` + `SlideFigure(glass)` |
 | `quote` | 引用与观点页 | `SlideQuote(glass)` + `SlideList(check)` + `SlideCallout` |
-| `metrics` | 数据指标页 | `SlideStat` × 3 + `SlideFigure(clean)` |
+| `metrics` | 数据指标页 | `SlideStat` × 3 + 三列多维图表（`LineAreaChart` 折线图、`DonutPieChart` 环状饼图、`DotMatrixChart` 点阵图）单屏并览 |
 | `overview` | 目录总览与收尾 | `SlideQuote(centered)` + 5 页快捷网格卡片 |
