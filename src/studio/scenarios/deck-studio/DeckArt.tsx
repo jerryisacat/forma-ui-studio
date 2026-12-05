@@ -90,7 +90,8 @@ export function DeckArtwork({
   if (variant === "chart") {
     return (
       <svg
-        viewBox="0 0 640 300"
+        viewBox="0 0 640 240"
+        preserveAspectRatio="xMidYMid meet"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={className}
@@ -98,36 +99,36 @@ export function DeckArtwork({
         aria-label="组件复用效率与一致性增长趋势图"
       >
         <defs>
-          <linearGradient id="deck-chart-area" x1="0" y1="54" x2="0" y2="256" gradientUnits="userSpaceOnUse">
+          <linearGradient id="deck-chart-area" x1="0" y1="36" x2="0" y2="208" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.28" />
             <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.02" />
           </linearGradient>
         </defs>
-        <rect width="640" height="300" fill="var(--card)" />
-        <line x1="48" y1="70" x2="592" y2="70" stroke="var(--border)" strokeDasharray="4 4" />
-        <line x1="48" y1="132" x2="592" y2="132" stroke="var(--border)" strokeDasharray="4 4" />
-        <line x1="48" y1="194" x2="592" y2="194" stroke="var(--border)" strokeDasharray="4 4" />
-        <line x1="48" y1="256" x2="592" y2="256" stroke="var(--border)" />
+        <rect width="640" height="240" fill="var(--card)" />
+        <line x1="48" y1="48" x2="592" y2="48" stroke="var(--border)" strokeDasharray="4 4" />
+        <line x1="48" y1="101" x2="592" y2="101" stroke="var(--border)" strokeDasharray="4 4" />
+        <line x1="48" y1="154" x2="592" y2="154" stroke="var(--border)" strokeDasharray="4 4" />
+        <line x1="48" y1="208" x2="592" y2="208" stroke="var(--border)" />
 
         <path
-          d="M 60 226 C 140 218, 178 184, 248 164 C 318 144, 376 116, 446 92 C 504 72, 546 66, 584 56 L 584 256 L 60 256 Z"
+          d="M 60 184 C 140 176, 178 148, 248 130 C 318 112, 376 88, 446 68 C 504 52, 546 46, 584 38 L 584 208 L 60 208 Z"
           fill="url(#deck-chart-area)"
         />
         <path
-          d="M 60 226 C 140 218, 178 184, 248 164 C 318 144, 376 116, 446 92 C 504 72, 546 66, 584 56"
+          d="M 60 184 C 140 176, 178 148, 248 130 C 318 112, 376 88, 446 68 C 504 52, 546 46, 584 38"
           stroke="var(--primary)"
           strokeWidth="3.5"
           strokeLinecap="round"
         />
         {[
-          [60, 226],
-          [184, 188],
-          [314, 144],
-          [446, 92],
-          [584, 56],
+          [60, 184],
+          [184, 152],
+          [314, 114],
+          [446, 68],
+          [584, 38],
         ].map(([cx, cy], idx) => (
           <g key={idx}>
-            <circle cx={cx} cy={cy} r="7" fill="var(--card)" stroke="var(--primary)" strokeWidth="3" />
+            <circle cx={cx} cy={cy} r="6.5" fill="var(--card)" stroke="var(--primary)" strokeWidth="3" />
           </g>
         ))}
       </svg>

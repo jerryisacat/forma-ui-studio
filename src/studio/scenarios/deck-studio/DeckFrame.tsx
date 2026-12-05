@@ -219,7 +219,7 @@ export function DeckFrame({
           surface="glass"
           ratio="full"
           padding={padding}
-          align="center"
+          align="top"
           className="deck-fullscreen-canvas"
           header={
             <SlideHeader
@@ -242,7 +242,7 @@ export function DeckFrame({
             <SlideStat value="2.4 天" label="新场景交付周期" delta="-46%" caption="对比从零搭建" />
             <SlideStat value="100%" label="对比度达标率" delta="AA" caption="3 套潘通色卡" />
           </SlideGrid>
-          <SlideFigure frame="clean" aspect="auto" caption="图 4.1 · 近五个迭代周期组件复用占比走势">
+          <SlideFigure frame="clean" fill={!ios} aspect="auto" caption="图 4.1 · 近五个迭代周期组件复用占比走势">
             <DeckArtwork variant="chart" />
           </SlideFigure>
         </SlideCanvas>

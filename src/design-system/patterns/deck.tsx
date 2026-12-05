@@ -442,6 +442,7 @@ export interface SlideFigureProps {
   aspect?: "16:9" | "4:3" | "1:1" | "auto"
   fit?: "cover" | "contain"
   frame?: "clean" | "glass" | "elevated"
+  fill?: boolean
   caption?: string
   credit?: string
   className?: string
@@ -454,19 +455,20 @@ export function SlideFigure({
   aspect = "16:9",
   fit = "cover",
   frame = "glass",
+  fill = false,
   caption,
   credit,
   className,
 }: SlideFigureProps) {
   return (
     <figure
-      className={cn("ds-slide-figure", `is-frame-${frame}`, className)}
+      className={cn("ds-slide-figure", `is-frame-${frame}`, fill && "is-fill", className)}
       data-slot="slide-figure"
     >
       <div
         className={cn(
           "ds-slide-figure-media",
-          `is-aspect-${aspect.replace(":", "-")}`,
+          !fill && `is-aspect-${aspect.replace(":", "-")}`,
           `is-fit-${fit}`,
         )}
       >

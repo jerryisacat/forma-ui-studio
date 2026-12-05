@@ -207,7 +207,7 @@ export function DeckBench({ notify }: { notify: (message: string) => void }) {
             <SlideStat value="2.4 天" label="新场景落地周期" delta="-46%" caption="复用现有 Token 与毛玻璃原语" />
             <SlideStat value="100%" label="AA 对比度达标" delta="3 主题" caption="浅色与深色全量通过" />
           </SlideGrid>
-          <SlideFigure frame="clean" aspect="auto" caption="图 4.1 · 近五个迭代周期内各场景组件复用占比趋势">
+          <SlideFigure frame="clean" fill caption="图 4.1 · 近五个迭代周期内各场景组件复用占比趋势">
             <DeckArtwork variant="chart" />
           </SlideFigure>
         </SlideCanvas>

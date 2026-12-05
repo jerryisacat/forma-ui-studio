@@ -124,7 +124,8 @@
 
 /* Reserve bottom space so content & footer sit cleanly above the floating frosted dock */
 .deck-viewport-shell.is-desktop-deck .deck-fullscreen-canvas {
-  padding: 26px 34px 72px;
+  padding: 22px 32px 64px;
+  gap: 12px;
 }
 
 .deck-viewport-shell.is-ios-deck .deck-fullscreen-canvas {
@@ -175,8 +176,12 @@
 
 .deck-scenario-overview-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
+}
+
+.deck-viewport-shell.is-ios-deck .deck-scenario-overview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .deck-scenario-overview-item {
