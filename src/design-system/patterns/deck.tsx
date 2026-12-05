@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils"
  * ============================================================================ */
 
 export type SlideSurface = "glass" | "solid" | "tinted" | "accent"
-export type SlideRatio = "16:9" | "4:3" | "auto"
+export type SlideRatio = "16:9" | "4:3" | "auto" | "full"
 export type SlidePageNumberVariant = "fraction" | "pill" | "dots" | "minimal"
 
 export interface SlideCanvasProps {
@@ -553,6 +553,7 @@ export interface DeckSlideItem {
 export interface DeckControlsProps {
   current: number
   total: number
+  slideTitle?: string
   onPrev: () => void
   onNext: () => void
   onSelect?: (index: number) => void
@@ -568,6 +569,7 @@ export interface DeckControlsProps {
 export function DeckControls({
   current,
   total,
+  slideTitle,
   onPrev,
   onNext,
   onSelect,
@@ -609,10 +611,14 @@ export function DeckControls({
           aria-label="打开幻灯片总览"
           title="总览 (G)"
         >
+          {slideTitle && <span className="ds-deck-ctrl-title">{slideTitle}</span>}
+          {slideTitle && <span className="ds-deck-ctrl-dot" aria-hidden="true">·</span>}
           <SlidePageNumber current={current} total={total} variant={pageNumberVariant} />
         </button>
       ) : (
         <div className="ds-deck-ctrl-counter-static">
+          {slideTitle && <span className="ds-deck-ctrl-title">{slideTitle}</span>}
+          {slideTitle && <span className="ds-deck-ctrl-dot" aria-hidden="true">·</span>}
           <SlidePageNumber
             current={current}
             total={total}
@@ -877,6 +883,7 @@ export function DeckViewport({
           <DeckControls
             current={currentIndex + 1}
             total={slides.length}
+            slideTitle={activeSlide?.title}
             onPrev={goPrev}
             onNext={goNext}
             onSelect={goTo}

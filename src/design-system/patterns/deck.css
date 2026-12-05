@@ -23,10 +23,12 @@
 }
 
 .ds-slide-canvas.is-ratio-16-9 {
+  min-height: 0;
   aspect-ratio: 16 / 9;
 }
 
 .ds-slide-canvas.is-ratio-4-3 {
+  min-height: 0;
   aspect-ratio: 4 / 3;
 }
 
@@ -34,13 +36,22 @@
   aspect-ratio: auto;
 }
 
+.ds-slide-canvas.is-ratio-full {
+  aspect-ratio: auto;
+  height: 100%;
+  min-height: 100%;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
 .ds-slide-canvas.is-pad-comfortable {
-  padding: clamp(18px, 4.2cqi, 38px) clamp(20px, 4.8cqi, 44px);
-  gap: clamp(12px, 2.2cqi, 22px);
+  padding: clamp(18px, 3.6cqi, 36px) clamp(20px, 4.4cqi, 44px);
+  gap: clamp(10px, 2cqi, 20px);
 }
 
 .ds-slide-canvas.is-pad-compact {
-  padding: clamp(14px, 3.2cqi, 24px) clamp(16px, 3.6cqi, 28px);
+  padding: clamp(14px, 3cqi, 24px) clamp(16px, 3.6cqi, 28px);
   gap: clamp(10px, 1.8cqi, 16px);
 }
 
@@ -113,11 +124,13 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 2cqi, 20px);
+  gap: clamp(10px, 1.8cqi, 18px);
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .ds-slide-canvas.is-align-center .ds-slide-slot-body {
-  justify-content: center;
+  justify-content: safe center;
 }
 
 /* 2. Slide Header & Footer */
@@ -308,18 +321,18 @@ button.ds-slide-page-dot {
 }
 
 .ds-slide-title.is-level-cover .ds-slide-title-heading {
-  font-size: clamp(24px, 4.8cqi, 42px);
-  line-height: 1.14;
-}
-
-.ds-slide-title.is-level-section .ds-slide-title-heading {
-  font-size: clamp(21px, 3.8cqi, 34px);
+  font-size: clamp(21px, 4.3cqi, 40px);
   line-height: 1.18;
 }
 
+.ds-slide-title.is-level-section .ds-slide-title-heading {
+  font-size: clamp(19px, 3.5cqi, 32px);
+  line-height: 1.2;
+}
+
 .ds-slide-title.is-level-page .ds-slide-title-heading {
-  font-size: clamp(17px, 2.6cqi, 24px);
-  line-height: 1.24;
+  font-size: clamp(16px, 2.4cqi, 23px);
+  line-height: 1.26;
 }
 
 .ds-slide-title-subtitle {
@@ -727,23 +740,25 @@ button.ds-slide-page-dot {
 .ds-slide-stat {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: clamp(12px, 2cqi, 18px);
-  border-radius: 15px;
+  gap: 4px;
+  padding: clamp(10px, 1.7cqi, 16px);
+  border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--glass-edge) 70%, var(--border));
   background: var(--glass-surface);
   box-shadow: inset 0 1px 0 var(--glass-gleam);
+  min-width: 0;
 }
 
 .ds-slide-stat-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .ds-slide-stat-label {
-  font-size: clamp(11px, 1.35cqi, 12.5px);
+  font-size: clamp(10.5px, 1.3cqi, 12px);
   font-weight: 600;
   color: var(--muted-foreground);
 }
@@ -753,9 +768,10 @@ button.ds-slide-page-dot {
   align-items: center;
   padding: 2px 7px;
   border-radius: 9999px;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 680;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   background: var(--accent);
   color: var(--success);
 }
@@ -766,7 +782,7 @@ button.ds-slide-page-dot {
 }
 
 .ds-slide-stat-value {
-  font-size: clamp(20px, 3.2cqi, 30px);
+  font-size: clamp(18px, 2.9cqi, 28px);
   font-weight: 780;
   letter-spacing: -0.025em;
   line-height: 1.15;
@@ -801,8 +817,13 @@ button.ds-slide-page-dot {
 .ds-slide-grid.is-cols-split-left { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
 .ds-slide-grid.is-cols-split-right { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
 
-@container (max-width: 540px) {
-  .ds-slide-grid.is-cols-3,
+@container (max-width: 440px) {
+  .ds-slide-grid.is-cols-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds-slide-grid.is-cols-3 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
   .ds-slide-grid.is-cols-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -919,6 +940,23 @@ button.ds-slide-page-dot {
   bottom: 14px;
   transform: translateX(-50%);
   z-index: 9;
+  max-width: calc(100% - 24px);
+}
+
+.ds-deck-ctrl-title {
+  font-size: 12px;
+  font-weight: 640;
+  color: var(--foreground);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-deck-ctrl-dot {
+  color: var(--subtle);
+  opacity: 0.65;
+  font-size: 12px;
 }
 
 .ds-deck-ctrl-btn {
@@ -964,6 +1002,8 @@ button.ds-slide-page-dot {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  min-width: 0;
   transition: background-color var(--motion-press) var(--ease);
 }
 
@@ -976,6 +1016,8 @@ button.ds-slide-page-dot {
   padding: 0 8px;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .ds-deck-ctrl-sep {

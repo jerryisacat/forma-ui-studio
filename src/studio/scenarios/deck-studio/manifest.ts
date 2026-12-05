@@ -1,4 +1,4 @@
-import { BarChart3, BookOpenText, Image as ImageIcon, LayoutGrid, Quote, Sparkles, type LucideIcon } from "lucide-react"
+import { BarChart3, Image as ImageIcon, LayoutGrid, Quote, Sparkles, type LucideIcon } from "lucide-react"
 
 export type DeckScene = "cover" | "editorial" | "quote" | "metrics" | "overview"
 
@@ -83,11 +83,4 @@ export const deckSceneGroups = [
     description: "结构化指标卡、趋势配图与多页网格总览，方便跨端演示与快速跳页。",
     ids: ["metrics", "overview"] as DeckScene[],
   },
-]
-
-export const deckIosNav: { id: DeckScene; label: string; icon: LucideIcon }[] = [
-  { id: "cover", label: "封面", icon: Sparkles },
-  { id: "editorial", label: "图文", icon: BookOpenText },
-  { id: "quote", label: "引用", icon: Quote },
-  { id: "metrics", label: "指标", icon: BarChart3 },
 ]

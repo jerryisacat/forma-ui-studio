@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react"
-import { ArrowLeft, ArrowRight, LayoutGrid, Lightbulb, Presentation } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { useEffect, useState } from "react"
+import { Lightbulb, X } from "lucide-react"
 import {
   DeckControls,
   SlideBody,
@@ -17,15 +16,12 @@ import {
   SlideQuote,
   SlideStat,
   SlideTitle,
-  type SlidePageNumberVariant,
-  type SlideSurface,
 } from "@/design-system/patterns/deck"
-import { GlassTabBar, useTabBarScroll } from "@/design-system/patterns/glass-tab-bar"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { BrowserChrome, DeviceCaption, StatusBar } from "@/studio/frames/DeviceChrome"
 import type { PreviewState } from "@/studio/studio-nav"
 import { DeckArtwork, deckSampleImageSrc } from "./DeckArt"
-import { deckIosNav, deckScenes, type DeckScene } from "./manifest"
+import { deckScenes, type DeckScene } from "./manifest"
 
 export interface DeckFrameProps {
   platform: "desktop" | "ios"
@@ -42,58 +38,52 @@ export function DeckFrame({
   previewState,
   navigate,
   clearState,
-  notify,
 }: DeckFrameProps) {
   const ios = platform === "ios"
-  const [surface, setSurface] = useState<SlideSurface>("glass")
-  const [pageNumVariant, setPageNumVariant] = useState<SlidePageNumberVariant>("fraction")
-  const scrollArea = useRef<HTMLDivElement>(null)
-  const { compact, onScroll, reset } = useTabBarScroll()
+  const [overviewOpen, setOverviewOpen] = useState(false)
 
   useEffect(() => {
-    scrollArea.current?.scrollTo(0, 0)
-    reset()
-  }, [scene, previewState, reset])
+    setOverviewOpen(false)
+  }, [scene, previewState])
 
   const activeIndex = Math.max(0, deckScenes.findIndex((item) => item.id === scene))
   const info = deckScenes[activeIndex] ?? deckScenes[0]
   const total = deckScenes.length
+  const progressPct = ((activeIndex + 1) / total) * 100
+  const isAccentSlide = scene === "cover"
+
   const goByIndex = (idx: number) => {
     const clamped = Math.min(Math.max(0, idx), total - 1)
+    setOverviewOpen(false)
     navigate(deckScenes[clamped].id)
   }
 
-  const ratio = ios ? "auto" : "16:9"
   const padding = ios ? "compact" : "comfortable"
 
   const renderSlide = () => {
     const pageNum = (
-      <SlidePageNumber
-        current={activeIndex + 1}
-        total={total}
-        variant={pageNumVariant}
-        onSelect={pageNumVariant === "dots" ? goByIndex : undefined}
-      />
+      <SlidePageNumber current={activeIndex + 1} total={total} variant="minimal" />
     )
 
     if (scene === "cover") {
       return (
         <SlideCanvas
           surface="accent"
-          ratio={ratio}
+          ratio="full"
           padding={padding}
           align="center"
+          className="deck-fullscreen-canvas"
           header={
             <SlideHeader
               eyebrow="FORMA DECK · 2026"
-              section="跨端设计体系汇报"
+              section={ios ? undefined : "跨端设计体系汇报"}
               meta="Q2 提案"
             />
           }
           footer={
             <SlideFooter
               brand="Forma Studio"
-              note="潘通配色 · 毛玻璃胶囊"
+              note={ios ? undefined : "潘通配色 · 毛玻璃胶囊"}
               pageNumber={pageNum}
             />
           }
@@ -101,7 +91,7 @@ export function DeckFrame({
           <SlideTitle
             level="cover"
             eyebrow="DESIGN SYSTEM"
-            subtitle="通过原子化页码、标题、正文、引用块与图片框，快速构建风格一致的跨端幻灯片。"
+            subtitle="通过原子化页码、标题、正文、引用块与图片框，构建风格一致的全屏跨端幻灯片。"
           >
             让每一页演示都保持<SlideHighlight>清晰与呼吸感</SlideHighlight>
           </SlideTitle>
@@ -118,20 +108,22 @@ export function DeckFrame({
     if (scene === "editorial") {
       return (
         <SlideCanvas
-          surface={surface}
-          ratio={ratio}
+          surface="glass"
+          ratio="full"
           padding={padding}
+          align="center"
+          className="deck-fullscreen-canvas"
           header={
             <SlideHeader
               eyebrow="02 图文分栏"
-              section="原子内容块与媒体装裱"
+              section={ios ? undefined : "原子内容块与媒体装裱"}
               meta="SlideFigure"
             />
           }
           footer={
             <SlideFooter
               brand="Forma Studio"
-              note="图文混排示例"
+              note={ios ? undefined : "图文混排示例"}
               pageNumber={pageNum}
             />
           }
@@ -153,7 +145,7 @@ export function DeckFrame({
                 marker="number"
                 density="compact"
                 items={[
-                  { title: "统一画幅比例", description: "桌面保持 16:9 舞台，移动端自动转为纵向舒展阅读" },
+                  { title: "全屏沉浸画布", description: "画面铺满视口，导航退居底部磨砂浮条" },
                   { title: "图片装裱可选", description: "纯净圆角、毛玻璃相框、悬浮投影一键切换" },
                   { title: "图注与角标对齐", description: "来源标签悬浮于右下角，图注紧贴画框下方" },
                 ]}
@@ -175,20 +167,22 @@ export function DeckFrame({
     if (scene === "quote") {
       return (
         <SlideCanvas
-          surface={surface}
-          ratio={ratio}
+          surface="glass"
+          ratio="full"
           padding={padding}
+          align="center"
+          className="deck-fullscreen-canvas"
           header={
             <SlideHeader
               eyebrow="03 引用主张"
-              section="观点提炼与结论强调"
+              section={ios ? undefined : "观点提炼与结论强调"}
               meta="SlideQuote"
             />
           }
           footer={
             <SlideFooter
               brand="Forma Studio"
-              note="设计原则与共识"
+              note={ios ? undefined : "设计原则与共识"}
               pageNumber={pageNum}
             />
           }
@@ -222,20 +216,22 @@ export function DeckFrame({
     if (scene === "metrics") {
       return (
         <SlideCanvas
-          surface={surface}
-          ratio={ratio}
+          surface="glass"
+          ratio="full"
           padding={padding}
+          align="center"
+          className="deck-fullscreen-canvas"
           header={
             <SlideHeader
               eyebrow="04 数据成效"
-              section="组件复用与交付效率"
+              section={ios ? undefined : "组件复用与交付效率"}
               meta="SlideStat"
             />
           }
           footer={
             <SlideFooter
               brand="Forma Studio"
-              note="虚构占位数据 · 仅作排版演示"
+              note={ios ? undefined : "虚构占位数据 · 仅作排版演示"}
               pageNumber={pageNum}
             />
           }
@@ -256,26 +252,28 @@ export function DeckFrame({
     return (
       <SlideCanvas
         surface="tinted"
-        ratio={ratio}
+        ratio="full"
         padding={padding}
+        align="center"
+        className="deck-fullscreen-canvas"
         header={
           <SlideHeader
             eyebrow="05 目录总览"
-            section="全部幻灯片速览与收尾"
+            section={ios ? undefined : "全部幻灯片速览与收尾"}
             meta={`共 ${total} 页`}
           />
         }
         footer={
           <SlideFooter
             brand="Forma Studio"
-            note="点击任意页面卡片跳转"
+            note={ios ? undefined : "点击任意页面卡片跳转"}
             pageNumber={pageNum}
           />
         }
       >
         <SlideQuote
           variant="centered"
-          quote="每一块积木都能独立复用，也能组合成一套完整的跨端 Deck。"
+          quote="每一块积木都能独立复用，也能组合成一套完整的全屏跨端 Deck。"
           author="Forma UI"
           source="Deck Component Suite"
         />
@@ -302,202 +300,90 @@ export function DeckFrame({
     <section
       className={`frame-unit ${ios ? "ios-unit" : "h5-unit"} deck-frame-unit`}
       data-profile="b2b"
-      aria-label={ios ? "iOS 幻灯片预览" : "桌面 H5 幻灯片预览"}
+      aria-label={ios ? "iOS 全屏幻灯片预览" : "桌面 H5 全屏幻灯片预览"}
     >
       <DeviceCaption ios={ios} />
       <div className={`device-frame ${ios ? "phone-frame" : "desktop-frame"}`}>
         {!ios && <BrowserChrome domain="deck.forma.local" path={info.path} />}
-        <div className={`app-viewport deck-viewport-shell ${ios ? "app-ios" : "app-desktop"}`}>
-          {ios && <StatusBar />}
+        <div
+          className={`app-viewport deck-viewport-shell ${ios ? "app-ios is-ios-deck" : "app-desktop is-desktop-deck"} ${isAccentSlide && previewState === "default" ? "is-accent-stage" : ""}`}
+        >
+          {ios && (
+            <div className="deck-ios-status-layer">
+              <StatusBar />
+            </div>
+          )}
 
-          {!ios ? (
-            <div className="deck-desktop-layout">
-              <aside className="deck-outline-rail" aria-label="幻灯片大纲">
-                <div className="deck-outline-brand">
-                  <span className="deck-outline-logo">
-                    <Presentation size={14} />
-                  </span>
-                  <div>
-                    <strong>Forma Deck</strong>
-                    <small>{total} 页提案</small>
-                  </div>
-                </div>
-                <nav className="deck-outline-list">
-                  {deckScenes.map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className="deck-outline-item"
-                      aria-current={scene === item.id ? "page" : undefined}
-                      onClick={() => navigate(item.id)}
-                    >
-                      <span className="deck-outline-num">{item.num}</span>
-                      <span>
-                        <strong>{item.title}</strong>
-                        <small>{item.eyebrow}</small>
-                      </span>
-                    </button>
-                  ))}
-                </nav>
-              </aside>
-
-              <div className="app-main deck-desktop-main" ref={scrollArea}>
-                <div className="deck-desktop-topbar">
-                  <div className="deck-desktop-title">
-                    <strong>Forma 2026 设计体系提案</strong>
-                    <span>{info.title}</span>
-                  </div>
-                  <div className="deck-desktop-tools">
-                    <div className="deck-mini-pills" role="group" aria-label="画板底面">
-                      {([
-                        ["glass", "毛玻璃"],
-                        ["solid", "纯净"],
-                        ["tinted", "渐变"],
-                      ] as const).map(([key, label]) => (
-                        <button
-                          key={key}
-                          type="button"
-                          aria-pressed={surface === key}
-                          onClick={() => setSurface(key)}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="deck-mini-pills" role="group" aria-label="页码样式">
-                      {([
-                        ["fraction", "01/05"],
-                        ["pill", "胶囊"],
-                        ["dots", "圆点"],
-                      ] as const).map(([key, label]) => (
-                        <button
-                          key={key}
-                          type="button"
-                          aria-pressed={pageNumVariant === key}
-                          onClick={() => setPageNumVariant(key)}
-                        >
-                          {label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div key={`${scene}-${previewState}`} className="deck-desktop-stage">
-                  {previewState === "default" ? (
-                    <>
-                      {renderSlide()}
-                      <div className="deck-desktop-foot">
-                        <span className="deck-desktop-foot-hint">
-                          {info.num} / 0{total} · {info.title}
-                        </span>
-                        <DeckControls
-                          current={activeIndex + 1}
-                          total={total}
-                          onPrev={() => goByIndex(activeIndex - 1)}
-                          onNext={() => goByIndex(activeIndex + 1)}
-                          onSelect={goByIndex}
-                          pageNumberVariant={pageNumVariant}
-                          overviewOpen={scene === "overview"}
-                          onToggleOverview={() =>
-                            navigate(scene === "overview" ? "cover" : "overview")
-                          }
-                          onToggleFullscreen={() =>
-                            notify("提示：在「组件库 → 10 幻灯片」舞台中可体验原生全屏演示")
-                          }
-                        />
-                      </div>
-                    </>
-                  ) : (
-                    <StateSample
-                      state={previewState}
-                      onAction={() => {
-                        clearState()
-                        navigate("cover")
-                      }}
-                    />
-                  )}
-                </div>
+          {previewState === "default" ? (
+            <div className="deck-immersive-stage">
+              <div className="ds-deck-progress deck-stage-progress" aria-hidden="true">
+                <span style={{ width: `${progressPct}%` }} />
               </div>
+
+              <div key={scene} className="deck-immersive-slide">
+                {renderSlide()}
+              </div>
+
+              <DeckControls
+                current={activeIndex + 1}
+                total={total}
+                slideTitle={ios ? info.shortTitle : info.title}
+                onPrev={() => goByIndex(activeIndex - 1)}
+                onNext={() => goByIndex(activeIndex + 1)}
+                onSelect={goByIndex}
+                placement="floating"
+                overviewOpen={overviewOpen}
+                onToggleOverview={() => setOverviewOpen((prev) => !prev)}
+                className="deck-floating-dock"
+              />
+
+              {overviewOpen && (
+                <div className="ds-deck-overview deck-stage-overview" role="dialog" aria-label="幻灯片总览">
+                  <div className="ds-deck-overview-head">
+                    <div>
+                      <strong>全部页面总览</strong>
+                      <span>共 {total} 页 · 点击直达</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="ds-deck-ctrl-btn"
+                      onClick={() => setOverviewOpen(false)}
+                      aria-label="关闭总览"
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+                  <div className="ds-deck-overview-grid">
+                    {deckScenes.map((item, idx) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        className="ds-deck-overview-card"
+                        aria-current={item.id === scene ? "page" : undefined}
+                        onClick={() => goByIndex(idx)}
+                      >
+                        <div className="ds-deck-overview-card-top">
+                          <span className="ds-deck-thumb-num">{item.num}</span>
+                          <span className="ds-deck-thumb-eyebrow">{item.eyebrow}</span>
+                        </div>
+                        <strong>{item.title}</strong>
+                        <p>{item.description}</p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ) : (
-            <>
-              <div className="app-main deck-mobile-main" ref={scrollArea} onScroll={onScroll}>
-                <div className="mobile-topbar deck-mobile-topbar">
-                  <div className="deck-mobile-brand">
-                    <span className="deck-outline-logo">
-                      <Presentation size={13} />
-                    </span>
-                    <div>
-                      <strong>Forma Deck</strong>
-                      <small>{info.title}</small>
-                    </div>
-                  </div>
-                  <div className="deck-mobile-top-actions">
-                    <SlidePageNumber current={activeIndex + 1} total={total} variant="pill" />
-                    <button
-                      type="button"
-                      className="deck-mobile-grid-btn"
-                      aria-label="总览全部页面"
-                      aria-pressed={scene === "overview"}
-                      onClick={() => navigate(scene === "overview" ? "cover" : "overview")}
-                    >
-                      <LayoutGrid size={14} />
-                    </button>
-                  </div>
-                </div>
-
-                <div key={`${scene}-${previewState}`} className="deck-mobile-body">
-                  {previewState === "default" ? (
-                    <>
-                      {renderSlide()}
-                      <div className="deck-mobile-pager">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={activeIndex === 0}
-                          onClick={() => goByIndex(activeIndex - 1)}
-                        >
-                          <ArrowLeft size={13} />上一页
-                        </Button>
-                        <SlidePageNumber
-                          current={activeIndex + 1}
-                          total={total}
-                          variant="dots"
-                          onSelect={goByIndex}
-                        />
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          disabled={activeIndex === total - 1}
-                          onClick={() => goByIndex(activeIndex + 1)}
-                        >
-                          下一页<ArrowRight size={13} />
-                        </Button>
-                      </div>
-                    </>
-                  ) : (
-                    <StateSample
-                      state={previewState}
-                      onAction={() => {
-                        clearState()
-                        navigate("cover")
-                      }}
-                    />
-                  )}
-                </div>
-              </div>
-
-              <div className="ios-tabbar-wrap">
-                <GlassTabBar
-                  items={deckIosNav.map(({ id, label, icon }) => ({ id, title: label, icon }))}
-                  activeId={deckIosNav.some((t) => t.id === scene) ? scene : "cover"}
-                  onSelect={(next) => navigate(next)}
-                  compact={compact}
-                  label="幻灯片底栏导航"
-                />
-              </div>
-            </>
+            <div className="deck-state-wrap">
+              <StateSample
+                state={previewState}
+                onAction={() => {
+                  clearState()
+                  navigate("cover")
+                }}
+              />
+            </div>
           )}
         </div>
       </div>
