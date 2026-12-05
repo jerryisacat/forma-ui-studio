@@ -25,6 +25,7 @@ import { GlassCombobox, type ComboboxOption } from "@/design-system/patterns/gla
 import { PreviewDialog } from "@/design-system/patterns/preview-dialog"
 import {
   ChatBubble, FeedPostCard, FollowButton, GlassComposer, ReactionBar, SegmentedPills, StoryAvatar, TopicChip,
+  type GlassComposerHandle,
 } from "@/design-system/patterns/social-kit"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { StatusBar } from "@/studio/frames/DeviceChrome"
@@ -82,6 +83,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     { id: "m2", from: "me" as const, text: "好呀，我带 35mm 胶片机过去！", time: "20:16" },
   ])
   const chatLogRef = useRef<HTMLDivElement>(null)
+  const dmComposerRef = useRef<GlassComposerHandle>(null)
   const buttonMuted = buttonState === "disabled" || buttonState === "loading"
 
   useEffect(() => {
@@ -95,8 +97,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     notify(next === "none" ? "已取消关注" : next === "following" ? "已切换为「已关注」" : "已切换为「已互关」")
   }
 
-  const sendDemoChat = (text: string) => {
+  const sendDemoChat = (text: string, triggerFly = false) => {
     setDemoMessages((prev) => [...prev, { id: String(Date.now()), from: "me" as const, text, time: "刚刚" }])
+    if (triggerFly) dmComposerRef.current?.triggerSendMotion()
   }
 
   return <TooltipProvider delayDuration={120}><Tabs defaultValue="actions" className="lab-stack components-lab">
@@ -308,13 +311,14 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
         <LabCard title="高频互动反馈栏 ReactionBar" note="支持点赞红心与计数弹跳、评论入口、品牌色收藏与分享，具备完整 aria-pressed 语义。">
           <div className="component-bench glass-bench lab-control-stack">
             <div className="lab-control-group">
-              <span className="lab-control-caption">轻量化卡片底栏（无分割线）</span>
+              <span className="lab-control-caption">轻量化卡片底栏（无分割线 · 含 0 计数示例）</span>
               <ReactionBar
                 likes={184 + (liked ? 1 : 0)}
                 liked={liked}
                 comments={12}
                 bookmarks={62 + (bookmarked ? 1 : 0)}
                 bookmarked={bookmarked}
+                shares={0}
                 onLike={() => setLiked((v) => !v)}
                 onComment={() => notify("打开评论区")}
                 onBookmark={() => { setBookmarked((v) => !v); notify(bookmarked ? "已取消收藏" : "已加入收藏夹") }}
@@ -330,6 +334,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
                 comments={48}
                 bookmarks={316 + (bookmarked ? 1 : 0)}
                 bookmarked={bookmarked}
+                shares={27}
                 onLike={() => setLiked((v) => !v)}
                 onComment={() => notify("聚焦评论输入框")}
                 onBookmark={() => setBookmarked((v) => !v)}
@@ -354,15 +359,16 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
             </div>
           </div>
         </LabCard>
-        <LabCard title="气泡消息与悬浮毛玻璃输入条 ChatBubble & GlassComposer" note="左侧浅底磨砂气泡 vs 右侧主题色胶囊气泡，搭配快捷短语与底部悬浮输入条实时发送。">
+        <LabCard title="气泡消息与双模式输入条 ChatBubble & GlassComposer" note="私信采用单行有字弹入圆形纸飞机，评论采用点击展开多行+工具栏，两者共用 45° 纸飞机发送动效。">
           <div className="component-bench glass-bench social-chat-bench">
             <div className="social-chat-log" ref={chatLogRef}>
               {demoMessages.map((msg) => <ChatBubble key={msg.id} from={msg.from} text={msg.text} time={msg.time} />)}
             </div>
             <div className="chat-quick-row">
-              {quickReplies.map((reply) => <button key={reply} type="button" onClick={() => sendDemoChat(reply)}>{reply}</button>)}
+              {quickReplies.map((reply) => <button key={reply} type="button" onClick={() => sendDemoChat(reply, true)}>{reply}</button>)}
             </div>
-            <GlassComposer placeholder="试着发送一条气泡消息或评论…" onSend={sendDemoChat} />
+            <GlassComposer ref={dmComposerRef} variant="inline" placeholder="私信模式：输入后右侧弹入圆形发送钮…" onSend={(text) => sendDemoChat(text)} />
+            <GlassComposer variant="expandable" placeholder="评论模式：点击展开多行输入与表情工具栏…" onSend={(text) => notify(`评论已发送：${text}`)} />
           </div>
         </LabCard>
       </div>
@@ -387,6 +393,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
                 comments={3}
                 bookmarks={62 + (bookmarked ? 1 : 0)}
                 bookmarked={bookmarked}
+                shares={19}
                 onLike={() => setLiked((v) => !v)}
                 onComment={() => notify("查看动态评论")}
                 onBookmark={() => setBookmarked((v) => !v)}

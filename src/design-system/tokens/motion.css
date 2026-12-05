@@ -6,6 +6,7 @@
   --motion-dialog: 220ms;
   --motion-sheet: 280ms;
   --motion-toast: 220ms;
+  --motion-send: 360ms;
   --motion-progress: 420ms;
   --motion-tab: 320ms;
   --motion-tab-resize: 220ms;
@@ -20,6 +21,17 @@
 @keyframes enter-dialog { from { opacity: 0; transform: scale(.96) translateY(5px); } to { opacity: 1; transform: none; } }
 @keyframes enter-sheet { from { opacity: .5; transform: translateY(100%); } to { opacity: 1; transform: none; } }
 @keyframes enter-toast { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+@keyframes send-fly {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  18% { opacity: 1; transform: translate(-2px, 1.5px) scale(.9); }
+  54% { opacity: 0; transform: translate(15px, -15px) scale(.72); }
+  58% { opacity: 0; transform: translate(-9px, 9px) scale(.62); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateY(10px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes glass-twinkle {
   0%, 100% { opacity: 0; transform: scale(.55); }
@@ -32,6 +44,7 @@
   --motion-dialog: 1ms;
   --motion-sheet: 1ms;
   --motion-toast: 1ms;
+  --motion-send: 1ms;
   --motion-progress: 1ms;
   --motion-tab: 1ms;
   --motion-tab-resize: 0ms;

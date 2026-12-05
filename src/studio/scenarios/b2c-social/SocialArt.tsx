@@ -40,7 +40,6 @@ export function EditorialMedia({
     <span className="editorial-orb orb-a" aria-hidden="true" />
     <span className="editorial-orb orb-b" aria-hidden="true" />
     <span className="editorial-grid" aria-hidden="true" />
-    <span className="editorial-frame-line" aria-hidden="true" />
     <div className="editorial-overlay">
       <span className="editorial-badge">{meta.badge}</span>
       {!hideCaption && <div className="editorial-meta">
