@@ -1,0 +1,367 @@
+/* Reusable Flowchart & Stepper primitives (Forma UI frosted-glass & Pantone-adaptive) */
+
+.ds-flow-canvas {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--glass-surface-soft);
+  background-image: radial-gradient(color-mix(in srgb, var(--dot) 85%, transparent) 1px, transparent 1px);
+  background-size: 14px 14px;
+  overflow: hidden;
+}
+:root[data-backdrop=solid] .ds-flow-canvas { background-image: none; }
+
+.ds-flow-toolbar {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.ds-flow-zoom-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  margin-left: auto;
+}
+.ds-flow-zoom-group button {
+  width: 25px;
+  height: 25px;
+  border-radius: 9999px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--muted-foreground);
+  transition: background-color var(--motion-press) var(--ease), color var(--motion-press) var(--ease);
+}
+.ds-flow-zoom-group button:hover { background: var(--card); color: var(--foreground); }
+.ds-flow-zoom-group span {
+  min-width: 42px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--foreground);
+}
+.ds-flow-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  font-weight: 620;
+  transition: border-color var(--motion-press) var(--ease), color var(--motion-press) var(--ease), background-color var(--motion-press) var(--ease);
+}
+.ds-flow-reset-btn:hover { border-color: var(--success); color: var(--success); background: var(--accent); }
+
+.ds-flow-viewport {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 12px;
+}
+.ds-flow-stage {
+  position: relative;
+  margin: 0 auto;
+}
+.ds-flow-world {
+  position: relative;
+  transform-origin: top left;
+  transition: transform var(--motion-press) var(--ease);
+}
+
+.ds-flow-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.ds-flow-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--foreground) 26%, transparent);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  transition: stroke var(--motion-dialog) var(--ease), stroke-width var(--motion-dialog) var(--ease), opacity var(--motion-dialog) var(--ease);
+}
+.ds-flow-edge.tone-active { stroke: var(--primary); stroke-width: 2.3; }
+.ds-flow-edge.tone-success { stroke: var(--success); stroke-width: 2.2; }
+.ds-flow-edge.tone-warning { stroke: var(--warning); stroke-width: 2; }
+.ds-flow-edge.tone-muted { stroke: color-mix(in srgb, var(--foreground) 15%, transparent); }
+.ds-flow-edge.is-dashed { stroke-dasharray: 5 5; }
+.ds-flow-edge.is-animated {
+  stroke-dasharray: 6 5;
+  animation: flow-dash 1.1s linear infinite;
+}
+@keyframes flow-dash { to { stroke-dashoffset: -22; } }
+:root[data-motion=reduced] .ds-flow-edge.is-animated { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-flow-edge.is-animated { animation: none; }
+}
+
+.ds-flow-arrow { fill: color-mix(in srgb, var(--foreground) 34%, transparent); }
+.ds-flow-arrow.tone-active { fill: var(--primary); }
+.ds-flow-arrow.tone-success { fill: var(--success); }
+.ds-flow-arrow.tone-warning { fill: var(--warning); }
+.ds-flow-arrow.tone-muted { fill: color-mix(in srgb, var(--foreground) 20%, transparent); }
+
+.ds-flow-edge-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 10.5px;
+  font-weight: 660;
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  box-shadow: 0 2px 6px #00000010;
+  pointer-events: none;
+}
+.ds-flow-edge-label.tone-active,
+.ds-flow-edge-label.tone-success {
+  border-color: color-mix(in srgb, var(--success) 32%, transparent);
+  background: var(--accent);
+  color: var(--success);
+}
+.ds-flow-edge-label.tone-warning {
+  border-color: color-mix(in srgb, var(--warning) 36%, transparent);
+  background: color-mix(in srgb, var(--warning) 14%, var(--card));
+  color: var(--warning);
+}
+
+/* Flowchart Node Card */
+.ds-flow-node {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 7px;
+  padding: 10px 12px 11px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--glass-surface);
+  box-shadow: inset 0 1px 0 var(--glass-gleam), 0 4px 14px #0000000d;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transition: border-color var(--motion-press) var(--ease), box-shadow var(--motion-press) var(--ease), background-color var(--motion-press) var(--ease);
+}
+.ds-flow-node.is-draggable { cursor: grab; }
+.ds-flow-node.is-draggable:active { cursor: grabbing; }
+.ds-flow-node:hover { border-color: color-mix(in srgb, var(--success) 55%, var(--border)); }
+.ds-flow-node.is-selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 1px 0 var(--glass-gleam), 0 0 0 2.5px color-mix(in srgb, var(--ring) 32%, transparent), 0 8px 20px #00000014;
+}
+.ds-flow-node[data-kind=agent] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 62%, var(--glass-surface)), var(--glass-surface));
+}
+.ds-flow-node[data-status=running] {
+  border-color: var(--primary);
+  box-shadow: inset 0 1px 0 var(--glass-gleam), 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent), 0 6px 18px #00000012;
+}
+.ds-flow-node[data-status=error] {
+  border-color: color-mix(in srgb, var(--destructive) 65%, var(--border));
+}
+
+.ds-flow-port {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: var(--card);
+  border: 2px solid color-mix(in srgb, var(--success) 68%, var(--border));
+  box-shadow: 0 0 0 2px var(--glass-surface);
+}
+.ds-flow-port.port-left { left: -5px; top: 50%; transform: translateY(-50%); }
+.ds-flow-port.port-right { right: -5px; top: 50%; transform: translateY(-50%); }
+.ds-flow-port.port-top { top: -5px; left: 50%; transform: translateX(-50%); }
+.ds-flow-port.port-bottom { bottom: -5px; left: 50%; transform: translateX(-50%); }
+.ds-flow-node.is-selected .ds-flow-port,
+.ds-flow-node[data-status=running] .ds-flow-port { border-color: var(--primary); background: var(--accent); }
+
+.ds-flow-node-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ds-flow-kind-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: var(--success);
+}
+.ds-flow-kind-icon.kind-trigger { background: var(--primary); color: var(--primary-foreground); border-radius: 9999px; }
+.ds-flow-kind-icon.kind-condition { border-radius: 6px; transform: rotate(45deg) scale(.86); }
+.ds-flow-kind-icon.kind-condition svg { transform: rotate(-45deg); }
+.ds-flow-kind-icon.kind-end { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); }
+
+.ds-flow-kind-label {
+  font-size: 10.5px;
+  font-weight: 660;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-flow-status {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 9999px;
+  font-size: 9.5px;
+  font-weight: 660;
+  white-space: nowrap;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+.ds-flow-status.status-running { background: var(--accent); color: var(--primary); }
+.ds-flow-status.status-success { background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); }
+.ds-flow-status.status-warning { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+.ds-flow-status.status-error { background: color-mix(in srgb, var(--destructive) 14%, transparent); color: var(--destructive); }
+
+.ds-flow-node-body { display: grid; gap: 3px; min-width: 0; }
+.ds-flow-node-body strong {
+  font-size: 12.5px;
+  font-weight: 730;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-flow-node-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.ds-flow-node-meta span {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ds-flow-node-meta code {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+/* Linear FlowStepper */
+.ds-flow-stepper {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.ds-flow-step { position: relative; min-width: 0; }
+.ds-flow-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  right: -10px;
+  width: 10px;
+  height: 2px;
+  background: var(--border);
+  transition: background-color var(--motion-dialog) var(--ease);
+}
+.ds-flow-step.is-done:not(:last-child)::after { background: var(--success); }
+
+.ds-flow-step-btn {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--glass-surface);
+  text-align: left;
+  transition: border-color var(--motion-press) var(--ease), background-color var(--motion-press) var(--ease), box-shadow var(--motion-press) var(--ease);
+}
+.ds-flow-step-btn:hover { border-color: color-mix(in srgb, var(--success) 50%, var(--border)); }
+.ds-flow-step.is-active .ds-flow-step-btn {
+  border-color: var(--primary);
+  background: var(--accent);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.ds-flow-step-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 760;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+.ds-flow-step.is-done .ds-flow-step-dot {
+  border-color: transparent;
+  background: var(--success);
+  color: #ffffff;
+}
+.ds-flow-step.is-active .ds-flow-step-dot {
+  border-color: transparent;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+.ds-flow-step-copy { flex: 1; min-width: 0; display: grid; gap: 3px; }
+.ds-flow-step-copy strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 720;
+  color: var(--foreground);
+}
+.ds-flow-step-copy strong small {
+  font-size: 10px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.ds-flow-step-copy > span {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted-foreground);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-flow-node, .ds-flow-step-btn {
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+    backdrop-filter: blur(12px) saturate(145%);
+  }
+}

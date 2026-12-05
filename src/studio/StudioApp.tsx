@@ -26,14 +26,14 @@ const descriptions: Record<StudioPage, { title: string; text: string }> = {
   preview: { title: "跨端场景预览", text: "在同一个工作流里并排对照桌面 H5 与 iOS，切换不同产品形态检查布局、组件和交互反馈。" },
   map: { title: "页面地图", text: "按产品场景查看高频页面与对应的交互模式，一键直达双端预览。" },
   tokens: { title: "基础规范", text: "对照深浅主题，检查色彩、排版、间距和圆角。" },
-  components: { title: "组件库", text: "逐项检查组件的变体、边界状态和交互。" },
+  components: { title: "组件库", text: "一页平铺浏览全部 9 类组件变体与交互状态，可使用底部悬浮导航栏快速跳转。" },
   motion: { title: "交互动效", text: "播放典型过渡，逐一校准时长、缓动和减少动态效果下的行为。" },
 }
 
 function readLocation(): { page: StudioPage; kit: ScenarioKitId; scene: string } {
   const parts = window.location.hash.slice(1).split("/").filter(Boolean)
   const route = parts[0]
-  const page: StudioPage = studioNav.find((item) => item.id === route)?.id ?? "preview"
+  const page: StudioPage = studioNav.find((item) => item.id === route)?.id ?? "tokens"
   const savedKit: ScenarioKitId = localStorage.getItem("forma-kit") === "b2c-social" ? "b2c-social" : "b2b-workspace"
 
   if (page === "preview") {
@@ -311,10 +311,10 @@ export function StudioApp() {
   return <div className="studio-shell">
     <a href="#review-main" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById("review-main")?.focus() }}>跳到主要内容</a>
     <aside className="studio-sidebar">
-      <button className="studio-brand" onClick={() => go("preview", activeKit.defaultScene, kit)} aria-label="Forma Studio 首页"><Mark /><span><strong>Forma<span>.</span></strong><small>DESIGN STUDIO</small></span></button>
+      <button className="studio-brand" onClick={() => go("tokens")} aria-label="Forma Studio 首页"><Mark /><span><strong>Forma<span>.</span></strong><small>DESIGN STUDIO</small></span></button>
       <nav className="studio-nav" aria-label="设计评审导航">
-        <div className="studio-nav-group"><span>评审工作台</span>{studioNav.slice(0, 2).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
-        <div className="studio-nav-group"><span>设计系统</span>{studioNav.slice(2).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
+        <div className="studio-nav-group"><span>设计系统</span>{studioNav.slice(0, 3).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
+        <div className="studio-nav-group"><span>评审工作台</span>{studioNav.slice(3).map(({ id, title, icon: Icon }) => <button key={id} onClick={() => go(id)} aria-current={page === id ? "page" : undefined} title={title}><Icon size={18} /><span>{title}</span></button>)}</div>
       </nav>
       <div className="studio-sidebar-foot"><span><Layers3 size={16} /></span><div><strong>评审草案</strong><small>Forma UI · v0.1</small></div></div>
     </aside>

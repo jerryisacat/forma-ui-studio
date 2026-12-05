@@ -2,7 +2,7 @@
 
 - **基础组件路径**：`src/components/ui/`（19 个 shadcn/ui New York + Radix UI 组件）
 - **特色组合组件路径**：`src/design-system/patterns/`
-- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`
+- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`、`src/design-system/patterns/flowchart.css`
 
 ---
 
@@ -33,6 +33,7 @@
 | `GlassTabBar` & `useTabBarScroll` | `patterns/glass-tab-bar.tsx` + `.css` | iOS 高透毛玻璃底部导航；支持点按、按住横拖跟手吸附、内容上滚 94% 缩放、键盘聚焦 |
 | `GlassCombobox` | `patterns/glass-combobox.tsx` + `surfaces.css` | 可搜索下拉选单：胶囊毛玻璃触发器 + 磨砂下拉浮层，支持单选/多选胶囊回显、分组、色点、实时搜索过滤、禁用项与一键清空 |
 | `social-kit`（社交模块套件） | `patterns/social-kit.tsx` + `.css` | 面向 To C 内容社区的业务中立组件：`StoryAvatar`（四档尺寸/瞬间光环/在线点）、`FollowButton`（关注/已关注/已互关）、`SegmentedPills`（胶囊分段切换）、`TopicChip`（话题与位置胶囊）、`ReactionBar` & `ReactionAction`（透明无框 `space-between` 等净间距 + 图标光学边距补偿 + `tabular-nums` 等宽数字的点赞/评论/收藏/分享栏）、`ChatBubble`（气泡消息）、`GlassComposer`（双模式悬浮毛玻璃输入条：`inline` 私信有字弹入圆形纸飞机 / `expandable` 评论点击展开多行+表情底栏，统一外层 `:focus-within` 单焦环与 45° 发送动效）、`FeedPostCard`（图片通栏贴边 Full-bleed 图文动态卡） |
+| `flowchart`（流程图组件套件） | `patterns/flowchart.tsx` + `.css` | 业务中立流程图与步骤流套件：`FlowCanvas`（支持横向 `LR` / 纵向 `TB`、平滑三次贝塞尔连线与箭头、分支条件胶囊标签、流光运行虚线、自由拖拽重算连线、缩放重置与模拟运行）、`FlowNodeCard`（`trigger / agent / condition / action / end` 5 类节点 × 5 种状态，含连接锚点与 `tabular-nums` 指标）、`FlowStepper`（轻量响应式线性步骤条）；均遵循 `prefers-reduced-motion` 自动停止流光与旋转 |
 | `PreviewDialog` | `patterns/preview-dialog.tsx` | 跨端自适应弹层：`platform="desktop"` 为居中磨砂对话框，`platform="ios"` 为底部弹出 Sheet（带拖拽把手），支持 `container` 局部挂载；调用方应将 `open` 状态与内容状态分离以避免退出动画闪烁 |
 | `GlassSparkles` | `patterns/glass-sparkles.tsx` | 磨砂表面星光反射装饰；浅色模式自带柔和光晕（`--glass-star-glow`），减少动态效果时自动隐藏 |
 | `OrbitArtwork` | `patterns/orbit-artwork.tsx` | Hero / 引导页的 Canvas 轨道线稿，通过 `MutationObserver` 自动跟随 `data-palette` 实时重绘对应潘通色系 |
