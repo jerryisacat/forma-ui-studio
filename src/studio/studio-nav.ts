@@ -1,11 +1,11 @@
 import { Activity, ListTree, PanelTop, Shapes, SlidersHorizontal } from "lucide-react"
 
 export const studioNav = [
-  { id: "preview", title: "场景预览", icon: PanelTop },
-  { id: "map", title: "页面地图", icon: ListTree },
   { id: "tokens", title: "基础规范", icon: SlidersHorizontal },
   { id: "components", title: "组件库", icon: Shapes },
   { id: "motion", title: "交互动效", icon: Activity },
+  { id: "preview", title: "场景预览", icon: PanelTop },
+  { id: "map", title: "页面地图", icon: ListTree },
 ] as const
 
 export type StudioPage = (typeof studioNav)[number]["id"]

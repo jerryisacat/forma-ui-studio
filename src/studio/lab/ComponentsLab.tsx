@@ -37,10 +37,18 @@ import { FlowchartBench } from "./FlowchartBench"
 import { LabCard } from "./LabCard"
 
 const componentGroups = [
-  { id: "actions", label: "操作" }, { id: "inputs", label: "输入" }, { id: "dropdowns", label: "下拉选单" },
-  { id: "navigation", label: "导航" }, { id: "display", label: "展示" }, { id: "feedback", label: "反馈" },
-  { id: "overlays", label: "浮层" }, { id: "social", label: "社交模块" }, { id: "flowchart", label: "流程图" },
+  { id: "actions", num: "01", label: "操作", summary: "胶囊毛玻璃按钮、尺寸变体、下拉菜单与悬停提示" },
+  { id: "inputs", num: "02", label: "输入", summary: "文本校验、选择器、复选半选、单选、开关与滑块" },
+  { id: "dropdowns", num: "03", label: "下拉选单", summary: "操作型菜单、分组选择器与可搜索多选 Combobox" },
+  { id: "navigation", num: "04", label: "导航", summary: "面包屑、页签、等宽分页与折叠面板" },
+  { id: "display", num: "05", label: "展示", summary: "状态徽标、头像、进度条与项目数据列表" },
+  { id: "feedback", num: "06", label: "反馈", summary: "告警提示、轻提示 Toast 与多态骨架空状态" },
+  { id: "overlays", num: "07", label: "浮层", summary: "桌面居中对话框与 iOS 标准竖屏底部面板 Sheet" },
+  { id: "social", num: "08", label: "社交模块", summary: "关注胶囊、透明等净间距互动栏、双模式输入条与图文卡" },
+  { id: "flowchart", num: "09", label: "流程图", summary: "可拖拽分支画布、5 类节点状态、纵向流与线性步骤条" },
 ] as const
+
+type ComponentGroupId = (typeof componentGroups)[number]["id"]
 
 const ownerOptions: readonly ComboboxOption[] = [
   { value: "lin", label: "林乔", description: "设计负责人 · 品牌与视觉", group: "设计团队", dot: "#0F4C81" },
@@ -85,12 +93,39 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
   ])
   const chatLogRef = useRef<HTMLDivElement>(null)
   const dmComposerRef = useRef<GlassComposerHandle>(null)
+  const [activeGroup, setActiveGroup] = useState<ComponentGroupId>("actions")
   const buttonMuted = buttonState === "disabled" || buttonState === "loading"
 
   useEffect(() => {
     const el = chatLogRef.current
     if (el) el.scrollTop = el.scrollHeight
   }, [demoMessages.length])
+
+  useEffect(() => {
+    const updateActive = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 28) {
+        setActiveGroup(componentGroups[componentGroups.length - 1].id)
+        return
+      }
+      let current: ComponentGroupId = componentGroups[0].id
+      for (const group of componentGroups) {
+        const el = document.getElementById(`comp-${group.id}`)
+        if (el && el.getBoundingClientRect().top <= 160) current = group.id
+      }
+      setActiveGroup(current)
+    }
+    updateActive()
+    window.addEventListener("scroll", updateActive, { passive: true })
+    return () => window.removeEventListener("scroll", updateActive)
+  }, [])
+
+  function jumpToGroup(groupId: ComponentGroupId) {
+    setActiveGroup(groupId)
+    const target = document.getElementById(`comp-${groupId}`)
+    if (!target) return
+    const reduced = document.documentElement.dataset.motion === "reduced" || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" })
+  }
 
   const cycleFollow = () => {
     const next = followState === "none" ? "following" : followState === "following" ? "mutual" : "none"
@@ -103,9 +138,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     if (triggerFly) dmComposerRef.current?.triggerSendMotion()
   }
 
-  return <TooltipProvider delayDuration={120}><Tabs defaultValue="actions" className="lab-stack components-lab">
-    <TabsList className="lab-tabs" aria-label="组件类别">{componentGroups.map(({ id: key, label }) => <TabsTrigger key={key} value={key}>{label}</TabsTrigger>)}</TabsList>
-    <TabsContent value="actions" className="lab-stack">
+  return <TooltipProvider delayDuration={120}><div className="components-catalog components-lab">
+    <section id="comp-actions" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[0]} />
       <LabCard title="按钮 Button" note="采用与底部毛玻璃导航一致的胶囊弧度与高透磨砂质感；同一状态下比较主按钮、次按钮、描边、幽灵和危险变体。">
         <div className="control-group" aria-label="按钮状态">{[["default","默认"],["hover","悬停"],["active","按下"],["focus","聚焦"],["disabled","禁用"],["loading","加载中"]].map(([key,label]) => <button key={key} aria-pressed={buttonState === key} onClick={() => setButtonState(key)}>{label}</button>)}</div>
         <div className="component-bench glass-bench button-bench">{(["default", "secondary", "outline", "ghost", "destructive"] as const).map((variant, index) => <div className="bench-item" key={variant}><Button data-demo-state={buttonState} variant={variant} disabled={buttonMuted} onClick={() => notify("按钮已触发")}>{buttonState === "loading" ? <LoaderCircle className="spinner" size={16} /> : index === 0 ? <Plus size={16} /> : null}{buttonState === "loading" ? "处理中" : ["主要操作", "次要操作", "描边按钮", "幽灵按钮", "危险操作"][index]}</Button><code>{variant === "default" ? "primary" : variant}</code></div>)}</div>
@@ -117,8 +152,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label="了解更多"><Info size={19} /></Button></TooltipTrigger><TooltipContent>鼠标悬停或键盘聚焦后出现</TooltipContent></Tooltip>
         </div></LabCard>
       </div>
-    </TabsContent>
-    <TabsContent value="inputs" className="lab-stack">
+    </section>
+    <section id="comp-inputs" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[1]} />
       <div className="lab-two">
         <LabCard title="输入框与表单校验">
           <div className="control-group">{[["default", "默认"], ["focus", "聚焦"], ["error", "错误"], ["disabled", "禁用"], ["readOnly", "只读"]].map(([key, label]) => <button key={key} aria-pressed={fieldState === key} onClick={() => setFieldState(key)}>{label}</button>)}</div>
@@ -146,8 +182,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           </div>
         </div></LabCard>
       </div>
-    </TabsContent>
-    <TabsContent value="dropdowns" className="lab-stack">
+    </section>
+    <section id="comp-dropdowns" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[2]} />
       <div className="lab-two">
         <LabCard title="操作型下拉菜单 Dropdown Menu" note="胶囊毛玻璃触发器 + 磨砂浮层，包含分组、快捷键、复选项、单选排序与危险操作。">
           <div className="component-bench glass-bench compact">
@@ -233,21 +270,24 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           </div>
         </div>
       </LabCard>
-    </TabsContent>
-    <TabsContent value="navigation" className="lab-stack">
+    </section>
+    <section id="comp-navigation" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[3]} />
       <LabCard title="页签、面包屑与分页"><div className="component-bench column-bench"><nav className="lab-breadcrumb" aria-label="面包屑"><button onClick={() => setTab("overview")}>工作空间</button><ChevronRight size={14} /><button onClick={() => setTab("projects")}>项目</button><ChevronRight size={14} /><strong aria-current="page">当前页面</strong></nav>
         <Tabs value={tab} onValueChange={setTab}><TabsList><TabsTrigger value="overview">总览</TabsTrigger><TabsTrigger value="projects">项目</TabsTrigger><TabsTrigger value="activity">活动</TabsTrigger><TabsTrigger disabled value="disabled">禁用</TabsTrigger></TabsList>
           <TabsContent value="overview"><p>总览内容区</p></TabsContent><TabsContent value="projects"><p>项目内容区</p></TabsContent><TabsContent value="activity"><p>活动内容区</p></TabsContent></Tabs>
         <PaginationSample /></div>
       </LabCard>
       <LabCard title="折叠面板"><Accordion type="single" collapsible className="lab-accordion"><AccordionItem value="1"><AccordionTrigger>如何进入场景预览？</AccordionTrigger><AccordionContent>在左侧选择场景预览，再选择要检查的页面。</AccordionContent></AccordionItem><AccordionItem value="2"><AccordionTrigger>如何检查深色模式？</AccordionTrigger><AccordionContent>使用顶部的深浅主题切换按钮。</AccordionContent></AccordionItem></Accordion></LabCard>
-    </TabsContent>
-    <TabsContent value="display" className="lab-stack">
+    </section>
+    <section id="comp-display" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[4]} />
       <div className="lab-two"><LabCard title="标签、状态与头像"><div className="component-bench column-bench"><div className="compact"><ProjectBadge status="进行中" /><ProjectBadge status="已完成" /><ProjectBadge status="规划中" /><Badge variant="outline">默认标签</Badge></div><div className="compact">{["林", "周", "陈"].map((name) => <Avatar key={name} className="user-avatar"><AvatarFallback>{name}</AvatarFallback></Avatar>)}</div></div></LabCard>
       <LabCard title="进度条"><div className="component-bench column-bench"><Meter value={slider} label="项目进度" /><Slider aria-label="调整进度" value={[slider]} onValueChange={([value]) => setSlider(value)} /><p className="tabular-nums">{slider}% 已完成</p></div></LabCard></div>
       <LabCard title="项目数据与列表"><div className="app-list">{initialProjects.slice(0, 3).map((item) => <button key={item.id} className="list-item-button" onClick={() => notify(`已选择${item.title}`)}><ProjectIcon icon={item.icon} color={item.color} /><span><strong>{item.title}</strong><small>{item.date}</small></span><ProjectBadge status={item.status} /><ChevronRight size={15} /></button>)}</div></LabCard>
-    </TabsContent>
-    <TabsContent value="feedback" className="lab-stack">
+    </section>
+    <section id="comp-feedback" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[5]} />
       <div className="lab-two">
         <LabCard title="通知与提示"><div className="component-bench column-bench">
           <Alert><Info /><AlertTitle>版本更新</AlertTitle><AlertDescription>新的项目筛选方式已启用。</AlertDescription></Alert>
@@ -257,8 +297,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
         <LabCard title="页面状态"><div className="control-group">{previewStates.filter((item) => item.id !== "default").map(({ id: key, name }) => <button key={key} aria-pressed={status === key} onClick={() => setStatus(key)}>{name}</button>)}</div>
         <div className="component-bench state-bench">{status !== "default" ? <StateSample state={status} onAction={() => setStatus("default")} /> : <div className="empty-sample"><Check size={25} /><h2>已恢复正常</h2><p>选择另一种状态继续体验。</p></div>}</div></LabCard>
       </div>
-    </TabsContent>
-    <TabsContent value="overlays" className="lab-stack">
+    </section>
+    <section id="comp-overlays" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[6]} />
       <div className="lab-two">
         <LabCard title="对话框 Dialog" note="桌面端确认、取消、关闭与 Esc 退出。"><div className="component-bench glass-bench compact"><Button variant="outline" onClick={() => setDialogOpen(true)}><FileText size={17} />打开对话框</Button></div></LabCard>
         <LabCard title="底部面板 Sheet" note="在模拟移动端容器内触发，还原 iOS 端的短流程上下文操作。"><div className="component-bench overlay-preview-bench">
@@ -274,8 +315,9 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           </div>
         </div></LabCard>
       </div>
-    </TabsContent>
-    <TabsContent value="social" className="lab-stack" data-profile="b2c">
+    </section>
+    <section id="comp-social" className="comp-section lab-stack" data-profile="b2c">
+      <SectionHeading group={componentGroups[7]} />
       <div className="lab-two">
         <LabCard title="关注胶囊、分段切换与话题标签" note="源码位于 src/design-system/patterns/social-kit.tsx，适配 data-profile=b2c 空气感密度与 3 套潘通主题。">
           <div className="component-bench glass-bench lab-control-stack">
@@ -437,12 +479,33 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
           </div>
         </LabCard>
       </div>
-    </TabsContent>
-    <TabsContent value="flowchart" className="lab-stack">
+    </section>
+    <section id="comp-flowchart" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[8]} />
       <FlowchartBench notify={notify} />
-    </TabsContent>
+    </section>
+    <nav className="components-dock glass-panel" aria-label="组件分类快速跳转">
+      {componentGroups.map(({ id: key, label }) => (
+        <button
+          key={key}
+          type="button"
+          aria-current={activeGroup === key ? "location" : undefined}
+          onClick={() => jumpToGroup(key)}
+        >
+          {label}
+        </button>
+      ))}
+    </nav>
     <PreviewDialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="desktop"><div className="dialog-actions"><Button variant="outline" onClick={() => setDialogOpen(false)}>取消</Button><Button variant="destructive" onClick={() => { setDialogOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
-  </Tabs></TooltipProvider>
+  </div></TooltipProvider>
+}
+
+function SectionHeading({ group }: { group: (typeof componentGroups)[number] }) {
+  return <header className="comp-section-head">
+    <span className="comp-section-num tabular-nums">{group.num}</span>
+    <h2>{group.label}</h2>
+    <small>{group.summary}</small>
+  </header>
 }
 
 function PaginationSample() {
