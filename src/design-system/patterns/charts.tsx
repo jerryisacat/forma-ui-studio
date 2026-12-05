@@ -201,48 +201,50 @@ export function DonutPieChart({
 
   return (
     <div className={cn("ds-chart ds-pie-chart", compact && "is-compact", className)} data-slot="donut-pie-chart">
-      <div className="ds-pie-visual">
-        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={ariaLabel}>
-          <circle
-            cx={cx}
-            cy={cy}
-            r={radius}
-            fill="none"
-            stroke="var(--muted)"
-            strokeWidth={strokeWidth}
-          />
-          <g transform={`rotate(-90 ${cx} ${cy})`}>
-            {slices.map((slice, idx) => {
-              const isDimmed = activeIndex !== null && activeIndex !== idx
-              const isHot = activeIndex === idx
-              return (
-                <circle
-                  key={slice.label}
-                  cx={cx}
-                  cy={cy}
-                  r={radius}
-                  fill="none"
-                  strokeWidth={isHot ? strokeWidth + 3 : strokeWidth}
-                  strokeDasharray={`${Math.max(0, slice.length - (variant === "donut" ? 2.2 : 0))} ${circumference}`}
-                  strokeDashoffset={slice.dashOffset}
-                  className={cn("ds-pie-slice", `is-tone-${slice.tone}`, isDimmed && "is-dimmed")}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  onMouseLeave={() => setActiveIndex(null)}
-                  onClick={() => setActiveIndex((prev) => (prev === idx ? null : idx))}
-                />
-              )
-            })}
-          </g>
-        </svg>
-        {variant === "donut" && (
-          <div className="ds-pie-center" aria-live="polite">
-            <strong>{displayValue}</strong>
-            <span>{displayLabel}</span>
-          </div>
-        )}
+      <div className="ds-pie-stage">
+        <div className="ds-pie-visual">
+          <svg viewBox={`0 0 ${size} ${size}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={ariaLabel}>
+            <circle
+              cx={cx}
+              cy={cy}
+              r={radius}
+              fill="none"
+              stroke="var(--muted)"
+              strokeWidth={strokeWidth}
+            />
+            <g transform={`rotate(-90 ${cx} ${cy})`}>
+              {slices.map((slice, idx) => {
+                const isDimmed = activeIndex !== null && activeIndex !== idx
+                const isHot = activeIndex === idx
+                return (
+                  <circle
+                    key={slice.label}
+                    cx={cx}
+                    cy={cy}
+                    r={radius}
+                    fill="none"
+                    strokeWidth={isHot ? strokeWidth + 3 : strokeWidth}
+                    strokeDasharray={`${Math.max(0, slice.length - (variant === "donut" ? 2.2 : 0))} ${circumference}`}
+                    strokeDashoffset={slice.dashOffset}
+                    className={cn("ds-pie-slice", `is-tone-${slice.tone}`, isDimmed && "is-dimmed")}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onMouseLeave={() => setActiveIndex(null)}
+                    onClick={() => setActiveIndex((prev) => (prev === idx ? null : idx))}
+                  />
+                )
+              })}
+            </g>
+          </svg>
+          {variant === "donut" && (
+            <div className="ds-pie-center" aria-live="polite">
+              <strong>{displayValue}</strong>
+              <span>{displayLabel}</span>
+            </div>
+          )}
+        </div>
       </div>
 
-      <ul className="ds-chart-legend" aria-label="图例">
+      <ul className={cn("ds-chart-legend", compact && "is-inline")} aria-label="图例">
         {slices.map((slice, idx) => (
           <li key={slice.label}>
             <button
@@ -314,32 +316,48 @@ export function DotMatrixChart({
     }
   })
 
+  const step = 20
+  const dotR = 7.4
+  const pad = 4
+  const svgW = columns * step + pad * 2
+  const svgH = rows * step + pad * 2
+
   return (
     <div className={cn("ds-chart ds-dot-matrix", compact && "is-compact", className)} data-slot="dot-matrix-chart">
-      <div
-        className="ds-dot-grid"
-        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
-        role="img"
-        aria-label={ariaLabel}
-      >
-        {cells.map((cell, i) => {
-          const isDimmed = activeIndex !== null && activeIndex !== cell.groupIndex
-          const isHot = activeIndex === cell.groupIndex
-          return (
-            <span
-              key={i}
-              title={cell.label}
-              className={cn(
-                "ds-dot-cell",
-                `is-tone-${cell.tone}`,
-                isDimmed && "is-dimmed",
-                isHot && "is-hot",
-              )}
-              onMouseEnter={() => setActiveIndex(cell.groupIndex)}
-              onMouseLeave={() => setActiveIndex(null)}
-            />
-          )
-        })}
+      <div className="ds-dot-stage">
+        <svg
+          viewBox={`0 0 ${svgW} ${svgH}`}
+          preserveAspectRatio="xMidYMid meet"
+          role="img"
+          aria-label={ariaLabel}
+        >
+          {cells.map((cell, i) => {
+            const col = i % columns
+            const row = Math.floor(i / columns)
+            const cx = pad + col * step + step / 2
+            const cy = pad + row * step + step / 2
+            const isDimmed = activeIndex !== null && activeIndex !== cell.groupIndex
+            const isHot = activeIndex === cell.groupIndex
+            return (
+              <circle
+                key={i}
+                cx={cx}
+                cy={cy}
+                r={isHot ? dotR + 0.9 : dotR}
+                className={cn(
+                  "ds-dot-cell",
+                  `is-tone-${cell.tone}`,
+                  isDimmed && "is-dimmed",
+                  isHot && "is-hot",
+                )}
+                onMouseEnter={() => setActiveIndex(cell.groupIndex)}
+                onMouseLeave={() => setActiveIndex(null)}
+              >
+                <title>{cell.label}</title>
+              </circle>
+            )
+          })}
+        </svg>
       </div>
 
       <ul className="ds-chart-legend is-inline" aria-label="点阵图例">

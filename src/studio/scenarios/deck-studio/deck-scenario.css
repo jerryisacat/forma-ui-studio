@@ -272,9 +272,11 @@
 .deck-chart-panel-body {
   flex: 1 1 0;
   min-height: 0;
+  width: 100%;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
+  overflow: hidden;
 }
 
 .deck-viewport-shell.is-ios-deck .deck-charts-grid {
