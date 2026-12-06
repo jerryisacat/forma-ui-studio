@@ -1,0 +1,653 @@
+/* ============================================================================
+ * Forma UI · Swipe Cards Component Suite
+ * Vertical / Horizontal / Landscape / 2x1 / 2x2 swipeable card primitives.
+ * Synchronized with Pantone palettes, light/dark modes, and capsule frosted-glass
+ * controls (no diagonal white gradient).
+ * ============================================================================ */
+
+.ds-swipe-deck {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  outline: none;
+  container-type: inline-size;
+}
+
+.ds-swipe-deck:focus-visible .ds-swipe-stage {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* Vertical layout pairs stage + right vertical capsule pager */
+.ds-swipe-deck.is-vertical-layout {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+@container (max-width: 390px) {
+  .ds-swipe-deck.is-vertical-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Stage & touch-action rules (never hijack page scroll) */
+.ds-swipe-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ds-swipe-stage.is-axis-x {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.ds-swipe-stage.is-axis-y {
+  touch-action: pan-x;
+  cursor: grab;
+  height: 292px;
+}
+
+.ds-swipe-stage.is-axis-y.is-variant-stack {
+  height: 312px;
+  padding-bottom: 34px;
+}
+
+.ds-swipe-stage.is-dragging {
+  cursor: grabbing;
+}
+
+/* ============================================================================
+ * Card Primitive (.ds-swipe-card)
+ * ============================================================================ */
+
+.ds-swipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition:
+    border-color var(--motion-press) var(--ease),
+    box-shadow var(--motion-press) var(--ease),
+    background-color var(--motion-fade) var(--ease);
+}
+
+.ds-swipe-card.is-compact {
+  padding: 14px 15px;
+  border-radius: 15px;
+}
+
+.ds-swipe-card.is-landscape {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: stretch;
+  gap: 18px;
+  padding: 18px 54px;
+}
+
+@container (max-width: 560px) {
+  .ds-swipe-card.is-landscape {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 46px;
+    gap: 10px;
+  }
+  .ds-swipe-card.is-landscape .ds-swipe-card-media {
+    max-height: 112px;
+  }
+}
+
+.ds-swipe-card.is-interactive {
+  cursor: pointer;
+}
+
+.ds-swipe-card.is-interactive:hover {
+  border-color: color-mix(in srgb, var(--primary) 38%, var(--border));
+}
+
+.ds-swipe-card.is-interactive:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+/* Surfaces */
+.ds-swipe-card.is-surface-glass {
+  background: var(--glass-surface);
+  border-color: color-mix(in srgb, var(--glass-edge) 74%, var(--border));
+  box-shadow: inset 0 1px 0 var(--glass-gleam), var(--shadow);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-swipe-card.is-surface-glass {
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+}
+
+.ds-swipe-card.is-surface-solid {
+  background: var(--card);
+}
+
+.ds-swipe-card.is-surface-tinted {
+  background:
+    radial-gradient(ellipse 72% 66% at 88% 12%, color-mix(in srgb, var(--primary) 13%, transparent), transparent 68%),
+    radial-gradient(ellipse 58% 58% at 10% 92%, color-mix(in srgb, var(--accent) 68%, transparent), transparent 72%),
+    var(--card);
+  border-color: color-mix(in srgb, var(--primary) 20%, var(--border));
+}
+
+.ds-swipe-card.is-surface-accent {
+  background: var(--hero-bg);
+  border-color: color-mix(in srgb, var(--hero-btn-edge) 45%, transparent);
+  color: #ffffff;
+  --foreground: #ffffff;
+  --muted-foreground: var(--hero-copy);
+  --subtle: var(--hero-kicker);
+  --border: color-mix(in srgb, #ffffff 18%, transparent);
+  --muted: color-mix(in srgb, #ffffff 14%, transparent);
+  --accent: color-mix(in srgb, #ffffff 16%, transparent);
+  --success: var(--hero-kicker);
+}
+
+.ds-swipe-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.ds-swipe-card.is-compact .ds-swipe-card-body {
+  gap: 7px;
+}
+
+.ds-swipe-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ds-swipe-card-eyebrow {
+  font-size: 11px;
+  font-weight: 680;
+  letter-spacing: 0.04em;
+  color: var(--success);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ds-swipe-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--success);
+  font-size: 10.5px;
+  font-weight: 660;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.ds-swipe-card-copy {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ds-swipe-card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+.ds-swipe-card.is-compact .ds-swipe-card-title {
+  font-size: 14.5px;
+}
+
+.ds-swipe-card.is-landscape .ds-swipe-card-title {
+  font-size: clamp(16px, 2.4cqi, 21px);
+}
+
+.ds-swipe-card-desc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.54;
+  color: var(--muted-foreground);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ds-swipe-card.is-compact .ds-swipe-card-desc {
+  font-size: 12px;
+  line-height: 1.48;
+  -webkit-line-clamp: 2;
+}
+
+.ds-swipe-card-media {
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  background: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+.ds-swipe-card-media > svg,
+.ds-swipe-card-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-swipe-card-media-inline {
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+  max-height: 86px;
+}
+
+.ds-swipe-card-media-inline > svg,
+.ds-swipe-card-media-inline > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-swipe-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 68%, transparent);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ds-swipe-card-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ds-swipe-card-metric strong {
+  font-size: 18px;
+  font-weight: 780;
+  line-height: 1.1;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-swipe-card.is-compact .ds-swipe-card-metric strong {
+  font-size: 15.5px;
+}
+
+.ds-swipe-card-metric span,
+.ds-swipe-card-footer-note {
+  font-size: 11px;
+  color: var(--subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================================
+ * Tracks & Stack Layouts
+ * ============================================================================ */
+
+/* Vertical Reel */
+.ds-swipe-reel-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 12px;
+  transform: translate3d(0, calc(var(--swipe-index, 0) * -1 * (100% + 12px) + var(--swipe-drag, 0px)), 0);
+  transition: transform var(--motion-tab) var(--ease-enter);
+}
+
+.ds-swipe-stage.is-dragging .ds-swipe-reel-track,
+.ds-swipe-stage.is-dragging .ds-swipe-peek-track,
+.ds-swipe-stage.is-dragging .ds-swipe-page-track,
+.ds-swipe-stage.is-dragging .ds-swipe-stack-item {
+  transition: none !important;
+}
+
+.ds-swipe-reel-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Stacked Cards (Vertical & Horizontal) */
+.ds-swipe-stack-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-swipe-stage.is-axis-x.is-variant-stack {
+  height: 274px;
+  padding-right: 34px;
+}
+
+.ds-swipe-stack-item {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  transition:
+    transform var(--motion-tab) var(--ease-enter),
+    opacity var(--motion-fade) var(--ease);
+}
+
+/* Stacked cards use opaque card backing under glass fill so rear card text never bleeds through */
+.ds-swipe-stack-item .ds-swipe-card.is-surface-glass {
+  background: linear-gradient(var(--glass-surface), var(--glass-surface)), var(--card);
+}
+
+.ds-swipe-stack-item:not(.is-active) .ds-swipe-card-body {
+  opacity: 0;
+  transition: opacity var(--motion-fade) var(--ease);
+}
+
+.ds-swipe-stage.is-dragging .ds-swipe-stack-item:not(.is-active) .ds-swipe-card-body {
+  opacity: 0.92;
+}
+
+/* Horizontal Peek Carousel */
+.ds-swipe-peek-track {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding-block: 4px;
+  transform: translate3d(calc(var(--swipe-index, 0) * -1 * (82% + 12px) + var(--swipe-drag, 0px)), 0, 0);
+  transition: transform var(--motion-tab) var(--ease-enter);
+}
+
+.ds-swipe-peek-track[data-last="true"] {
+  transform: translate3d(calc(var(--swipe-index, 0) * -1 * (82% + 12px) + 18% + var(--swipe-drag, 0px)), 0, 0);
+}
+
+.ds-swipe-peek-slide {
+  flex: 0 0 82%;
+  min-height: 236px;
+  transition: opacity var(--motion-fade) var(--ease), transform var(--motion-tab) var(--ease-enter);
+}
+
+.ds-swipe-peek-slide:not(.is-active) {
+  opacity: 0.72;
+  transform: scale(0.97);
+}
+
+/* Full-width Page Track (Landscape / 2x1 / 2x2) */
+.ds-swipe-page-track {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  transform: translate3d(calc(var(--swipe-index, 0) * -1 * (100% + 14px) + var(--swipe-drag, 0px)), 0, 0);
+  transition: transform var(--motion-tab) var(--ease-enter);
+}
+
+.ds-swipe-full-slide {
+  flex: 0 0 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Landscape Stage Ratios */
+.ds-swipe-landscape-stage.is-aspect-16-9 {
+  aspect-ratio: 16 / 9;
+  max-height: 360px;
+  width: 100%;
+}
+
+.ds-swipe-landscape-stage.is-aspect-21-9 {
+  aspect-ratio: 21 / 9;
+  min-height: 224px;
+  max-height: 320px;
+  width: 100%;
+}
+
+/* Floating Side Arrows for Landscape Cards (capsule glass, no diagonal gradient) */
+.ds-swipe-float-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-btn-outline-edge);
+  background: var(--glass-btn-outline-bg);
+  color: var(--foreground);
+  box-shadow: var(--glass-btn-outline-shadow);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-press) var(--ease),
+    scale var(--motion-press) var(--ease),
+    opacity var(--motion-press) var(--ease);
+}
+
+.ds-swipe-float-arrow.is-prev { left: 10px; }
+.ds-swipe-float-arrow.is-next { right: 10px; }
+
+.ds-swipe-float-arrow:hover:not(:disabled) {
+  background: var(--glass-btn-outline-hover);
+}
+
+.ds-swipe-float-arrow:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.ds-swipe-float-arrow:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ds-swipe-float-arrow,
+  .ds-swipe-pager {
+    -webkit-backdrop-filter: blur(var(--glass-btn-blur)) saturate(var(--glass-btn-sat));
+    backdrop-filter: blur(var(--glass-btn-blur)) saturate(var(--glass-btn-sat));
+  }
+}
+
+/* 2x1 & 2x2 Paged Grids */
+.ds-swipe-grid-stage {
+  padding-block: 3px;
+}
+
+.ds-swipe-grid-page {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.ds-swipe-grid-page.is-layout-2x1 {
+  min-height: 186px;
+}
+
+.ds-swipe-grid-page.is-layout-2x2 {
+  grid-auto-rows: 1fr;
+  min-height: 296px;
+}
+
+.ds-swipe-grid-cell {
+  min-width: 0;
+  display: flex;
+}
+
+@container (max-width: 340px) {
+  .ds-swipe-grid-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================================
+ * Capsule Frosted-Glass Pager (.ds-swipe-pager)
+ * ============================================================================ */
+
+.ds-swipe-pager {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-btn-outline-edge);
+  background: var(--glass-btn-outline-bg);
+  box-shadow: var(--glass-btn-outline-shadow);
+}
+
+.ds-swipe-pager.is-vertical {
+  flex-direction: column;
+  padding: 7px 5px;
+  gap: 7px;
+}
+
+@container (max-width: 390px) {
+  .ds-swipe-pager.is-vertical {
+    flex-direction: row;
+    padding: 4px 7px;
+  }
+  .ds-swipe-dots.is-vertical {
+    flex-direction: row;
+  }
+}
+
+.ds-swipe-ctrl-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--foreground);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--motion-press) var(--ease),
+    color var(--motion-press) var(--ease),
+    scale var(--motion-press) var(--ease);
+}
+
+.ds-swipe-ctrl-btn:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--success);
+}
+
+.ds-swipe-ctrl-btn:active:not(:disabled) {
+  scale: 0.94;
+}
+
+.ds-swipe-ctrl-btn:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+}
+
+.ds-swipe-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-inline: 2px;
+}
+
+.ds-swipe-dots.is-vertical {
+  flex-direction: column;
+  padding-inline: 0;
+  padding-block: 2px;
+}
+
+.ds-swipe-dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--muted-foreground) 34%, transparent);
+  cursor: pointer;
+  transition:
+    width var(--motion-tab) var(--ease-enter),
+    height var(--motion-tab) var(--ease-enter),
+    background-color var(--motion-press) var(--ease);
+}
+
+.ds-swipe-dot[aria-selected="true"] {
+  width: 16px;
+  background: var(--primary);
+}
+
+.ds-swipe-dots.is-vertical .ds-swipe-dot[aria-selected="true"] {
+  width: 6px;
+  height: 16px;
+}
+
+.ds-swipe-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-inline: 4px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+
+.ds-swipe-counter strong {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.ds-swipe-counter i {
+  font-style: normal;
+  opacity: 0.45;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .ds-swipe-reel-track,
+  .ds-swipe-peek-track,
+  .ds-swipe-page-track,
+  .ds-swipe-stack-item,
+  .ds-swipe-peek-slide,
+  .ds-swipe-dot {
+    transition: none !important;
+  }
+}
+
+:root[data-motion="reduced"] .ds-swipe-reel-track,
+:root[data-motion="reduced"] .ds-swipe-peek-track,
+:root[data-motion="reduced"] .ds-swipe-page-track,
+:root[data-motion="reduced"] .ds-swipe-stack-item,
+:root[data-motion="reduced"] .ds-swipe-peek-slide,
+:root[data-motion="reduced"] .ds-swipe-dot {
+  transition: none !important;
+}

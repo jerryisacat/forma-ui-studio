@@ -37,6 +37,7 @@ import { previewStates } from "@/studio/studio-nav"
 import { DeckBench } from "./DeckBench"
 import { FlowchartBench } from "./FlowchartBench"
 import { LabCard } from "./LabCard"
+import { SwipeCardsBench } from "./SwipeCardsBench"
 
 const componentGroups = [
   { id: "actions", num: "01", label: "操作", summary: "胶囊毛玻璃按钮、尺寸变体、下拉菜单与悬停提示" },
@@ -49,6 +50,7 @@ const componentGroups = [
   { id: "social", num: "08", label: "社交模块", summary: "关注胶囊、透明等净间距互动栏、双模式输入条与图文卡" },
   { id: "flowchart", num: "09", label: "流程图", summary: "可拖拽分支画布、5 类节点状态、纵向流与线性步骤条" },
   { id: "deck", num: "10", label: "幻灯片", summary: "画板、页码、标题、正文、列表、引用块、插入图片与轻量舞台" },
+  { id: "swipe-cards", num: "11", label: "滑动卡片", summary: "上下滑、左右滑、横屏宽卡、2×1 双列与 2×2 四宫格滑动卡片" },
 ] as const
 
 type ComponentGroupId = (typeof componentGroups)[number]["id"]
@@ -565,6 +567,10 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     <section id="comp-deck" className="comp-section lab-stack">
       <SectionHeading group={componentGroups[9]} />
       <DeckBench notify={notify} />
+    </section>
+    <section id="comp-swipe-cards" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[10]} />
+      <SwipeCardsBench notify={notify} />
     </section>
     <PreviewDialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="desktop"><div className="dialog-actions"><Button variant="outline" onClick={() => setDialogOpen(false)}>取消</Button><Button variant="destructive" onClick={() => { setDialogOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
   </div></TooltipProvider>
