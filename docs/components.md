@@ -2,7 +2,7 @@
 
 - **基础组件路径**：`src/components/ui/`（19 个 shadcn/ui New York + Radix UI 组件）
 - **特色组合组件路径**：`src/design-system/patterns/`
-- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`、`src/design-system/patterns/flowchart.css`、`src/design-system/patterns/deck.css`、`src/design-system/patterns/charts.css`
+- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`、`src/design-system/patterns/flowchart.css`、`src/design-system/patterns/deck.css`、`src/design-system/patterns/charts.css`、`src/design-system/patterns/swipe-cards.css`
 
 ---
 
@@ -36,6 +36,7 @@
 | `flowchart`（流程图组件套件） | `patterns/flowchart.tsx` + `.css` | 业务中立流程图与步骤流套件：`FlowCanvas`（支持横向 `LR` / 纵向 `TB`、平滑三次贝塞尔连线与箭头、分支条件胶囊标签、流光运行虚线、自由拖拽重算连线、缩放重置与模拟运行）、`FlowNodeCard`（`trigger / agent / condition / action / end` 5 类节点 × 5 种状态，含连接锚点与 `tabular-nums` 指标）、`FlowStepper`（轻量响应式线性步骤条）；均遵循 `prefers-reduced-motion` 自动停止流光与旋转 |
 | `deck`（幻灯片原子组件套件） | `patterns/deck.tsx` + `.css` | 面向跨端幻灯片展示的可组合原子积木：`SlideCanvas`（`glass / solid / tinted / accent` 四种画板底面与 `16:9 / 4:3 / auto / full` 比例，其中 `full` 用于全屏沉浸展示）、`SlideHeader` / `SlideFooter`、`SlidePageNumber`（`fraction / pill / dots / minimal` 4 种等宽数字页码）、`SlideTitle`（`cover / section / page` 三档字阶 + `SlideHighlight`）、`SlideBody`（`lead / default / caption` 与单双栏）、`SlideList`（`bullet / number / check`）、`SlideQuote`（`bar / glass / centered` 三态引用块）、`SlideCallout`、`SlideDivider`、`SlideFigure`（支持 `<img>` 与自定义插画/图表、`clean / glass / elevated` 相框、`fill` 弹性撑满剩余高度防桌面单屏溢出，以及图注角标）、`SlideStat`、`SlideGrid`（窄屏 3 列自动降级 2+1 便当盒），以及轻量播放容器 `DeckViewport` / `DeckControls`（悬浮毛玻璃胶囊，支持显示当前页标题与页码）/ `DeckThumbStrip`（键盘 `←`/`→`/`G`/`F`、网格总览、全屏演示与 `prefers-reduced-motion` 降级） |
 | `charts`（多维数据图表套件） | `patterns/charts.tsx` + `.css` | 业务中立、随 3 套潘通色卡与深浅模式实时换肤的数据可视化组件：`LineAreaChart`（平滑面积折线图 + 悬停数值浮标）、`DonutPieChart`（环状/实心饼图 + 中心动态读数与可交互图例）、`DotMatrixChart`（比例点阵分布图 + 悬停类目高亮）、`BarComparisonChart`（胶囊进度柱状对比图）；全量启用 `tabular-nums` 与 `prefers-reduced-motion` 降级 |
+| `swipe-cards`（滑动卡片组件套件） | `patterns/swipe-cards.tsx` + `.css` | 业务中立、支持跟手拖拽吸附与方向键/胶囊翻页控制器的多形态滑动卡片组件：`SwipeCard`（`glass / tinted / accent / solid` 四态材质与 `tabular-nums` 指标）、`VerticalSwipeCards`（上下滑动，支持 `stack` 层叠与 `reel` 平推）、`HorizontalSwipeCards`（左右滑动，支持 `peek` 邻卡露出与 `stack` 叠卡抽滑）、`LandscapeSwipeCards`（横屏宽卡，`16:9 / 21:9` 画幅配边缘避让悬浮毛玻璃箭头）、`Grid2x1SwipeCards`（`2×1` 双列分页滑动）与 `Grid2x2SwipeCards`（`2×2` 四宫格分页滑动）；不劫持页面滚轮，遵循 `prefers-reduced-motion` 关闭位移动效即时切换 |
 | `PreviewDialog` | `patterns/preview-dialog.tsx` | 跨端自适应弹层：`platform="desktop"` 为居中磨砂对话框，`platform="ios"` 为底部弹出 Sheet（带拖拽把手），支持 `container` 局部挂载；调用方应将 `open` 状态与内容状态分离以避免退出动画闪烁 |
 | `GlassSparkles` | `patterns/glass-sparkles.tsx` | 磨砂表面星光反射装饰；浅色模式自带柔和光晕（`--glass-star-glow`），减少动态效果时自动隐藏 |
 | `OrbitArtwork` | `patterns/orbit-artwork.tsx` | Hero / 引导页的 Canvas 轨道线稿，通过 `MutationObserver` 自动跟随 `data-palette` 实时重绘对应潘通色系 |

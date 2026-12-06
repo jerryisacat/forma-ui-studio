@@ -28,7 +28,7 @@ const descriptions: Record<StudioPage, { title: string; text: string }> = {
   preview: { title: "跨端场景预览", text: "在同一个工作流里并排对照桌面 H5 与 iOS，切换不同产品形态检查布局、组件和交互反馈。" },
   map: { title: "页面地图", text: "按产品场景查看高频页面与对应的交互模式，一键直达双端预览。" },
   tokens: { title: "基础规范", text: "对照深浅主题，检查色彩、排版、间距和圆角。" },
-  components: { title: "组件库", text: "一页平铺浏览全部 10 类组件变体与交互状态，桌面端可通过顶部悬浮导航栏快速跳转。" },
+  components: { title: "组件库", text: "一页平铺浏览全部 11 类组件变体与交互状态，桌面端可通过顶部悬浮导航栏快速跳转。" },
   motion: { title: "交互动效", text: "播放典型过渡，逐一校准时长、缓动和减少动态效果下的行为。" },
 }
 
