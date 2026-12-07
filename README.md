@@ -83,7 +83,7 @@ npm run build
 - 3 套潘通配色、背景与材质：[docs/themes-and-surfaces.md](docs/themes-and-surfaces.md)
 - 组件规范与跨端差异：[docs/components.md](docs/components.md)
 - 动效参数与手势交互：[docs/motion-and-gestures.md](docs/motion-and-gestures.md)
-- 多场景规范索引（To B / To C / Deck）：[docs/scenarios/README.md](docs/scenarios/README.md)（含 [Deck 幻灯片场景规范](docs/scenarios/deck-studio.md)）
+- 多场景规范索引（To B / To C / Deck / Search）：[docs/scenarios/README.md](docs/scenarios/README.md)（含 [Deck 幻灯片场景规范](docs/scenarios/deck-studio.md)、[Search 全局检索场景规范](docs/scenarios/search-hub.md)）
 - 按需复用指南：[docs/reuse-guide.md](docs/reuse-guide.md)
 
 评审偏好（场景 `forma-kit`、配色 `forma-palette`、背景样式 `forma-backdrop`、深浅 `forma-theme`、减少动态 `forma-reduced`）仅保存在本地浏览器 `localStorage`。
