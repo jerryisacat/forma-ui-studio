@@ -10,8 +10,10 @@ import {
   SearchResultGroup,
   SearchResultItem,
   SearchScopeTabs,
+  SearchTagFilter,
   type SearchScopeItem,
   type SearchSuggestion,
+  type SearchTagFilterItem,
 } from "@/design-system/patterns/search-kit"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { BrowserChrome, DeviceCaption, StatusBar } from "@/studio/frames/DeviceChrome"
@@ -72,6 +74,7 @@ export function SearchFrame({
   const [query, setQuery] = useState(() => (scene === "empty" ? "全息投影组件" : scene === "results" ? "毛玻璃" : ""))
   const [scope, setScope] = useState<"all" | SearchItemScope>("all")
   const [filter, setFilter] = useState<"all" | "recommended">("all")
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [recent, setRecent] = useState<string[]>(defaultRecentSearches)
   const [previewProgress, setPreviewProgress] = useState(72)
   const scrollArea = useRef<HTMLDivElement>(null)
@@ -93,13 +96,28 @@ export function SearchFrame({
   const matches = searchHubEntries.filter((item) => {
     const matchScope = scope === "all" || item.scope === scope
     const matchFilter = filter === "all" || Boolean(item.recommended)
+    const matchTags =
+      selectedTags.length === 0 ||
+      selectedTags.some((tagId) => item.tags.some((t) => t.toLowerCase() === tagId.toLowerCase()))
     const matchQuery =
       !trimmed ||
       item.title.toLowerCase().includes(trimmed) ||
       item.description.toLowerCase().includes(trimmed) ||
       item.tags.some((t) => t.toLowerCase().includes(trimmed))
-    return matchScope && matchFilter && matchQuery
+    return matchScope && matchFilter && matchTags && matchQuery
   })
+
+  const tagFilterItems: SearchTagFilterItem[] = [
+    { id: "毛玻璃", label: "毛玻璃", dot: "#0F4C81" },
+    { id: "图库", label: "视觉图库", dot: "#A47864" },
+    { id: "潘通", label: "潘通配色", dot: "#6667AB" },
+    { id: "loading-image", label: "加载进度", dot: "#2A6FB0" },
+    { id: "手势", label: "手势交互", dot: "#8B5E4B" },
+    { id: "规范", label: "设计规范", dot: "#4C5578" },
+  ].map((tag) => ({
+    ...tag,
+    count: searchHubEntries.filter((e) => e.tags.some((t) => t.toLowerCase() === tag.id.toLowerCase())).length,
+  }))
 
   const scopeItems: SearchScopeItem[] = [
     { id: "all", label: "全部", count: searchHubEntries.length },
@@ -322,10 +340,11 @@ export function SearchFrame({
                 value={filter}
                 onChange={(next) => setFilter(next as "all" | "recommended")}
                 onReset={
-                  filter !== "all" || scope !== "all" || query
+                  filter !== "all" || scope !== "all" || selectedTags.length > 0 || query
                     ? () => {
                         setFilter("all")
                         setScope("all")
+                        setSelectedTags([])
                         setQuery("")
                       }
                     : undefined
@@ -333,6 +352,14 @@ export function SearchFrame({
               />
             )}
           </div>
+
+          <SearchTagFilter
+            items={tagFilterItems}
+            selected={selectedTags}
+            onChange={setSelectedTags}
+            layout={ios ? "scroll" : "wrap"}
+            label="标签"
+          />
         </div>
 
         <div className={ios ? "search-hub-results-body" : "search-hub-results-split"}>
@@ -356,6 +383,7 @@ export function SearchFrame({
                   setQuery("")
                   setScope("all")
                   setFilter("all")
+                  setSelectedTags([])
                 }}
               />
             )}

@@ -8,8 +8,10 @@ import {
   SearchResultGroup,
   SearchResultItem,
   SearchScopeTabs,
+  SearchTagFilter,
   type SearchScopeItem,
   type SearchSuggestion,
+  type SearchTagFilterItem,
 } from "@/design-system/patterns/search-kit"
 import { LabCard } from "./LabCard"
 
@@ -74,6 +76,7 @@ export function SearchBench({ notify }: { notify: (message: string) => void }) {
   const [query, setQuery] = useState("毛玻璃")
   const [scope, setScope] = useState("all")
   const [filter, setFilter] = useState("all")
+  const [selectedTags, setSelectedTags] = useState<string[]>([])
   const [recent, setRecent] = useState<string[]>(initialRecent)
   const [sizeDemo, setSizeDemo] = useState("")
   const [loadingDemo, setLoadingDemo] = useState(false)
@@ -85,13 +88,27 @@ export function SearchBench({ notify }: { notify: (message: string) => void }) {
       filter === "all" ||
       (filter === "component" && doc.scope === "components") ||
       (filter === "doc" && doc.scope !== "components")
+    const matchTags =
+      selectedTags.length === 0 ||
+      selectedTags.some((tagId) =>
+        doc.tags.some((t) => t.toLowerCase() === tagId.toLowerCase()) ||
+        doc.title.toLowerCase().includes(tagId.toLowerCase()) ||
+        doc.description.toLowerCase().includes(tagId.toLowerCase()),
+      )
     const matchQuery =
       !trimmed ||
       doc.title.toLowerCase().includes(trimmed) ||
       doc.description.toLowerCase().includes(trimmed) ||
       doc.tags.some((t) => t.toLowerCase().includes(trimmed))
-    return matchScope && matchFilter && matchQuery
+    return matchScope && matchFilter && matchTags && matchQuery
   })
+
+  const tagFilterItems: SearchTagFilterItem[] = [
+    { id: "loading-image", label: "加载进度", dot: "#2A6FB0", count: 1 },
+    { id: "swipe-cards", label: "滑动卡片", dot: "#0F4C81", count: 1 },
+    { id: "blue", label: "潘通配色", dot: "#6667AB", count: 1 },
+    { id: "deck-studio", label: "幻灯片", dot: "#A47864", count: 1 },
+  ]
 
   const scopeItems: SearchScopeItem[] = [
     { id: "all", label: "全部", count: benchDocs.length },
@@ -131,8 +148,8 @@ export function SearchBench({ notify }: { notify: (message: string) => void }) {
   return (
     <div className="lab-stack">
       <LabCard
-        title="组合搜索工作台 SearchBar + ScopeTabs + FilterBar + Highlight Results"
-        note="源码位于 src/design-system/patterns/search-kit.tsx；支持联想下拉、键盘 ↑↓ 选中、范围计数、安全关键词高亮与空态建议。"
+        title="组合搜索工作台 SearchBar + ScopeTabs + TagFilter + Highlight Results"
+        note="源码位于 src/design-system/patterns/search-kit.tsx；支持联想下拉、键盘 ↑↓ 选中、范围计数、多选标签筛选、安全关键词高亮与空态建议。"
       >
         <div className="component-bench glass-bench lab-stack" style={{ overflow: "visible" }}>
           <SearchBar
@@ -153,9 +170,16 @@ export function SearchBench({ notify }: { notify: (message: string) => void }) {
               items={filterItems}
               value={filter}
               onChange={setFilter}
-              onReset={filter !== "all" || scope !== "all" ? () => { setFilter("all"); setScope("all") } : undefined}
+              onReset={filter !== "all" || scope !== "all" || selectedTags.length > 0 ? () => { setFilter("all"); setScope("all"); setSelectedTags([]) } : undefined}
             />
           </div>
+
+          <SearchTagFilter
+            items={tagFilterItems}
+            selected={selectedTags}
+            onChange={setSelectedTags}
+            label="标签筛选"
+          />
 
           {scopeMatches.length > 0 ? (
             <SearchResultGroup title="匹配结果" count={scopeMatches.length}>
@@ -190,6 +214,7 @@ export function SearchBench({ notify }: { notify: (message: string) => void }) {
                 setQuery("")
                 setScope("all")
                 setFilter("all")
+                setSelectedTags([])
               }}
             />
           )}

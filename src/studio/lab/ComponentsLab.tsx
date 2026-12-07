@@ -53,7 +53,7 @@ const componentGroups = [
   { id: "flowchart", num: "09", label: "流程图", summary: "可拖拽分支画布、5 类节点状态、纵向流与线性步骤条" },
   { id: "deck", num: "10", label: "幻灯片", summary: "画板、页码、标题、正文、列表、引用块、插入图片与轻量舞台" },
   { id: "swipe-cards", num: "11", label: "滑动卡片", summary: "上下滑、左右滑、横屏宽卡、2×1 双列与 2×2 四宫格滑动卡片" },
-  { id: "search", num: "12", label: "搜索", summary: "毛玻璃搜索框、即时联想、范围切换、历史热词、高亮结果与空态建议" },
+  { id: "search", num: "12", label: "搜索", summary: "毛玻璃搜索框、即时联想、范围切换、多选标签筛选、历史热词与空态建议" },
 ] as const
 
 type ComponentGroupId = (typeof componentGroups)[number]["id"]

@@ -9,11 +9,13 @@ import {
 } from "react"
 import {
   ArrowUpRight,
+  Check,
   Clock,
   Flame,
   LoaderCircle,
   Search,
   SlidersHorizontal,
+  Tag,
   Trash2,
   X,
 } from "lucide-react"
@@ -302,6 +304,100 @@ export function SearchFilterBar({
       {onReset && (
         <button type="button" className="ds-search-filter-reset" onClick={onReset}>
           {resetLabel}
+        </button>
+      )}
+    </div>
+  )
+}
+
+export interface SearchTagFilterItem {
+  id: string
+  label: string
+  count?: number
+  dot?: string
+}
+
+export interface SearchTagFilterProps {
+  items: readonly SearchTagFilterItem[]
+  selected: readonly string[]
+  onChange: (next: string[]) => void
+  multiple?: boolean
+  layout?: "wrap" | "scroll"
+  label?: string
+  onClear?: () => void
+  className?: string
+}
+
+export function SearchTagFilter({
+  items,
+  selected,
+  onChange,
+  multiple = true,
+  layout = "wrap",
+  label = "标签",
+  onClear,
+  className,
+}: SearchTagFilterProps) {
+  const toggleTag = (id: string) => {
+    const exists = selected.includes(id)
+    if (!multiple) {
+      onChange(exists ? [] : [id])
+      return
+    }
+    onChange(exists ? selected.filter((item) => item !== id) : [...selected, id])
+  }
+
+  return (
+    <div
+      className={cn("ds-search-tag-filter", `is-layout-${layout}`, className)}
+      data-slot="search-tag-filter"
+    >
+      <div className="ds-search-tag-lead">
+        <Tag size={12.5} aria-hidden="true" />
+        <span>{label}</span>
+      </div>
+
+      <div className={cn("ds-search-tag-track", `is-layout-${layout}`)} role="group" aria-label={`${label}筛选`}>
+        {items.map((item) => {
+          const active = selected.includes(item.id)
+          return (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={active}
+              className="ds-search-tag-pill"
+              onClick={() => toggleTag(item.id)}
+            >
+              {active ? (
+                <Check size={11.5} className="ds-search-tag-check" aria-hidden="true" />
+              ) : (
+                item.dot && (
+                  <span
+                    className="ds-search-tag-dot"
+                    style={{ background: item.dot }}
+                    aria-hidden="true"
+                  />
+                )
+              )}
+              <span>{item.label}</span>
+              {item.count !== undefined && (
+                <small className="ds-search-tag-count">{item.count}</small>
+              )}
+            </button>
+          )
+        })}
+      </div>
+
+      {selected.length > 0 && (
+        <button
+          type="button"
+          className="ds-search-tag-clear"
+          onClick={() => {
+            onChange([])
+            onClear?.()
+          }}
+        >
+          <span>已选 {selected.length} · 清空</span>
         </button>
       )}
     </div>

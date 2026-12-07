@@ -12,7 +12,7 @@
 | 页面 ID | 名称 | 核心组件组合 |
 | --- | --- | --- |
 | `home` | 搜索入口页 | 居中 `SearchBar(lg)`（含键盘可控联想下拉）+ 快速范围卡片 + `SearchHistoryTags`（最近单删/清空 + 热门榜） |
-| `results` | 综合结果页 | 顶部 `SearchBar` + `SearchScopeTabs` + `SearchFilterBar` + 分组 `SearchResultGroup` / `SearchResultItem`（`SearchHighlight` 关键词高亮）+ 右侧检索统计与 `LoadingImage(percent)` 图库预览卡 |
+| `results` | 综合结果页 | 顶部 `SearchBar` + `SearchScopeTabs` + `SearchTagFilter`（范围栏正下方多选标签筛选，桌面换行/iOS 横滑）+ `SearchFilterBar` + 分组 `SearchResultGroup` / `SearchResultItem`（`SearchHighlight` 关键词高亮）+ 右侧检索统计与 `LoadingImage(percent)` 图库预览卡 |
 | `empty` | 无结果与纠错页 | `SearchEmptyState`（温和空态 + 可点击推荐替代搜索词）+ 「猜你想找」推荐结果兜底 |
 
 ## 2. 交互与双端适配
