@@ -1,11 +1,11 @@
 import { Fragment, useRef, useState } from "react"
 import {
   Check, ChevronLeft, ChevronRight, Flame, Heart, Link2, MapPin,
-  Plus, Search, Send, Sparkles, TrendingUp,
+  Plus, Send, Sparkles, TrendingUp,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { IconButton } from "@/design-system/patterns/brand"
+import { SearchBar } from "@/design-system/patterns/search-kit"
 import { GlassComposer, ReactionBar, type GlassComposerHandle } from "@/design-system/patterns/social-kit"
 import { currentUserId, exploreCategories, moments, trendingTopics, type SocialPost } from "./fixtures"
 import { EditorialMedia, SocialAvatar } from "./SocialArt"
@@ -289,10 +289,7 @@ export function ExploreScene(props: SocialContentProps) {
   const creators = users.filter((user) => user.id !== currentUserId)
 
   return <div className="social-explore-stack">
-    <div className="explore-search-wrap">
-      <Search size={15} />
-      <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="搜索话题、动态或创作者…" aria-label="发现搜索" />
-    </div>
+    <SearchBar size="sm" value={query} onChange={setQuery} placeholder="搜索话题、动态或创作者…" ariaLabel="发现搜索" />
 
     <div className="explore-cats" role="tablist" aria-label="内容分类">
       {exploreCategories.map((item) => <button key={item} type="button" role="tab" aria-selected={category === item} onClick={() => setCategory(item)}>{item}</button>)}

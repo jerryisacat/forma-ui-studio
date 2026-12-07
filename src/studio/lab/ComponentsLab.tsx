@@ -37,6 +37,8 @@ import { previewStates } from "@/studio/studio-nav"
 import { DeckBench } from "./DeckBench"
 import { FlowchartBench } from "./FlowchartBench"
 import { LabCard } from "./LabCard"
+import { LoadingImageBench } from "./LoadingImageBench"
+import { SearchBench } from "./SearchBench"
 import { SwipeCardsBench } from "./SwipeCardsBench"
 
 const componentGroups = [
@@ -45,12 +47,13 @@ const componentGroups = [
   { id: "dropdowns", num: "03", label: "下拉选单", summary: "操作型菜单、分组选择器与可搜索多选 Combobox" },
   { id: "navigation", num: "04", label: "导航", summary: "面包屑、页签、等宽分页与折叠面板" },
   { id: "display", num: "05", label: "展示", summary: "状态徽标、头像、进度条、多维数据图表与项目数据列表" },
-  { id: "feedback", num: "06", label: "反馈", summary: "告警提示、轻提示 Toast 与多态骨架空状态" },
+  { id: "feedback", num: "06", label: "反馈", summary: "告警提示、轻提示 Toast、图片加载进度与多态骨架空状态" },
   { id: "overlays", num: "07", label: "浮层", summary: "桌面居中对话框与 iOS 标准竖屏底部面板 Sheet" },
   { id: "social", num: "08", label: "社交模块", summary: "关注胶囊、透明等净间距互动栏、双模式输入条与图文卡" },
   { id: "flowchart", num: "09", label: "流程图", summary: "可拖拽分支画布、5 类节点状态、纵向流与线性步骤条" },
   { id: "deck", num: "10", label: "幻灯片", summary: "画板、页码、标题、正文、列表、引用块、插入图片与轻量舞台" },
   { id: "swipe-cards", num: "11", label: "滑动卡片", summary: "上下滑、左右滑、横屏宽卡、2×1 双列与 2×2 四宫格滑动卡片" },
+  { id: "search", num: "12", label: "搜索", summary: "毛玻璃搜索框、即时联想、范围切换、历史热词、高亮结果与空态建议" },
 ] as const
 
 type ComponentGroupId = (typeof componentGroups)[number]["id"]
@@ -377,6 +380,7 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
         <LabCard title="页面状态"><div className="control-group">{previewStates.filter((item) => item.id !== "default").map(({ id: key, name }) => <button key={key} aria-pressed={status === key} onClick={() => setStatus(key)}>{name}</button>)}</div>
         <div className="component-bench state-bench">{status !== "default" ? <StateSample state={status} onAction={() => setStatus("default")} /> : <div className="empty-sample"><Check size={25} /><h2>已恢复正常</h2><p>选择另一种状态继续体验。</p></div>}</div></LabCard>
       </div>
+      <LoadingImageBench notify={notify} />
     </section>
     <section id="comp-overlays" className="comp-section lab-stack">
       <SectionHeading group={componentGroups[6]} />
@@ -571,6 +575,10 @@ export function ComponentsLab({ notify }: { notify: (message: string) => void })
     <section id="comp-swipe-cards" className="comp-section lab-stack">
       <SectionHeading group={componentGroups[10]} />
       <SwipeCardsBench notify={notify} />
+    </section>
+    <section id="comp-search" className="comp-section lab-stack">
+      <SectionHeading group={componentGroups[11]} />
+      <SearchBench notify={notify} />
     </section>
     <PreviewDialog open={dialogOpen} onClose={() => setDialogOpen(false)} title="归档这个项目？" description="归档操作会从当前工作区隐藏示例项目。" platform="desktop"><div className="dialog-actions"><Button variant="outline" onClick={() => setDialogOpen(false)}>取消</Button><Button variant="destructive" onClick={() => { setDialogOpen(false); notify("示例项目已归档") }}>确认归档</Button></div></PreviewDialog>
   </div></TooltipProvider>

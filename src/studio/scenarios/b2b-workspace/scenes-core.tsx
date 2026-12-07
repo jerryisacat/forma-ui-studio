@@ -1,14 +1,14 @@
 import { useState } from "react"
 import {
   Archive, CalendarDays, CircleCheck, ClipboardList, Ellipsis, Folder, FolderOpen,
-  Plus, Search, SlidersHorizontal, TrendingUp,
+  Plus, SlidersHorizontal, TrendingUp,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
-import { Input } from "@/components/ui/input"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { IconButton, ListArrow, Meter, ProjectBadge, ProjectIcon } from "@/design-system/patterns/brand"
 import { OrbitArtwork } from "@/design-system/patterns/orbit-artwork"
+import { SearchBar, SearchEmptyState, SearchHighlight } from "@/design-system/patterns/search-kit"
 import { StateSample } from "@/design-system/patterns/state-sample"
 import { projectTasks } from "./fixtures"
 import { PageHead, type WorkspaceContentProps } from "./types"
@@ -86,9 +86,9 @@ export function SearchPage({ projects, openProject }: WorkspaceContentProps) {
   const result = projects.filter((item) => `${item.title} ${item.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
   return <>
     <PageHead title="搜索" note="按项目名称或说明查找。" />
-    <div className="input-with-icon"><Search size={17} /><Input value={query} onChange={(event) => setQuery(event.target.value)} aria-label="搜索项目名称" placeholder="搜索项目名称…" />{query && <Button variant="ghost" size="sm" onClick={() => setQuery("")}>清除</Button>}</div>
+    <SearchBar size="sm" value={query} onChange={setQuery} ariaLabel="搜索项目名称" placeholder="搜索项目名称…" />
     <h3 className="app-section-title">{query ? `搜索结果 · ${result.length}` : "最近项目"}</h3>
-    {result.length ? <div className="app-list">{result.map((project) => <button key={project.id} className="list-item-button" onClick={() => openProject(project.id)}><ProjectIcon icon={project.icon} color={project.color} /><span><strong>{project.title}</strong><small>{project.status}</small></span><ListArrow /></button>)}</div> :
-    <div className="app-inline-empty"><Search size={27} /><p>没有找到「{query}」。</p><Button variant="outline" onClick={() => setQuery("")}>清除搜索</Button></div>}
+    {result.length ? <div className="app-list">{result.map((project) => <button key={project.id} className="list-item-button" onClick={() => openProject(project.id)}><ProjectIcon icon={project.icon} color={project.color} /><span><strong><SearchHighlight text={project.title} query={query} /></strong><small>{project.status}</small></span><ListArrow /></button>)}</div> :
+    <SearchEmptyState query={query} suggestions={projects.slice(0, 2).map((p) => p.title)} onSelectSuggestion={setQuery} onReset={() => setQuery("")} resetLabel="清除搜索" />}
   </>
 }

@@ -17,6 +17,8 @@ import { socialScenes, type SocialScene } from "./scenarios/b2c-social/manifest"
 import type { SocialPreferences } from "./scenarios/b2c-social/types"
 import { DeckFrame, type DeckFrameProps } from "./scenarios/deck-studio/DeckFrame"
 import { deckScenes, type DeckScene } from "./scenarios/deck-studio/manifest"
+import { SearchFrame, type SearchFrameProps } from "./scenarios/search-hub/SearchFrame"
+import { searchScenes, type SearchScene } from "./scenarios/search-hub/manifest"
 import { getScenarioKit, scenarioKits, type ScenarioKitId } from "./scenarios/registry"
 import { previewStates, studioNav, type PreviewState, type StudioPage } from "./studio-nav"
 
@@ -28,7 +30,7 @@ const descriptions: Record<StudioPage, { title: string; text: string }> = {
   preview: { title: "跨端场景预览", text: "在同一个工作流里并排对照桌面 H5 与 iOS，切换不同产品形态检查布局、组件和交互反馈。" },
   map: { title: "页面地图", text: "按产品场景查看高频页面与对应的交互模式，一键直达双端预览。" },
   tokens: { title: "基础规范", text: "对照深浅主题，检查色彩、排版、间距和圆角。" },
-  components: { title: "组件库", text: "一页平铺浏览全部 11 类组件变体与交互状态，桌面端可通过顶部悬浮导航栏快速跳转。" },
+  components: { title: "组件库", text: "一页平铺浏览全部 12 类组件变体与交互状态，桌面端可通过顶部悬浮导航栏快速跳转。" },
   motion: { title: "交互动效", text: "播放典型过渡，逐一校准时长、缓动和减少动态效果下的行为。" },
 }
 
@@ -37,12 +39,15 @@ function readLocation(): { page: StudioPage; kit: ScenarioKitId; scene: string }
   const route = parts[0]
   const page: StudioPage = studioNav.find((item) => item.id === route)?.id ?? "tokens"
   const rawSavedKit = localStorage.getItem("forma-kit")
-  const savedKit: ScenarioKitId = rawSavedKit === "b2c-social" || rawSavedKit === "deck-studio" ? rawSavedKit : "b2b-workspace"
+  const savedKit: ScenarioKitId =
+    rawSavedKit === "b2c-social" || rawSavedKit === "deck-studio" || rawSavedKit === "search-hub"
+      ? rawSavedKit
+      : "b2b-workspace"
 
   if (page === "preview") {
     const second = parts[1]
     const third = parts[2]
-    if (second === "b2c-social" || second === "b2b-workspace" || second === "deck-studio") {
+    if (second === "b2c-social" || second === "b2b-workspace" || second === "deck-studio" || second === "search-hub") {
       const kitSpec = getScenarioKit(second)
       const validScene = kitSpec.scenes.find((s) => s.id === third)?.id ?? kitSpec.defaultScene
       return { page, kit: second, scene: validScene }
@@ -56,11 +61,14 @@ function readLocation(): { page: StudioPage; kit: ScenarioKitId; scene: string }
     if (second && deckScenes.some((s) => s.id === second)) {
       return { page, kit: "deck-studio", scene: second }
     }
+    if (second && searchScenes.some((s) => s.id === second)) {
+      return { page, kit: "search-hub", scene: second }
+    }
   }
 
   if (page === "map") {
     const second = parts[1]
-    if (second === "b2c-social" || second === "b2b-workspace" || second === "deck-studio") {
+    if (second === "b2c-social" || second === "b2b-workspace" || second === "deck-studio" || second === "search-hub") {
       const kitSpec = getScenarioKit(second)
       return { page, kit: second, scene: kitSpec.defaultScene }
     }
@@ -323,6 +331,14 @@ export function StudioApp() {
     notify,
   }
 
+  const searchFrameProps: Omit<SearchFrameProps, "platform"> = {
+    scene: (searchScenes.some((s) => s.id === scene) ? scene : "home") as SearchScene,
+    previewState,
+    navigate: (next) => openScene(next, "search-hub"),
+    clearState: () => setPreviewState("default"),
+    notify,
+  }
+
   return <div className="studio-shell">
     <a href="#review-main" className="skip-link" onClick={(event) => { event.preventDefault(); document.getElementById("review-main")?.focus() }}>跳到主要内容</a>
     <aside className="studio-sidebar">
@@ -392,9 +408,12 @@ export function StudioApp() {
             </> : kit === "b2c-social" ? <>
               {view !== "ios" && <SocialFrame platform="desktop" {...b2cFrameProps} />}
               {view !== "desktop" && <SocialFrame platform="ios" {...b2cFrameProps} />}
-            </> : <>
+            </> : kit === "deck-studio" ? <>
               {view !== "ios" && <DeckFrame platform="desktop" {...deckFrameProps} />}
               {view !== "desktop" && <DeckFrame platform="ios" {...deckFrameProps} />}
+            </> : <>
+              {view !== "ios" && <SearchFrame platform="desktop" {...searchFrameProps} />}
+              {view !== "desktop" && <SearchFrame platform="ios" {...searchFrameProps} />}
             </>}
           </div>
           <div className="preview-footer"><div><strong>{selectedScene.title}</strong><span>{previewState === "default" ? selectedScene.description : previewStates.find((item) => item.id === previewState)?.text}</span></div><div className="tag-stack">{selectedScene.patterns.map((pattern) => <span className="neutral-tag" key={pattern}>{pattern}</span>)}</div></div>

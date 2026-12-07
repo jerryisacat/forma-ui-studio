@@ -2,10 +2,11 @@ import type { LucideIcon } from "lucide-react"
 import { sceneGroups as b2bGroups, scenes as b2bScenes } from "./b2b-workspace/manifest"
 import { socialSceneGroups as b2cGroups, socialScenes as b2cScenes } from "./b2c-social/manifest"
 import { deckSceneGroups, deckScenes } from "./deck-studio/manifest"
+import { searchSceneGroups, searchScenes } from "./search-hub/manifest"
 
-export type ScenarioCategory = "To B" | "To C" | "演示"
+export type ScenarioCategory = "To B" | "To C" | "演示" | "通用"
 export type ScenarioProfile = "b2b" | "b2c"
-export type ScenarioKitId = "b2b-workspace" | "b2c-social" | "deck-studio"
+export type ScenarioKitId = "b2b-workspace" | "b2c-social" | "deck-studio" | "search-hub"
 
 export type GenericSceneInfo = {
   id: string
@@ -75,6 +76,19 @@ export const scenarioKits: readonly ScenarioKitSpec[] = [
     docPath: "docs/scenarios/deck-studio.md",
     scenes: deckScenes,
     groups: deckSceneGroups,
+  },
+  {
+    id: "search-hub",
+    category: "通用",
+    profile: "b2b",
+    name: "Search 全局检索",
+    shortLabel: "Search · 全局搜索",
+    defaultScene: "home",
+    description: "覆盖大框搜索入口、实时联想下拉、分组高亮结果与无结果引导的跨端搜索场景（3 个页面）。",
+    platforms: ["desktop", "ios"],
+    docPath: "docs/scenarios/search-hub.md",
+    scenes: searchScenes,
+    groups: searchSceneGroups,
   },
 ] as const
 

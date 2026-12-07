@@ -2,7 +2,7 @@
 
 - **基础组件路径**：`src/components/ui/`（19 个 shadcn/ui New York + Radix UI 组件）
 - **特色组合组件路径**：`src/design-system/patterns/`
-- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`、`src/design-system/patterns/flowchart.css`、`src/design-system/patterns/deck.css`、`src/design-system/patterns/charts.css`、`src/design-system/patterns/swipe-cards.css`
+- **核心样式**：`src/design-system/tokens/surfaces.css`、`src/design-system/patterns/glass-tab-bar.css`、`src/design-system/patterns/social-kit.css`、`src/design-system/patterns/flowchart.css`、`src/design-system/patterns/deck.css`、`src/design-system/patterns/charts.css`、`src/design-system/patterns/swipe-cards.css`、`src/design-system/patterns/loading-image.css`、`src/design-system/patterns/search-kit.css`
 
 ---
 
@@ -37,6 +37,8 @@
 | `deck`（幻灯片原子组件套件） | `patterns/deck.tsx` + `.css` | 面向跨端幻灯片展示的可组合原子积木：`SlideCanvas`（`glass / solid / tinted / accent` 四种画板底面与 `16:9 / 4:3 / auto / full` 比例，其中 `full` 用于全屏沉浸展示）、`SlideHeader` / `SlideFooter`、`SlidePageNumber`（`fraction / pill / dots / minimal` 4 种等宽数字页码）、`SlideTitle`（`cover / section / page` 三档字阶 + `SlideHighlight`）、`SlideBody`（`lead / default / caption` 与单双栏）、`SlideList`（`bullet / number / check`）、`SlideQuote`（`bar / glass / centered` 三态引用块）、`SlideCallout`、`SlideDivider`、`SlideFigure`（支持 `<img>` 与自定义插画/图表、`clean / glass / elevated` 相框、`fill` 弹性撑满剩余高度防桌面单屏溢出，以及图注角标）、`SlideStat`、`SlideGrid`（窄屏 3 列自动降级 2+1 便当盒），以及轻量播放容器 `DeckViewport` / `DeckControls`（悬浮毛玻璃胶囊，支持显示当前页标题与页码）/ `DeckThumbStrip`（键盘 `←`/`→`/`G`/`F`、网格总览、全屏演示与 `prefers-reduced-motion` 降级） |
 | `charts`（多维数据图表套件） | `patterns/charts.tsx` + `.css` | 业务中立、随 3 套潘通色卡与深浅模式实时换肤的数据可视化组件：`LineAreaChart`（平滑面积折线图 + 悬停数值浮标）、`DonutPieChart`（环状/实心饼图 + 中心动态读数与可交互图例）、`DotMatrixChart`（比例点阵分布图 + 悬停类目高亮）、`BarComparisonChart`（胶囊进度柱状对比图）；全量启用 `tabular-nums` 与 `prefers-reduced-motion` 降级 |
 | `swipe-cards`（滑动卡片组件套件） | `patterns/swipe-cards.tsx` + `.css` | 业务中立、支持跟手拖拽吸附与方向键/胶囊翻页控制器的多形态滑动卡片组件：`SwipeCard`（`glass / tinted / accent / solid` 四态材质与 `tabular-nums` 指标）、`VerticalSwipeCards`（上下滑动，支持 `stack` 层叠与 `reel` 平推）、`HorizontalSwipeCards`（左右滑动，支持 `peek` 邻卡露出与 `stack` 叠卡抽滑）、`LandscapeSwipeCards`（横屏宽卡，`16:9 / 21:9` 画幅配边缘避让悬浮毛玻璃箭头）、`Grid2x1SwipeCards`（`2×1` 双列分页滑动）与 `Grid2x2SwipeCards`（`2×2` 四宫格分页滑动）；不劫持页面滚轮，遵循 `prefers-reduced-motion` 关闭位移动效即时切换 |
+| `LoadingImage`（图片读取与进度占位） | `patterns/loading-image.tsx` + `.css` | 提供两种明确的图片读取反馈类型：`variant="bar"`（画框居中磨砂卡显示「正在读取」+ 下方全圆角进度状态栏，支持确定进度 `0–100%` 与不确定滑动状态）与 `variant="percent"`（居中磨砂胶囊左侧显示「正在读取」、右侧实时跳动 `tabular-nums` 固定宽等宽百分比）；支持加载时柔焦底图预览到完成平滑淡入清晰画面、错误态胶囊毛玻璃重试按钮，以及 `prefers-reduced-motion` 下停止旋转与扫光 |
+| `search-kit`（搜索组件套件） | `patterns/search-kit.tsx` + `.css` | 完整可复用搜索积木：`SearchBar`（`sm / md / lg` 全胶囊毛玻璃搜索框、外层 `:focus-within` 单焦环、`⌘K` 快捷键徽标、清除按钮、加载态与键盘可控联想建议浮层）、`SearchScopeTabs`（带等宽计数范围切换）、`SearchFilterBar`（轻量筛选胶囊）、`SearchHistoryTags`（最近搜索单删/清空 + 排名热搜榜）、`SearchHighlight`（纯 React 关键词高亮，无 HTML 注入风险）、`SearchResultGroup` / `SearchResultItem` 与 `SearchEmptyState`（含可点击替代建议词） |
 | `PreviewDialog` | `patterns/preview-dialog.tsx` | 跨端自适应弹层：`platform="desktop"` 为居中磨砂对话框，`platform="ios"` 为底部弹出 Sheet（带拖拽把手），支持 `container` 局部挂载；调用方应将 `open` 状态与内容状态分离以避免退出动画闪烁 |
 | `GlassSparkles` | `patterns/glass-sparkles.tsx` | 磨砂表面星光反射装饰；浅色模式自带柔和光晕（`--glass-star-glow`），减少动态效果时自动隐藏 |
 | `OrbitArtwork` | `patterns/orbit-artwork.tsx` | Hero / 引导页的 Canvas 轨道线稿，通过 `MutationObserver` 自动跟随 `data-palette` 实时重绘对应潘通色系 |
