@@ -11,6 +11,7 @@
 | `b2b-workspace` | To B | `data-profile="b2b"` | Forma 协作工作台 | `src/studio/scenarios/b2b-workspace/` | [b2b-workspace.md](./b2b-workspace.md) |
 | `b2c-social` | To C | `data-profile="b2c"` | Luma 轻圈（图文轻社区） | `src/studio/scenarios/b2c-social/` | [b2c-social.md](./b2c-social.md) |
 | `deck-studio` | 演示 | `data-profile="b2b"` | Deck 幻灯片提案（5 页） | `src/studio/scenarios/deck-studio/` | [deck-studio.md](./deck-studio.md) |
+| `search-hub` | 通用 | `data-profile="b2b"` | Search 全局检索（3 页） | `src/studio/scenarios/search-hub/` | [search-hub.md](./search-hub.md) |
 
 > 后续新增更多场景（如轻电商、内容阅读、消费工具或 AI 对话应用）时，按 `docs/governance.md` 在 `src/studio/scenarios/` 新建套件目录并在此表登记。
 

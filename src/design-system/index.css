@@ -8,5 +8,7 @@
 @import "./patterns/deck.css";
 @import "./patterns/charts.css";
 @import "./patterns/swipe-cards.css";
+@import "./patterns/loading-image.css";
+@import "./patterns/search-kit.css";
 @import "./profiles/b2b.css";
 @import "./profiles/b2c.css";
